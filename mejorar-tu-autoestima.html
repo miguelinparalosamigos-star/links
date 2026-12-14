@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Mejorar tu autoestima","image":"https://psicolinks.com/ilustraciones/autoestima.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/mejorar-tu-autoestima.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>La autoestima se construye, no viene dada</h3>
   <p>No es un rasgo fijo con el que se nace: es el resultado de cómo te tratas y de lo que haces día a día. Y tampoco va de creerte superior a nadie; va de dejar de estar en guerra contigo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> suelta el "yo soy así de inseguro y ya". La autoestima se puede cambiar entrenando cómo te hablas y cómo actúas, igual que un músculo.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Caza a tu juez interior</h3>
   <p>La autoestima baja tiene una voz que te machaca todo el día ("no vales", "todo lo haces mal", "eres un desastre"). Esa voz no es la verdad: es un hábito de pensamiento, y se puede desmontar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pilla esa voz cuando aparezca y pregúntate: ¿le hablaría así a alguien que quiero? Cámbiala por un trato más justo. Te ayuda la guía «Hablarte mejor».</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Tu valor no depende de logros ni de aprobación</h3>
   <p>Si haces que valer dependa de rendir, gustar o no fallar, tu autoestima irá siempre en montaña rusa. Un error, un mal día o que alguien no te apruebe no te hacen menos persona.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> separa lo que haces de lo que vales. No tienes que ganarte el derecho a valer con logros ni con la aprobación de nadie: vales, y punto de partida.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/autoestima-pasos.jpg" alt="Los tres tiempos de este tema: la voz de dentro, te lo crees, pides la prueba"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>La autoestima se construye actuando, no pensando</h3>
   <p>No se sube a base de repetirte frases bonitas, sino de verte capaz: cumpliendo pequeños compromisos contigo, afrontando lo que evitas, actuando según tus valores. La confianza viene después de la acción, no antes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> en vez de esperar a "sentirte seguro" para hacer cosas, hazlas y deja que la seguridad venga de verte capaz. Empieza por retos pequeños y ve subiendo. Verte cumplir es lo que más levanta la autoestima.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Deja de compararte y de buscar validación fuera</h3>
   <p>Medir tu valor por el de los demás o por la aprobación ajena (likes, halagos) te deja siempre a merced de fuera. Es una vara de medir tramposa que nunca te deja tranquilo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cada vez que te compares o busques que te aprueben, recuérdate que esa medida no dice lo que vales. Te ayudan las guías «Deja de compararte» y «Dejar de complacer a todo el mundo».</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuídate como cuidas a los demás</h3>
   <p>Cómo te tratas le enseña a tu cabeza cuánto vales. Si te descuidas, te exiges sin tregua y te hablas fatal, tu autoestima lo nota. Tratarte con el cuidado que das a otros es una forma directa de subirla.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

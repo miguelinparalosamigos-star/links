@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"«Se me olvida todo»: despistes y memoria","image":"https://psicolinks.com/ilustraciones/memoria.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/se-me-olvida-todo.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Primero, descarta lo médico</h3>
   <p>Los despistes que empeoran pueden venir de cosas muy concretas y tratables: tiroides, anemia, déficit de B12 o de vitamina D, apneas del sueño, efectos de algunos medicamentos, alcohol. Nada de eso se arregla con técnicas de memoria.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si llevas meses peor, pide cita con tu médico de cabecera y cuéntaselo tal cual, con ejemplos. Es el primer paso y muchas veces el único que hace falta.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La explicación de casi todo</p>
   <h3>La mayoría de los despistes son de atención</h3>
   <p>No se te olvidan las llaves: es que cuando las dejaste estabas pensando en otra cosa y esa información nunca llegó a guardarse. No hay nada que recordar porque no se grabó.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una cosa cada vez en los momentos clave —al dejar algo, al aparcar, al que te digan un nombre— y dilo por dentro: «llaves, en el mueble de la entrada». Dos segundos de atención valen más que cualquier ejercicio.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Mira el sueño, el estrés y el ánimo</h3>
   <p>Dormir mal, la ansiedad sostenida y el ánimo bajo dan exactamente este cuadro: te cuesta concentrarte, no retienes y pierdes el hilo. Es de las cosas que más se confunden con un problema de memoria.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si estás en una época así, trabájalo por ahí antes de preocuparte por la memoria: mejora casi siempre. Tienes las guías «Dormir mejor en 7 pasos» y «El estrés que no para».</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/memoria-pasos.jpg" alt="Los tres tiempos de este tema: lo recuerdas así, das por hecho, lo compruebas"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Sácalo de la cabeza</h3>
   <p>Intentar acordarse de todo consume atención que después falta para lo demás. Los sistemas de fuera no son una trampa: son lo que hace la gente organizada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> un solo sitio para las notas y una sola agenda, cosas que se hacen en dos minutos hechas al momento, y un lugar fijo para llaves, gafas y cartera. Un sitio, no varios.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>La memoria mejora usándola, no entrenándola en una app</h3>
   <p>Los juegos de memoria te hacen mejor en ese juego y poco más; eso está bastante visto. Lo que sí se asocia a mantener la cabeza bien es otra cosa: moverse, dormir, leer, aprender cosas nuevas y ver gente.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cambia media hora de app por media hora de caminar rápido, y añade algo que estés aprendiendo de verdad: un idioma, un instrumento, un oficio. Y no te aísles, que la vida social pesa aquí más de lo que parece.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Sabe distinguir el despiste del aviso</h3>
   <p>Olvidar dónde dejaste el coche es normal. No reconocer una calle de siempre, repetir la misma pregunta varias veces en un rato, perder palabras corrientes en mitad de la frase o que lo noten los demás antes que tú, no lo es.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

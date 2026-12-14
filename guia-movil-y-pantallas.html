@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -208,7 +223,9 @@
     <p>El móvil rellena huecos: la cola, el ascensor, el sofá. Si no tienes nada más para esos huecos, volverá. Un libro en el bolso, un cuaderno, una lista de cosas de dos minutos. La conducta no se elimina, se sustituye.</p>
   </div>
 
-<h2>Lo que no suele funcionar</h2>
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Lo que no suele funcionar</h2>
 <p>Las desintoxicaciones digitales de fin de semana, con vuelta a lo mismo el lunes. Los objetivos redondos de reducir el uso a la mitad sin decidir qué quitas exactamente. Y contar el tiempo total como si todos los minutos fueran iguales: no lo son, y esa cifra da culpa sin dar información útil.</p>
 <div class="nota">Si al quitar el móvil de la habitación te cuesta despertarte sin él, ahí entra el <a href="/guia-despertador-de-luz.html">despertador de luz</a>. Y si lo que buscas es sostener el cambio más de dos semanas, el método está en <a href="/guia-crear-habitos.html">Cómo crear un hábito que dure</a>.</div>
 <h2>Lo único que igual necesitas comprar</h2>
@@ -217,7 +234,7 @@
     <h3>Un despertador que no sea tu teléfono</h3>
     <p>Cualquiera sirve mientras la pantalla se pueda apagar o atenuar del todo: un display iluminado toda la noche te estropea justo lo que venías a arreglar.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=despertador+digital+silencioso+pantalla+atenuable" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=despertador+digital+silencioso+pantalla+atenuable&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -226,11 +243,11 @@
     <h3>Caja o temporizador de bloqueo</h3>
     <p>Una caja con temporizador donde metes el móvil durante el bloque de trabajo. Suena drástico y funciona: es fricción física, que es la que no se negocia.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=caja+temporizador+bloqueo+movil" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=caja+temporizador+bloqueo+movil&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
-<p class="disclosure">Los enlaces llevan a Amazon y <strong>no son de afiliado</strong>: no gano nada si compras. Están porque son los productos de los que habla el texto.</p>
+<p class="disclosure">Los enlaces llevan a Amazon y <strong>son de afiliado</strong>: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Están porque son los productos de los que habla el texto.</p>
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
     <p>Soy <strong>Miguel Martínez</strong>, psicólogo colegiado nº&nbsp;CV17649. Paso consulta <strong>online para toda España</strong> y <strong>presencial en Valencia</strong>. Si esto te está pasando de verdad y quieres que alguien mire tu caso, escríbeme y te digo cómo trabajo, sin compromiso.</p>
@@ -241,7 +258,7 @@
 
 <footer class="site-footer">
   <p>Guía orientativa de psicoeducación y consumo, no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -200,6 +200,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando sientes que tu vida no avanza","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/sentirse-estancado.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -263,37 +298,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Estancarse no es lo mismo que estar deprimido</h3>
   <p>En el estancamiento la vida funciona: trabajas, tienes gente, cumples. Lo que falta es dirección y algo que te apetezca por delante. En la depresión, en cambio, se apaga también el placer y la energía.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pregúntate si disfrutas de las cosas cuando ocurren. Si sí, esto es estancamiento y se trabaja de otra manera. Si nada te sabe a nada, mira el <a href="/test-de-depresion.html">test de depresión</a>.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que suele acertar</p>
   <h3>La sensación viene de no tener nada pendiente que te ilusione</h3>
   <p>No es que falte éxito: es que el calendario está lleno de obligaciones y vacío de cosas que esperes con ganas. Y sin nada esperando, todas las semanas se parecen.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> mira tu calendario de los próximos dos meses y busca algo que te apetezca de verdad. Si no hay nada, ahí tienes la explicación, y también la primera tarea.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Empieza por hacer, no por decidir</h3>
   <p>Esperar a tener claro qué quieres antes de moverte es la trampa clásica: la claridad no llega pensando, llega probando. Y mientras tanto pasan los meses.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige tres cosas que te den algo de curiosidad y prueba una durante un mes, sin comprometerte a nada. La información que necesitas para decidir está ahí, no en tu cabeza.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Cuidado con el cambio brusco</h3>
   <p>Cuando el hartazgo se acumula, es fácil querer romperlo todo de golpe: dejar el trabajo, mudarse, cambiar de vida. A veces es lo correcto y a veces es solo la prisa hablando.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la regla: antes de un cambio grande, prueba la versión pequeña. Antes de dejarlo todo por la fotografía, haz un curso. Si a los tres meses sigue apeteciendo, entonces sí.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Revisa si estás midiéndote con el reloj de otro</h3>
   <p>Buena parte de la sensación de ir atrasado viene de comparar tu vida con un calendario que no elegiste: a qué edad tocaba la casa, la pareja, el ascenso.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe qué te importa a ti de verdad, en tus palabras. Y luego mira cuánto de tu malestar viene de eso y cuánto de lo que se supone que tocaba. Suele haber sorpresas.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Mete cosas nuevas, aunque sean pequeñas</h3>
   <p>El tiempo se percibe más corto y más vacío cuando todos los días son iguales: el cerebro no guarda recuerdos de lo repetido. Por eso los años vacíos parecen haber pasado en un suspiro.</p>
@@ -314,7 +351,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

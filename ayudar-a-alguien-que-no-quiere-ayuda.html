@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Ayudar a alguien que no quiere ayuda","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ayudar-a-alguien-que-no-quiere-ayuda.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Separa lo que puedes cambiar de lo que no</h3>
   <p>No puedes hacer que alguien quiera ayuda. Puedes cambiar lo que tú dices, lo que tú haces y lo que tú aguantas, y eso a veces mueve la situación. Confundir las dos cosas es lo que acaba con la gente agotada y resentida.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz dos listas: lo que depende de ti y lo que depende de él. Trabaja solo en la primera. Es más corta y es la única que se mueve.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La más contraintuitiva</p>
   <h3>Deja de insistir, que es lo que más resistencia crea</h3>
   <p>Cuanto más se empuja a alguien hacia una idea, más se agarra a la contraria: es de lo más constante que hay en psicología. Si llevas veinte conversaciones diciéndole que vaya al médico, la veintiuna no va a funcionar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> deja de sacarlo tú. Dilo una vez, claro y sin drama, y luego para. Paradójicamente, dejar de empujar es lo que a veces desbloquea.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Pregunta en vez de convencer</h3>
   <p>Los argumentos de fuera se rebaten; los que salen de uno mismo, no. La conversación cambia mucho cuando en vez de dar razones se hacen preguntas de verdad.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> prueba con «¿cómo lo llevas tú?», «¿qué te preocupa a ti de todo esto?» o «¿qué tendría que pasar para que decidieras mirarlo?». Y aguanta el silencio después.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Baja el listón de lo que cuenta como avance</h3>
   <p>Si el único resultado aceptable es «ir al psicólogo», casi todo va a parecer un fracaso. Y hay muchos pasos antes de ese que sí son movimiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuenta como avance que lo hable, que se lo comente a otra persona, que pida cita con su médico de familia, que se lea algo. Refuerza eso y no lo dejes pasar.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Pon tus límites, que no es lo mismo que un ultimátum</h3>
   <p>Un límite dice lo que vas a hacer tú; un ultimátum dice lo que le va a pasar a él. El primero se sostiene, el segundo casi nunca y se paga caro cuando no se cumple.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> formúlalo en primera persona y solo si vas a cumplirlo: «no voy a discutir contigo cuando hayas bebido» es un límite. «Como no vayas al médico, me voy» es un ultimátum.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuida tu vida al margen de esto</h3>
   <p>Cuando alguien cercano está mal y no se deja ayudar, es fácil que tu vida entera se organice alrededor de eso. Al año estás peor tú que él, y encima con culpa.</p>
@@ -309,7 +346,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

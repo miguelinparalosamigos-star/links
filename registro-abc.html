@@ -153,7 +153,7 @@
   .btn-pdf{ display:inline-block; background:var(--accent); color:#fff; border:0; text-decoration:none; font-weight:600; font-size:0.92rem; padding:0.65rem 1.2rem; border-radius:9px; cursor:pointer; font-family:inherit; }
   .btn-pdf:hover{ background:#3a2e63; }
   @media print {
-    .site-header, .site-footer, .nota-wa, .envio-ops, .back-link, .descarga, .firma-consulta,
+    .site-header, .site-footer, .nota-wa, .envio-ops, .envio-correo, .back-link, .descarga, .firma-consulta,
     .consulta-cta, .pl-nl, #cookie-banner, [class*=cookie], nav,
     .buscador, .migas{ display:none !important; }
     body{ background:#fff; color:#000; }
@@ -229,6 +229,19 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  .envio-correo{ margin:0.9rem 0 0; padding:0.95rem 1.05rem; background:var(--surface);
+               border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:11px; }
+  .envio-correo label{ display:block; font-weight:600; font-size:0.94rem; margin:0 0 0.45rem; }
+  .ec-fila{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .ec-fila input{ flex:1 1 14rem; min-width:0; padding:0.65rem 0.8rem; border:1.5px solid var(--border);
+                  border-radius:9px; font-family:inherit; font-size:1rem; color:var(--ink); background:var(--paper); }
+  .ec-fila input:focus{ border-color:var(--accent); outline:none; }
+  .ec-fila input[aria-invalid]{ border-color:#B5541D; }
+  .ec-fila button{ border:none; border-radius:9px; background:var(--accent); color:#fff;
+                   font-family:inherit; font-weight:600; font-size:0.98rem; padding:0.65rem 1.2rem; cursor:pointer; }
+  .ec-error{ font-size:0.85rem; color:#B5541D; margin:0.5rem 0 0; }
+  .ec-nota{ font-size:0.82rem; line-height:1.5; color:var(--ink-soft); margin:0.55rem 0 0; }
+  @media print{ .envio-correo{ display:none !important; } }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Psicolinks", "item": "https://psicolinks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://psicolinks.com/temas.html"}, {"@type": "ListItem", "position": 3, "name": "Tu registro de siete días", "item": "https://psicolinks.com/registro-abc.html"}]}
@@ -318,23 +331,26 @@
     <div id="lista"></div>
 
     <p style="margin:1.4rem 0 0;display:flex;gap:0.6rem;flex-wrap:wrap;">
-      <button type="button" class="btn sec" id="copiar">Copiar todo para llevármelo</button>
-    <button type="button" class="btn btn-sec" id="enviar" aria-expanded="false">Enviar</button>
+      <button type="button" class="btn" id="enviar" aria-expanded="false">Enviar a mi psicólog@</button>
+      <button type="button" class="btn sec" id="imprimir">Descargar en PDF</button>
       <button type="button" class="btn sec" id="borrar">Borrar mi registro</button>
     </p>
-    <p id="copiado" style="display:none">Copiado. Ya puedes pegarlo en un correo, en una nota o imprimirlo.</p>
+    <div class="envio-correo" id="envio-correo" hidden>
+    <label for="env-email">¿A qué correo se lo mando?</label>
+    <div class="ec-fila">
+      <input type="email" id="env-email" inputmode="email" autocomplete="email" spellcheck="false"
+             placeholder="el correo de tu psicólog@">
+      <button type="button" id="env-ir">Enviar &rarr;</button>
+    </div>
+    <p class="ec-error" id="env-error" hidden>Esa dirección no parece un correo. Míralo otra vez.</p>
+    <p class="ec-nota">Se guarda aquí, en tu dispositivo, para la próxima vez. El correo lo manda tu
+    propio programa de correo: por Psicolinks no pasa nada.</p>
+  </div>
   </section>
 
   <div class="idea" style="margin-top:2rem;"><strong>Cómo leerlo al cabo de una semana.</strong> Busca lo que se repite en la columna A: ¿siempre a la misma hora?, ¿siempre con la misma persona?, ¿siempre cuando estás cansado? Y después mira la columna C: si en casi todas las anotaciones te estás quitando algo desagradable de encima —agobio, aburrimiento, una conversación—, ya sabes qué está sosteniendo la conducta. Eso es exactamente lo que se trabaja después.</div>
-  <div class="envio-ops" id="envio-ops" hidden>
-    <span class="envio-eti">Elige por dónde:</span>
-    <a id="env-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    <a id="env-mail" href="#">Correo</a>
-    <span class="envio-largo" id="env-largo" hidden>Es mucho texto para enviarlo así: usa «copiar» y pégalo.</span>
-  </div>
-  <p class="nota-wa" id="nota-wa"><strong>Para mandárselo a tu psicólogo o psicóloga.</strong> «Enviar» abre el menú de compartir de tu móvil o de tu ordenador y eliges tú por dónde. Copiar e imprimir no sacan nada de este dispositivo; enviarlo sí lo envía.</p>
 
-  <div class="cierre"><strong>Llévatelo cuando vayas.</strong> Una semana de registro es la mejor primera sesión que existe: con esto delante, el patrón se ve en diez minutos en vez de en tres sesiones. Cópialo con el botón de arriba o imprímelo, y llévaselo a quien te atienda, sea quien sea.</div>
+  <div class="cierre"><strong>Llévatelo cuando vayas.</strong> Una semana de registro es la mejor primera sesión que existe: con esto delante, el patrón se ve en diez minutos en vez de en tres sesiones. Con el botón de arriba se lo mandas por correo a quien te atienda, o te lo descargas en PDF y lo llevas impreso.</div>
 
 <p style="text-align:center;font-size:0.92rem;margin:1.6rem 0 0;">¿Buscas otro? <a href="/tests.html">Todos los tests y herramientas →</a></p>
 
@@ -451,15 +467,7 @@
     }).join('\n');
   }
 
-  document.getElementById('copiar').addEventListener('click', function(){
-    var txt = comoTexto();
-    var aviso = document.getElementById('copiado');
-    function ok(){ aviso.style.display = ''; setTimeout(function(){ aviso.style.display='none'; }, 4000); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(ok, function(){ manual(txt, ok); });
-    } else { manual(txt, ok); }
-  });
-
+  
   function manual(txt, ok){
     var ta = document.createElement('textarea');
     ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
@@ -470,38 +478,19 @@
 
   pinta();
 
-  function enviarRegistro(t, b){
-    // El menu de compartir del sistema, que es lo que la gente conoce del movil.
-    if (navigator.share) {
-      navigator.share({ title: 'Mis registros · Psicolinks', text: t }).catch(function(){});
-      return;
-    }
-    // Plan B para Chrome y Firefox de escritorio, que no lo traen.
-    var ops = document.getElementById('envio-ops');
-    if (!ops) return;
-    var wa = document.getElementById('env-wa'),
-        mail = document.getElementById('env-mail'),
-        largo = document.getElementById('env-largo');
-    if (encodeURIComponent(t).length > 1800) {
-      wa.hidden = true; mail.hidden = true; largo.hidden = false;
-    } else {
-      wa.hidden = false; mail.hidden = false; largo.hidden = true;
-      wa.href = 'https://wa.me/?text=' + encodeURIComponent(t);
-      mail.href = 'mailto:?subject=' + encodeURIComponent('Mis registros · Psicolinks') +
-                  '&body=' + encodeURIComponent(t);
-    }
-    ops.hidden = false;
-    b.setAttribute('aria-expanded', 'true');
-  }
-
-  document.getElementById('enviar').addEventListener('click', function(){
-    enviarRegistro(comoTexto(), this);
+  
+  document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
+  /* Enviar a mi psicólog@: el correo se pide una vez y se guarda aquí. */
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.PL_correo) PL_correo.montar({ boton:'enviar', caja:'envio-correo',
+      campo:'env-email', ir:'env-ir', error:'env-error',
+      asunto:'Mi registro A-B-C · Psicolinks', texto:comoTexto });
   });
 })();
 </script>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>
@@ -513,6 +502,7 @@
   gtag('js', new Date());
   gtag('config', 'G-8KY8MR3L9Y');
 </script>
+<script src="/enviar-psicolinks.js" defer></script>
 <script src="/buscador-psicolinks.js" defer></script>
 <script src="cookies-psicolinks.js" defer></script>
 </body>

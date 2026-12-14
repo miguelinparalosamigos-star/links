@@ -153,7 +153,7 @@
   .btn-pdf{ display:inline-block; background:var(--accent); color:#fff; border:0; text-decoration:none; font-weight:600; font-size:0.92rem; padding:0.65rem 1.2rem; border-radius:9px; cursor:pointer; font-family:inherit; }
   .btn-pdf:hover{ background:#3a2e63; }
   @media print {
-    .site-header, .site-footer, .nota-wa, .envio-ops, .back-link, .descarga, .firma-consulta,
+    .site-header, .site-footer, .nota-wa, .envio-ops, .envio-correo, .back-link, .descarga, .firma-consulta,
     .consulta-cta, .pl-nl, #cookie-banner, [class*=cookie], nav,
     .buscador, .migas{ display:none !important; }
     body{ background:#fff; color:#000; }
@@ -213,7 +213,7 @@
   .g-nota{ font-size:0.82rem; line-height:1.55; color:var(--ink-soft); margin:0.55rem 0 0; }
   .copiadero{ position:absolute; left:-9999px; }
   @media print {
-    .site-header, .site-footer, form, .acciones-h, .nota-wa, .envio-ops, .back-link, .idea, .privacidad,
+    .site-header, .site-footer, form, .acciones-h, .nota-wa, .envio-ops, .envio-correo, .back-link, .idea, .privacidad,
     .siguiente-paso, .quitar, .stamp, #cookie-banner, [class*=cookie]{ display:none !important; }
     body{ background:#fff; }
     .entrada{ break-inside:avoid; border-color:#bbb; }
@@ -282,6 +282,19 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  .envio-correo{ margin:0.9rem 0 0; padding:0.95rem 1.05rem; background:var(--surface);
+               border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:11px; }
+  .envio-correo label{ display:block; font-weight:600; font-size:0.94rem; margin:0 0 0.45rem; }
+  .ec-fila{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .ec-fila input{ flex:1 1 14rem; min-width:0; padding:0.65rem 0.8rem; border:1.5px solid var(--border);
+                  border-radius:9px; font-family:inherit; font-size:1rem; color:var(--ink); background:var(--paper); }
+  .ec-fila input:focus{ border-color:var(--accent); outline:none; }
+  .ec-fila input[aria-invalid]{ border-color:#B5541D; }
+  .ec-fila button{ border:none; border-radius:9px; background:var(--accent); color:#fff;
+                   font-family:inherit; font-weight:600; font-size:0.98rem; padding:0.65rem 1.2rem; cursor:pointer; }
+  .ec-error{ font-size:0.85rem; color:#B5541D; margin:0.5rem 0 0; }
+  .ec-nota{ font-size:0.82rem; line-height:1.5; color:var(--ink-soft); margin:0.55rem 0 0; }
+  @media print{ .envio-correo{ display:none !important; } }
 </style>
 </head>
 <body>
@@ -312,8 +325,8 @@
 
   <div class="idea"><strong>Nada de esto sale de tu navegador.</strong> Lo que escribas se guarda
   <strong>solo en este dispositivo</strong>: no se envía a ningún servidor, no hay cuenta y no hay correo.
-  Ni yo ni nadie puede verlo. Lo borras entero cuando quieras, y tienes un botón para copiarlo o
-  imprimirlo si quieres llevártelo a tu psicólogo.</div>
+  Ni yo ni nadie puede verlo. Lo borras entero cuando quieras, y con un botón se lo mandas por
+  correo a tu psicólog@ o te lo descargas en PDF.</div>
 
   <div class="idea"><strong>¿Solo quieres apuntarlo y seguir?</strong> Esta hoja es para
   trabajarla con calma. Si lo que necesitas es dejarlo apuntado en el momento, usa el
@@ -381,23 +394,23 @@
   </div>
 
   <div id="lista"></div>
-  <textarea id="copiadero" class="copiadero" aria-hidden="true"></textarea>
 
   <div class="acciones-h" id="acciones" style="display:none;">
-    <button type="button" class="btn" id="copiar">Copiar todo para llevármelo</button>
-    <button type="button" class="btn btn-sec" id="imprimir">Imprimir o guardar en PDF</button>
-    <button type="button" class="btn btn-sec" id="enviar" aria-expanded="false">Enviar</button>
+    <button type="button" class="btn" id="enviar" aria-expanded="false">Enviar a mi psicólog@</button>
+    <button type="button" class="btn btn-sec" id="imprimir">Descargar en PDF</button>
     <button type="button" class="btn btn-sec" id="borrar">Borrar todo</button>
   </div>
-  <div class="envio-ops" id="envio-ops" hidden>
-    <span class="envio-eti">Elige por dónde:</span>
-    <a id="env-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    <a id="env-mail" href="#">Correo</a>
-    <span class="envio-largo" id="env-largo" hidden>Es mucho texto para enviarlo así: usa «copiar» y pégalo.</span>
+  <div class="envio-correo" id="envio-correo" hidden>
+    <label for="env-email">¿A qué correo se lo mando?</label>
+    <div class="ec-fila">
+      <input type="email" id="env-email" inputmode="email" autocomplete="email" spellcheck="false"
+             placeholder="el correo de tu psicólog@">
+      <button type="button" id="env-ir">Enviar &rarr;</button>
+    </div>
+    <p class="ec-error" id="env-error" hidden>Esa dirección no parece un correo. Míralo otra vez.</p>
+    <p class="ec-nota">Se guarda aquí, en tu dispositivo, para la próxima vez. El correo lo manda tu
+    propio programa de correo: por Psicolinks no pasa nada.</p>
   </div>
-  <p class="nota-wa" id="nota-wa" style="display:none;"><strong>Para mandárselo a tu psicólogo o
-  psicóloga.</strong> «Enviar» abre el menú de compartir de tu móvil o de tu ordenador y eliges tú por
-  dónde. Copiar e imprimir no sacan nada de este dispositivo; enviarlo sí lo envía.</p>
 
   <div class="privacidad" style="margin-top:1.8rem;"><strong>Un aviso práctico.</strong> Como esto vive en
   tu navegador, si borras los datos de navegación o cambias de dispositivo, se pierde. Si llevas semanas
@@ -414,7 +427,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>
@@ -689,51 +702,15 @@
       }).join('\n\n');
   }
 
-  document.getElementById('copiar').addEventListener('click', function(){
-    var t = comoTexto(), b = this;
-    function ok(){ b.textContent = 'Copiado ✓'; setTimeout(function(){ b.textContent = 'Copiar todo para llevármelo'; }, 2200); }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(t).then(ok, manual);
-    } else { manual(); }
-    function manual(){
-      // Sin portapapeles (http, navegador antiguo): se selecciona para copiar a mano.
-      var a = document.getElementById('copiadero');
-      a.value = t; a.classList.remove('copiadero'); a.style.cssText = 'width:100%;height:9rem;margin-top:0.7rem;';
-      a.select();
-      try { document.execCommand('copy'); ok(); }
-      catch(e){ b.textContent = 'Selecciónalo y cópialo tú'; }
-    }
-  });
-
+  
   document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
-  function enviarRegistro(t, b){
-    // 1) El menu de compartir del sistema, que es lo que la gente conoce del
-    //    movil. Si existe, se acabo: no hace falta enseñar nada mas.
-    if (navigator.share) {
-      navigator.share({ title: 'Mis registros · Psicolinks', text: t }).catch(function(){});
-      return;
-    }
-    // 2) Plan B para Chrome y Firefox de escritorio, que no lo traen.
-    var ops = document.getElementById('envio-ops');
-    if (!ops) return;
-    var wa = document.getElementById('env-wa'),
-        mail = document.getElementById('env-mail'),
-        largo = document.getElementById('env-largo');
-    // Aqui si hay tope: wa.me y mailto meten el texto en la direccion.
-    if (encodeURIComponent(t).length > 1800) {
-      wa.hidden = true; mail.hidden = true; largo.hidden = false;
-    } else {
-      wa.hidden = false; mail.hidden = false; largo.hidden = true;
-      wa.href = 'https://wa.me/?text=' + encodeURIComponent(t);
-      mail.href = 'mailto:?subject=' + encodeURIComponent('Mis registros · Psicolinks') +
-                  '&body=' + encodeURIComponent(t);
-    }
-    ops.hidden = false;
-    b.setAttribute('aria-expanded', 'true');
-  }
-
-  document.getElementById('enviar').addEventListener('click', function(){
-    enviarRegistro(comoTexto(), this);
+  
+  /* Enviar a mi psicólog@: se pide el correo, se guarda y se abre el programa
+     de correo del propio usuario. La lógica está en enviar-psicolinks.js. */
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.PL_correo) PL_correo.montar({ boton:'enviar', caja:'envio-correo',
+      campo:'env-email', ir:'env-ir', error:'env-error',
+      asunto:'Mis registros · Psicolinks', texto:comoTexto });
   });
 
 
@@ -745,6 +722,7 @@
   pintar();
 })();
 </script>
+<script src="/enviar-psicolinks.js" defer></script>
 <script src="/buscador-psicolinks.js" defer></script>
 <script src="cookies-psicolinks.js" defer></script>
 <script type="text/plain" data-categoria="analiticas" src="https://www.googletagmanager.com/gtag/js?id=G-8KY8MR3L9Y"></script>

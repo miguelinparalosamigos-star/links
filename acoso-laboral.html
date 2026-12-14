@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Acoso laboral: qué hacer","image":"https://psicolinks.com/ilustraciones/trabajo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/acoso-laboral.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Distingue acoso de un mal jefe</h3>
   <p>No todo conflicto laboral es acoso. Se habla de acoso cuando hay conductas repetidas y sostenidas en el tiempo dirigidas a una persona concreta: aislarla, ridiculizarla, vaciarla de funciones o sobrecargarla a propósito, desacreditarla ante los demás. Un jefe exigente, un mal ambiente o una bronca puntual son otra cosa, aunque también desgasten.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no necesitas etiquetarlo para actuar, pero sí para saber por dónde: si es acoso, hay vías formales; si es un entorno tóxico, la decisión suele ser otra.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La más importante</p>
   <h3>Documenta desde hoy</h3>
   <p>Es lo que más lamenta no haber hecho quien pasa por esto. Sin registro, todo queda en tu palabra contra la suya, y a los seis meses no recuerdas fechas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> lleva un registro con fecha, hora, qué pasó, quién estaba delante y cómo te afectó. Guarda correos y mensajes en un sitio que no sea el ordenador de la empresa, y no uses el correo corporativo para esto.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>No te aísles, que es justo lo que busca</h3>
   <p>El aislamiento es a la vez táctica y consecuencia: te apartan y tú acabas apartándote por vergüenza. Y en soledad todo se interpreta peor y se aguanta menos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> habla con alguien de fuera del trabajo y, si puedes, con algún compañero de confianza. Testigos y apoyo cambian mucho las cosas, tanto por dentro como en un procedimiento.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Usa las vías que existen</h3>
   <p>Casi nadie sabe qué tiene a mano. En España puedes acudir al protocolo de acoso de la empresa —si lo hay, y por ley debería—, a la representación sindical, al servicio de prevención de riesgos laborales, a la Inspección de Trabajo y, si hace falta, a un abogado laboralista. Muchos sindicatos orientan gratis.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> da un paso formal antes de que te consuma: una consulta con el sindicato o con la Inspección no te compromete a nada y te aclara el terreno.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Separa tu valor de lo que está pasando</h3>
   <p>El acoso funciona convenciéndote de que eres el problema: que no vales, que eres flojo, que exageras. Después de meses, esa voz suena a tuya. No lo es.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> contrasta con gente que te conozca profesionalmente de antes o de fuera. Y guarda evidencias de tu trabajo bien hecho: te van a servir para el procedimiento y para tu cabeza.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Pon fecha a decidir</h3>
   <p>Aguantar indefinidamente esperando a que cambie tiene un coste alto en salud, y muchas veces no cambia. Eso no significa irse mañana: significa no dejar la decisión abierta para siempre.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

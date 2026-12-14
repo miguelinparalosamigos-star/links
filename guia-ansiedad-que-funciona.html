@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -204,7 +219,9 @@
     <p>Ordenarte no pensar en algo lo trae de vuelta con más fuerza. La alternativa no es controlar el pensamiento, sino cambiar tu relación con él: dejarlo pasar sin discutirlo ni obedecerlo.</p>
   </div>
 
-<h2>Lo que sí funciona</h2>
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Lo que sí funciona</h2>
   <div class="criterio">
     <h3>1. La exposición gradual</h3>
     <p>Acercarte a lo que temes de forma progresiva, planificada y sin las muletas de seguridad, y quedarte el tiempo suficiente para comprobar qué pasa de verdad. Es el ingrediente activo de los tratamientos eficaces para fobias, pánico y ansiedad social. No consiste en aguantar heroicamente: se hace por escalones, empezando por lo que te genera una ansiedad manejable.</p>
@@ -244,7 +261,7 @@
 
 <footer class="site-footer">
   <p>Guía gratuita de psicoeducación. No sustituye la valoración de un profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

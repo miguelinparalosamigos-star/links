@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Superar una ruptura","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/superar-una-ruptura.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La más importante al principio</p>
   <h3>Corta el contacto (de verdad)</h3>
   <p>Seguir hablando, mirar sus redes o quedar "como amigos" nada más romper mantiene la herida abierta: cada contacto reinicia el duelo desde cero y no deja que cicatrice. No es rencor, es cuidarte. El contacto cero, al menos durante un tiempo, es lo que más ayuda a avanzar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> silencia o deja de seguir sus perfiles, guarda (o borra) los recuerdos que te hacen recaer, y pon una regla clara: nada de mensajes "para ver cómo está". Cuanto menos combustible le des, antes baja el fuego.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Permítete estar mal</h3>
   <p>Forzarte a "superarlo ya" o a hacer como si no pasara nada solo alarga el proceso. Estar triste, echar de menos o llorar tras una ruptura no es debilidad: es un duelo normal. Dejarlo salir, sin regodearte en él, es parte de curarlo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> date permiso para sentirlo sin juzgarte ("es normal que duela"). Si te ayuda, reserva un rato para desahogarte —escribir, llorar, hablarlo— en vez de tragártelo todo el día. Sentirlo a ratos cansa menos que pelear por no sentir.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Deja de idealizar: recuerda lo real</h3>
   <p>Cuando echas de menos, la mente hace trampa: recuerda solo lo bueno y borra por qué la relación no funcionaba. Así parece que perdiste un paraíso. Recuperar la foto completa —lo bueno y lo malo— te devuelve el suelo bajo los pies.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe una lista honesta de las cosas que no iban, de cómo te sentías de verdad en los malos momentos. Cuando te asalte la nostalgia, léela. No es para odiar a nadie; es para recordar la realidad, no la versión maquillada.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>Reconstruye tu vida y tu "yo"</h3>
   <p>Una relación se come parte de tu tiempo, tus planes y hasta tu identidad. Al romper queda un hueco, y la clave no es esperar a que se llene solo, sino ir llenándolo tú a propósito: recuperar quién eras y descubrir quién quieres ser ahora.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> retoma cosas que dejaste aparcadas (aficiones, gente, planes), prueba algo nuevo que te apetezca, y reconecta con amigos a los que veías menos. Cada pequeño paso te recuerda que tienes una vida propia, más allá de la relación.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuida el cuerpo y la rutina</h3>
   <p>En pleno bajón es fácil dormir fatal, comer regular y quedarte tirado. Pero el cuerpo sostiene al ánimo: cuando se descuida, todo se ve más negro. Mantener unas rutinas mínimas es un salvavidas los primeros días.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> intenta mantener horarios de sueño y comidas, muévete un poco cada día (aunque sea un paseo) y evita usar el alcohol como parche. No hace falta hacerlo perfecto; con sostener lo básico, el ánimo aguanta mejor.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>No lo lleves a solas</h3>
   <p>El "no quiero dar la lata con lo mismo" lleva a aislarse justo cuando más falta hace la gente. Apoyarte en quien te quiere no es ser una carga: es lo que hace que el proceso pese menos y se acorte.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

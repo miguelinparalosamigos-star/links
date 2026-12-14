@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando la terapia no funciona","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/cuando-la-terapia-no-funciona.html","inLanguage":"es-ES"}
@@ -241,37 +276,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que evita abandonar demasiado pronto</p>
   <h3>Antes de nada, mira cuánto llevas</h3>
   <p>Las primeras sesiones son de recoger información y casi nunca se nota nada; eso no es que no funcione, es que todavía no ha empezado. Y hay tratamientos que empeoran las cosas al principio a propósito —la exposición, por ejemplo— porque acercarse a lo que uno evita sube la ansiedad antes de bajarla.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si llevas menos de cinco o seis sesiones, la pregunta no es «¿funciona?» sino «¿sé qué estamos haciendo y para qué?». Si no lo sabes, eso sí se pregunta ya.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Comprueba si hay objetivos escritos, o si estáis conversando</h3>
   <p>Es la causa más frecuente de terapias que no avanzan: sesiones agradables, se sale más ligero, y a los seis meses la vida está igual. Una terapia con rumbo tiene <strong>objetivos concretos y una forma de saber si se van cumpliendo</strong>, aunque sean pequeños.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escríbelos tú si no los hay y llévalos: «quiero volver a coger el metro», «quiero discutir sin gritar». La hoja es <a href="/mis-objetivos-de-terapia.html">mis objetivos de terapia</a>, y llevarla a la próxima sesión cambia la conversación entera.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Dilo en la sesión. Es incómodo y es lo que más lo arregla</h3>
   <p>Muchísima gente se va sin decir nada, y el profesional se queda sin saber qué pasó. Y hay algo que conviene saber: <strong>los baches y los desencuentros son normales</strong>, y hablarlos suele mejorar la terapia en vez de romperla. Un buen profesional lo agradece; si se pone a la defensiva, eso ya te ha dado información.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una frase basta: «llevo un tiempo con la sensación de que no avanzamos y quería decírtelo». Si te cuesta prepararla, <a href="/preparar-una-conversacion.html">preparar una conversación</a>.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Mira si el problema es la terapia o es lo de fuera</h3>
   <p>A veces no avanza porque hay algo que no se puede arreglar desde una consulta: una casa donde no se puede dormir, una relación de la que no se puede salir sin dinero, un trabajo que enferma, un dolor físico sin diagnosticar. Y también pasa que el trabajo entre sesiones no se está haciendo — que es donde ocurre la mitad del tratamiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sé sincero contigo primero: ¿has hecho lo que quedaba en hacer? Si no, ese es el tema de la próxima sesión, y no da vergüenza: casi nadie lo hace las primeras semanas.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Y hay señales que no son «no avanzamos»: son malas señales</h3>
   <p>Distinto de una terapia que no arranca. Que te hable de sus problemas más que de los tuyos, que te diga que sabe lo que te pasa sin haberte preguntado, que no te explique en qué consiste lo que hacéis, que se enfade si preguntas, que te desaconseje ver a tu médico, que insinúe que si no mejoras es porque no quieres. Y cualquier cosa que cruce lo personal.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ahí no hay que hablarlo: hay que irse. Y si ha habido algo grave, se puede poner en conocimiento del colegio profesional correspondiente. Para elegir otra vez, <a href="/elegir-psicologo.html">elegir psicólogo</a>.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cambiar de profesional no es empezar de cero</h3>
   <p>Es la creencia que más gente retiene en una terapia que no le sirve. Pero te llevas lo aprendido, sabes mucho mejor qué necesitas y qué no te encaja, y eso hace que el segundo intento suela ir bastante más rápido que el primero.</p>
@@ -290,7 +327,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

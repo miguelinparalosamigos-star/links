@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Pensamientos que no quieres tener","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/pensamientos-que-no-quieres-tener.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Tener un pensamiento no dice nada de ti</h3>
   <p>Un pensamiento no es un deseo ni una intención: es ruido mental que le pasa a todo el mundo, incluidas las personas más buenas y equilibradas. Que aparezca algo horrible en tu cabeza no te hace mala persona ni significa que lo vayas a hacer.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> recuérdate que un pensamiento intrusivo es solo eso, un pensamiento suelto, no un plan ni un reflejo de quién eres. Todos los tenemos; la mayoría ni les hace caso.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Cuanto más luchas por no pensarlo, más vuelve</h3>
   <p>La mente hace lo contrario de lo que le ordenas cuando se trata de no pensar en algo. Intenta ahora no pensar en un oso blanco: ahí lo tienes. Pelear por apartar un pensamiento es justo lo que lo mantiene.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> en vez de esforzarte por quitarlo, déjalo estar sin darle importancia. Suena raro, pero rendirte a que aparezca —sin engancharte— es lo que hace que se vaya solo.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Un pensamiento no es un hecho ni una orden</h3>
   <p>Que tu mente diga "¿y si...?" o te lance una imagen que te asusta no lo convierte en real, ni en algo que tengas que hacer, ni en una señal de nada. Es una ocurrencia, no la verdad ni un mandato.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando llegue el pensamiento, etiquétalo: "esto es solo un pensamiento". No tienes que responderle, obedecerlo ni comprobar si es cierto. Déjalo pasar.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>No hagas rituales ni comprobaciones para calmarlo</h3>
   <p>Comprobar, repetir, evitar, rezar o buscar que te tranquilicen alivia un momento… y agranda el problema, porque le confirma a tu cabeza que el pensamiento era peligroso. Es el motor que lo mantiene girando.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando el pensamiento te empuje a comprobar o a buscar alivio, aguántate las ganas y deja la duda ahí sin "resolverla". Incomoda al principio; después, el pensamiento pierde toda su fuerza.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Déjalos pasar sin engancharte</h3>
   <p>Los pensamientos son como coches que pasan por delante: puedes verlos llegar y marcharse sin subirte a ninguno. Cuanto menos reaccionas y menos los persigues, menos vuelven y menos molestan.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> observa el pensamiento sin empujarlo ni perseguirlo, como una nube que cruza el cielo. Sigue con lo que estabas haciendo aunque él siga ahí un rato; se irá difuminando.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>No decidas quién eres por tu peor pensamiento</h3>
   <p>Tú eres lo que haces y lo que te importa, no la ocurrencia más fea que cruza tu mente. De hecho, que un pensamiento te asuste tanto muestra que va en contra de tus valores, no a favor de ellos.</p>
@@ -312,7 +349,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

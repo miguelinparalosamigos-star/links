@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando no tienes ganas de nada","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/cuando-no-tienes-ganas-de-nada.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La clave de todo</p>
   <h3>Primero la acción, luego las ganas</h3>
   <p>El error más común es esperar a tener ganas para empezar. Cuando el ánimo está bajo, las ganas no vienen solas: aparecen <em>después</em> de empezar a hacer algo, no antes. Así que no esperes a que apetezca; empieza el gesto más pequeño y deja que las ganas te alcancen por el camino.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige una sola cosa y dile a tu cabeza «solo cinco minutos». Empezar es lo difícil; casi siempre, cuando llevas un rato, seguir cuesta mucho menos de lo que temías.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Hazlo ridículamente pequeño</h3>
   <p>Con el ánimo por los suelos, «ordenar la casa» o «hacer deporte» es una montaña que paraliza. La solución no es apretar los dientes: es partir la tarea hasta que sea tan pequeña que sea casi imposible no hacerla.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> baja el listón al mínimo: en vez de «entrenar», ponte las zapatillas. En vez de «recoger», friega un plato. En vez de «salir», asómate a la puerta. Hecho lo mínimo, muchas veces sale lo demás; y si no, ya has ganado.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Recupera, a propósito, lo que te daba vida</h3>
   <p>El ánimo bajo apaga justo lo que antes disfrutabas, y al dejar de hacerlo, el ánimo baja aún más. Es un círculo. Para romperlo hay que reintroducir esas cosas de forma deliberada, aunque de entrada no apetezcan.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz una lista de 5 cosas pequeñas que antes te gustaban (una canción, un café fuera, una llamada, un paseo). Programa una al día, como una cita. No esperes sentir mucho al principio; el gusto vuelve con la repetición.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>Muévete un poco, aunque sea poco</h3>
   <p>De todo lo que sube el ánimo sin receta, el movimiento es de lo más potente y con más respaldo. No hablamos de machacarte en el gimnasio: un poco de actividad suave, casi cada día, ya cambia cómo te sientes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sal a andar 10–15 minutos, a poder ser con algo de luz natural. Si es a la misma hora, mejor: se convierte en costumbre y deja de depender de las ganas. Poco y sostenido gana a mucho y de vez en cuando.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Ojo con la cama y el móvil</h3>
   <p>Quedarte en la cama o pasar horas haciendo scroll calma un momento, pero a la larga hunde más: el cuerpo se apaga y la cabeza se llena de comparaciones. No es falta de voluntad; es que esos refugios engañan.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pon dos anclas simples: levántate a una hora fija (aunque no tengas plan) y sal de la habitación por el día. Cambiar de sitio y de postura ya le manda a tu cuerpo la señal de que el día empieza.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>No lo lleves a solas</h3>
   <p>El ánimo bajo empuja a aislarse («no quiero molestar», «no tengo nada que contar»), y el aislamiento lo empeora. No hace falta una gran conversación: un mínimo contacto ya rompe la espiral.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

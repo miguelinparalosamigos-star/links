@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Pesadillas que se repiten","image":"https://psicolinks.com/ilustraciones/sueno.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/pesadillas-que-se-repiten.html","inLanguage":"es-ES"}
@@ -256,37 +291,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que evita tratar una cosa por otra</p>
   <h3>Distingue la pesadilla del terror nocturno</h3>
   <p>No son lo mismo y se tratan distinto. En la pesadilla te despiertas, te acuerdas de lo que soñabas y te cuesta volver a dormir; suele ser de madrugada. En el terror nocturno te incorporas gritando o agitado, no te enteras, y por la mañana no te acuerdas de nada —quien se acuerda es el que duerme al lado—; suele pasar en la primera parte de la noche.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si no te acuerdas de nada y te lo cuentan, no busques cómo tratar pesadillas: eso es otra cosa y lo mira un médico, sobre todo si hay ronquidos fuertes con pausas o si te mueves mucho.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Escríbela entera, una sola vez</h3>
   <p>Suena al revés y no lo es. Lo que mantiene una pesadilla recurrente es, en parte, el esfuerzo por no pensar en ella durante el día: cuanto más se aparta, más vuelve por la noche. Ponerla por escrito de día, despierto y con luz, le quita bastante fuerza y además te deja ver la estructura: casi siempre hay un punto concreto donde la cosa se tuerce.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escríbela de día, no a las cuatro de la mañana. Y una sola vez: esto no es un diario de pesadillas y repasarla cada noche no ayuda.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Cámbiale el final y ensáyalo despierto</h3>
   <p>Esta es la técnica que recomienda la Academia Americana de Medicina del Sueño para las pesadillas recurrentes, y se llama ensayo en imaginación. Consiste exactamente en esto: coges la pesadilla escrita, decides un punto a partir del cual las cosas van de otra manera, y escribes esa versión nueva. Después la ensayas despierto, imaginándola, unos minutos al día. No es autoengaño: es darle a tu cabeza otra versión disponible para cuando llegue la noche.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cambia el final por algo que te resulte creíble a ti —no hace falta que sea heroico, vale con que te salgas, que llegue alguien o que la escena cambie de sitio—, y ensáyalo entre cinco y diez minutos al día, de día. La mayoría de la gente que lo hace nota cambios en dos o tres semanas.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No te quedes en la cama dándole vueltas</h3>
   <p>Después de una pesadilla, quedarse en la cama repasándola hace dos cosas malas a la vez: la refuerza y le enseña a tu cuerpo que la cama es sitio de estar en tensión. Es la misma regla que en el insomnio, y por el mismo motivo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si a los veinte minutos no vuelves a dormirte, levántate, ve a otra habitación con poca luz y haz algo aburrido hasta que te entre sueño otra vez. Volver a la cama solo cuando tengas sueño.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Mira lo que estás poniendo antes de dormir</h3>
   <p>Hay tres cosas que multiplican las pesadillas y que casi nadie relaciona: el alcohol —que fragmenta la segunda mitad de la noche, que es la de los sueños—, dormir poco varios días seguidos, que produce un rebote, y las series o noticias fuertes justo antes de acostarse. No es que sean la causa, pero suben el volumen.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> apunta dos semanas a qué hora te acostaste, qué habías bebido y qué habías visto, con el <a href="/diario-de-sueno.html">diario de sueño</a>. Los patrones aquí saltan a la vista.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6 · La que dice cuándo parar de hacerlo por tu cuenta</p>
   <h3>Si son de algo que pasó de verdad, cambia el plan</h3>
   <p>Cuando la pesadilla reproduce algo que viviste —un accidente, una agresión, una pérdida— sigue siendo la misma técnica la que se recomienda, pero <strong>no es para hacerla a solas</strong>. Reescribir una escena real remueve más de lo que uno calcula, y hacerlo sin nadie al lado puede dejarte peor esa semana.</p>
@@ -305,7 +342,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

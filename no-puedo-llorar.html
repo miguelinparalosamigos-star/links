@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"No puedo llorar aunque quiera","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/no-puedo-llorar.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>No llorar no significa que no te importe</h3>
   <p>Es el miedo de fondo de casi todo el que llega con esto: «si no lloro por mi padre, es que soy un desalmado». No funciona así. Llorar es una respuesta más, no el medidor del cariño, y hay gente que se ha pasado la vida aprendiendo a no hacerlo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quítale ese significado. La pregunta útil no es «¿por qué no lloro?», es «¿qué hago yo con lo que siento, si no es eso?».</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · De dónde suele venir</p>
   <h3>Mira si aprendiste a no hacerlo</h3>
   <p>En muchas casas llorar tenía consecuencias: burla, castigo, o un adulto que se derrumbaba y al que había que sostener. Si de pequeño llorar salía caro, el cuerpo aprende a cortarlo antes de que llegue, y eso no se desaprende con voluntad.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pregúntate qué pasaba en tu casa cuando llorabas. Muchas veces ahí está toda la explicación, y verla ya afloja algo.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Comprueba si es bloqueo o es apagón general</h3>
   <p>No es lo mismo no poder llorar que no sentir nada. Si además no disfrutas de lo que te gustaba, no te enfadas, no te ilusionas y todo está en gris, eso ya no es un bloqueo del llanto: es un apagón, y ese sí tiene nombre y tratamiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sitúate con el <a href="/tests.html">test de depresión</a>. Y si vienes de algo muy duro, mira también el <a href="/test-de-estres-postraumatico.html">cribado de estrés postraumático</a>: el embotamiento es uno de sus síntomas.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Deja de intentar provocarlo</h3>
   <p>Poner la película triste a propósito para «soltar» suele salir mal: te quedas mirándote a ver si llegas a llorar, y esa vigilancia es exactamente lo que lo impide. Es lo mismo que intentar dormirte a la fuerza.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> deja de perseguirlo. Si llega, llega; si no, no pasa nada. Lo que sí puedes hacer es ponerte en situaciones donde no tengas que sostener el tipo delante de nadie.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Escríbelo, que para esto sirve</h3>
   <p>Cuando la vía del llanto está cerrada, escribir es la que mejor la sustituye: pone en palabras lo que está atascado, y tiene apoyo empírico razonable, sobre todo en quien le da muchas vueltas a las cosas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> veinte minutos, tres días seguidos, sobre lo que te pasó y cómo lo llevas. Sin releerlo y sin corregir. No busca que llores: busca que salga de otra manera.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Mira si el cuerpo lo está sacando por otro lado</h3>
   <p>Lo que no sale por un sitio suele salir por otro: contracturas, mandíbula apretada, digestiones, dolores de cabeza, dormir mal. Eso también es una forma de estar afectado, y muchas veces es la única visible.</p>
@@ -309,7 +346,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -211,6 +211,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Miedo a que te despidan","image":"https://psicolinks.com/ilustraciones/trabajo.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/miedo-a-que-te-despidan.html","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que explica por qué estás tan cansado</p>
   <h3>La incertidumbre cansa más que la mala noticia</h3>
   <p>Suena raro y está bastante bien descrito: la gente que teme perder el trabajo suele estar peor que la que ya lo ha perdido. Tiene lógica. Ante un despido puedes hacer cosas —cobrar, buscar, reorganizarte—; ante «puede que sí, puede que no» no puedes hacer nada, y el cuerpo se queda en alerta durante meses. Si estás agotado sin que haya pasado nada todavía, no es que exageres.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponle nombre cuando lo notes: «esto es la incertidumbre, no es que haya pasado algo». Distinguir entre lo que ha ocurrido y lo que temes que ocurra es la mitad del trabajo.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Separa lo que sabes de lo que estás rellenando</h3>
   <p>En una empresa con rumores, el cerebro rellena los huecos con la peor versión: una reunión a la que no te invitan pasa a ser «ya está decidido». No es que seas desconfiado; es que la falta de información se rellena sola, y siempre a la baja.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz dos columnas: lo que sabes con certeza y lo que estás suponiendo. Con el <a href="/registro-de-pensamientos.html">registro de pensamientos</a> sale solo, y suele quedar una columna muy corta y otra muy larga.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Ponle hora a la preocupación en vez de llevarla todo el día</h3>
   <p>Este es de los pocos casos donde la técnica funciona casi sola, porque el tema vuelve veinte veces al día y siempre con lo mismo. Prohibirte pensarlo no funciona; aplazarlo sí.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quince minutos a una hora fija, ni de noche ni en la cama, y el resto del día se apunta y se aparca. Tienes la hoja en <a href="/tiempo-de-preocupacion.html">tiempo de preocupación</a>.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Prepara el plan B, y luego guárdalo</h3>
   <p>Tener un plan hecho baja la ansiedad de verdad, porque convierte una amenaza difusa en un problema con pasos. Pero repasarlo cada noche lo convierte en otra forma de rumiar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> dedícale <strong>una tarde entera, una vez</strong>: cuánto cobrarías, cuánto aguantas con ahorros, a quién avisarías, qué buscarías. Escríbelo, guárdalo y no lo vuelvas a abrir hasta que haga falta o hasta que cambie algo de verdad.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No dejes que se te caiga la vida mientras esperas</h3>
   <p>Lo típico: no me apunto a nada, no gasto, no hago planes, «a ver qué pasa». Pero si esto dura ocho meses, te has quedado ocho meses sin vida y con el mismo miedo. Y encima llegas al momento malo con menos gente alrededor y peor forma.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sigue con lo que sostiene el ánimo aunque no te apetezca: gente, movimiento y algo que no tenga que ver con el trabajo. El <a href="/registro-de-actividades.html">registro de actividades y ánimo</a> sirve para verlo en dos semanas.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Mira si lo que hay es miedo o ya es otra cosa</h3>
   <p>Hay una diferencia importante entre temer un despido y estar en un sitio que te está haciendo daño. Si te están apartando, humillando o presionando para que te vayas por tu cuenta, eso ya no es incertidumbre: es otra cosa y tiene su propio camino.</p>
@@ -307,7 +344,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

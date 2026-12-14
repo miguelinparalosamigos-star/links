@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Trabajar a turnos o de noche","image":"https://psicolinks.com/ilustraciones/sueno.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/trabajar-a-turnos.html","inLanguage":"es-ES"}
@@ -257,37 +292,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que quita de en medio un consejo que no te vale</p>
   <h3>Deja de intentar «tener un horario normal»</h3>
   <p>El consejo de acostarse siempre a la misma hora está escrito para quien trabaja de día, y a ti no te sirve: tu horario cambia cada semana por contrato. Intentar cumplirlo y no poder es una fuente de culpa añadida que no arregla nada. Lo que sí se puede es tener un ritual de acostarse igual aunque la hora cambie: la misma secuencia de cosas, en el mismo orden, dure lo que dure.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige tres cosas —ducha, persiana, cinco páginas de algo— y hazlas siempre en ese orden antes de dormir, sean las ocho de la mañana o las once de la noche. Lo que le da la señal al cuerpo es la secuencia, no el reloj.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Ponte gafas de sol para volver a casa</h3>
   <p>Esta es la medida que menos gente conoce y de las que más hacen. Al salir del turno de noche te da de lleno la luz de la mañana, y esa luz le dice a tu reloj interno que empieza el día justo cuando tú vas a acostarte. Con eso, dormir tres horas después es pelear cuesta arriba.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> gafas de sol oscuras desde que sales hasta que entras en casa, y persiana bajada nada más llegar. Lo recoge la American Academy of Sleep Medicine en su hoja sobre turnos, y no cuesta nada.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>La siesta, corta y a su hora</h3>
   <p>Dormir un rato antes del turno o durante él mejora de verdad el estado de alerta, pero pasarse la empeora: por encima de media hora entras en sueño profundo y te levantas más atontado que antes. Las horas en las que el cuerpo más pide dormir son entre las dos y las cinco de la madrugada y entre las dos y las cinco de la tarde.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> treinta minutos como máximo y con alarma. Si tu turno lo permite, la siesta operativa en mitad de la noche es la que más rinde; si no, una antes de entrar.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>La cafeína, en la primera mitad del turno</h3>
   <p>No hace falta quitarla —es de las pocas ayudas legales que tienes— pero sí ordenarla. Tomada en la segunda mitad de la noche sigue en el cuerpo cuando llegas a casa y te destroza el sueño de la mañana, que es el que ya tienes tocado.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> café en las primeras horas del turno y nada a partir de la mitad. Y ojo con las bebidas energéticas de madrugada, que llevan mucha más de la que parece.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5 · La que más se nota y la que menos se hace</p>
   <h3>Dormir de día es un problema de luz y de ruido, no de fuerza de voluntad</h3>
   <p>La habitación en la que duermes de día tiene enfrente al sol y a un vecindario entero despierto. No es que duermas mal por nervios: es que tienes luz y ruido, y eso lo aguanta mal cualquiera. Aquí sí que arreglar el entorno vale más que cualquier técnica.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> oscuridad total —persiana, cortina o antifaz—, ruido tapado con un sonido constante o tapones, móvil apagado de verdad y un cartel en la puerta. Y avisar en casa, que es la parte que más se olvida y la que más despertares evita.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Vigila lo que se está llevando por delante</h3>
   <p>El trabajo a turnos pasa factura más allá del sueño: se asocia a más problemas digestivos, a más riesgo cardiovascular y a más bajón anímico, y desordena la vida social, que es una parte del asunto de la que casi nadie habla. Que te cueste sostener amistades trabajando de noche no es cosa tuya: es que quedas cuando los demás duermen.</p>
@@ -308,7 +345,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

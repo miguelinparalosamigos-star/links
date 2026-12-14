@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Sentirse solo","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/sentirse-solo.html","inLanguage":"es-ES"}
@@ -241,37 +276,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que evita empezar por el sitio equivocado</p>
   <h3>No es lo mismo estar solo que sentirse solo</h3>
   <p>Hay gente que vive sola y no se siente sola, y gente que se siente sola en una casa llena o en una pareja. Lo que hace la diferencia no es el número de personas: es <strong>si te sientes visto por alguna</strong>. Por eso «sal más» funciona tan poco: puedes salir todos los sábados y volver igual.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> antes de nada, mira cuál de las dos tienes. Si tienes gente pero no te sientes con nadie, el trabajo no va de conocer a más: va de ir más al fondo con dos o tres.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>La soledad tira hacia dentro, y ahí está la trampa</h3>
   <p>Cuando llevas un tiempo solo, la cabeza se pone a la defensiva: interpreta los silencios como rechazo, das por hecho que molestas, y acabas retirándote un poco más. No es que seas raro — es lo que hace la soledad sostenida, y es la razón de que se alimente sola.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando pienses «no le voy a escribir, seguro que está liado», trátalo como lo que es: una predicción, no un hecho. Escríbele y mira qué pasa de verdad. Puedes anotarlo en <a href="/experimento-conductual.html">experimento conductual</a> para no fiarte de la memoria.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Escribe primero tú, y a menudo</h3>
   <p>Casi todo el mundo espera. Y como todos esperan, no pasa nada, y cada uno concluye que a los demás no les interesa. Hay un dato que consuela bastante: la gente valora mucho más de lo que uno cree que le escriban, y casi nadie lo hace porque teme molestar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una regla mecánica funciona mejor que las ganas: dos mensajes a la semana a dos personas distintas. Sin motivo, sin esperar respuesta larga. «Me he acordado de ti» es suficiente.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>La calidad se construye repitiendo, no en la primera cita</h3>
   <p>Las amistades adultas no salen de un encuentro bueno: salen de <strong>vernos muchas veces en el mismo sitio</strong>. Por eso funcionan tan bien las actividades con horario fijo y tan mal las quedadas de «a ver cuándo nos vemos». No hace falta caer bien: hace falta coincidir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> busca algo con día y hora semanal —un deporte, un coro, un voluntariado, una clase— y comprométete a tres meses antes de juzgar si funciona. Los dos primeros son siempre raros.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No confundas la soledad con el ánimo bajo, aunque vengan juntos</h3>
   <p>Se retroalimentan y se parecen: los dos quitan ganas de quedar. Pero se tratan al revés. La soledad mejora con contacto; el ánimo bajo, con actividad y con ayuda profesional, y si solo le metes vida social a alguien hundido, acaba agotado y con la sensación de que ni eso le funciona.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si llevas semanas sin ganas de nada —también de lo que antes te gustaba y hacías solo—, empieza por ahí: <a href="/cuando-no-tienes-ganas-de-nada.html">cuando no tienes ganas de nada</a> y <a href="/test-de-depresion.html">el test de depresión</a>.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Y mientras tanto, que la casa no sea solo silencio</h3>
   <p>No arregla el fondo, pero sostiene el día a día y eso también cuenta: una rutina que te saque a la calle aunque no hables con nadie, sitios con gente alrededor, y algo que te dé una razón para levantarte a una hora. La soledad se lleva mucho peor sin estructura.</p>
@@ -290,7 +327,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

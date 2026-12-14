@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Tomar decisiones difíciles","image":"https://psicolinks.com/ilustraciones/memoria.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/tomar-decisiones-dificiles.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>No existe la opción perfecta (y buscarla te bloquea)</h3>
   <p>Casi todas las opciones tienen su parte buena y su parte mala; la elección ideal y sin riesgo que esperas encontrar no existe. Buscarla es justo lo que te deja clavado semanas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> suelta la idea de la opción perfecta y ponte a buscar una buena, no la mejor de todas las posibles. "Suficientemente buena y decidida" gana a "perfecta y eterna".</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Ordena la cabeza sacándola fuera</h3>
   <p>Dentro de la cabeza las opciones giran sin fin y se mezclan. Al ponerlas por escrito —qué opciones hay, qué pesa en cada una, qué te importa de verdad— se ven con mucha más claridad.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe las opciones con sus pros, sus contras y lo que valoras. Verlo fuera desatasca lo que dentro solo daba vueltas. Te ayuda la guía «Escribir para aclararte».</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Escucha también lo que sientes</h3>
   <p>Las buenas decisiones no salen solo de una lista de pros y contras: lo que sientes —qué opción te deja más tranquilo o más ilusionado— es información valiosa. Ignorar la cabeza o el cuerpo, cualquiera de los dos, suele salir mal.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> además de la lista, fíjate en qué opción te deja el cuerpo mejor. Cuando la razón y lo que sientes apuntan al mismo sitio, sueles ir bien encaminado.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/memoria-pasos.jpg" alt="Los tres tiempos de este tema: lo recuerdas así, das por hecho, lo compruebas"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>Acepta que decidir es renunciar</h3>
   <p>Buena parte del bloqueo no es no saber qué quieres: es no querer perder la otra opción. Pero elegir siempre implica soltar algo, y esa pequeña pérdida es parte del trato, no una señal de que te equivocas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> asume que elegir algo es renunciar a otra cosa, y que no puedes tenerlo todo. Aceptar esa renuncia por adelantado es lo que te destraba para decidir de una vez.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Ponle un límite al darle vueltas</h3>
   <p>Pasado cierto punto, más vueltas no dan más claridad, solo más angustia. La certeza total no va a llegar nunca; a partir de la información razonable, seguir pensando solo alarga el sufrimiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> date un plazo para decidir. Cuando tengas la información suficiente, elige dentro de ese plazo aunque quede algo de duda; la duda del todo no se va, y esperarla es no decidir.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Confía en que podrás con lo que venga</h3>
   <p>El miedo a decidir es en el fondo miedo a las consecuencias. Pero la mayoría de decisiones no son irreversibles, y tú tienes más capacidad de adaptarte y corregir de la que el miedo te deja ver.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

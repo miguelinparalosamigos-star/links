@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -209,14 +224,16 @@
     <p>Si para poner la alarma tienes que abrir una aplicación, acabarás con el teléfono en la mano justo antes de dormir, que es exactamente lo que queríamos evitar. Mejor que tenga botones físicos y funcione solo.</p>
   </div>
 
-<h2>Opciones a considerar</h2>
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Opciones a considerar</h2>
 <p>No he probado cada modelo en un laboratorio: lo que hago es orientarte por perfiles según los criterios de arriba, para que elijas con cabeza. Cada botón te lleva a las opciones que cumplen ese perfil.</p>
   <div class="pick">
     <span class="pick-tag">El básico · primera compra</span>
     <h3>Despertador de amanecer sencillo</h3>
     <p>Simulación de amanecer, alarma de respaldo y poco más. Suficiente si lo que quieres es dejar de despertarte a oscuras y no te vas a poner a configurar nada.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=despertador+de+luz+amanecer" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=despertador+de+luz+amanecer&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -225,7 +242,7 @@
     <h3>Con anochecer simulado y sonidos naturales</h3>
     <p>Además del amanecer, hace el camino inverso por la noche: baja la luz poco a poco para acompañar la rutina de bajada antes de dormir. Es el que mejor encaja con los pasos 2 y 5 de la guía del sueño.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=despertador+luz+amanecer+atardecer+sonidos+naturales" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=despertador+luz+amanecer+atardecer+sonidos+naturales&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -234,12 +251,12 @@
     <h3>Lámpara de luz brillante de 10.000 lux</h3>
     <p>Otra categoría: pensada para sesiones de 20-30 minutos por la mañana cuando vives mañanas muy oscuras. Si estás valorándola por un bajón estacional, coméntalo antes con un profesional.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=lampara+luminoterapia+10000+lux" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=lampara+luminoterapia+10000+lux&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
 <div class="nota"><strong>Un aviso honesto.</strong> Ningún aparato compensa acostarse cada día a una hora distinta. El despertador de luz suma cuando el resto está más o menos en su sitio; si el horario está descolocado, empieza por ahí: te lo cuento en <a href="/dormir-mejor-en-7-pasos.html">Dormir mejor en 7 pasos</a>.</div>
-<p class="disclosure">Los enlaces llevan a Amazon y <strong>no son de afiliado</strong>: no gano nada si compras. Están porque son los productos de los que habla el texto.</p>
+<p class="disclosure">Los enlaces llevan a Amazon y <strong>son de afiliado</strong>: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Están porque son los productos de los que habla el texto.</p>
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
     <p>Soy <strong>Miguel Martínez</strong>, psicólogo colegiado nº&nbsp;CV17649. Paso consulta <strong>online para toda España</strong> y <strong>presencial en Valencia</strong>. Si esto te está pasando de verdad y quieres que alguien mire tu caso, escríbeme y te digo cómo trabajo, sin compromiso.</p>
@@ -250,7 +267,7 @@
 
 <footer class="site-footer">
   <p>Guía orientativa de psicoeducación y consumo, no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

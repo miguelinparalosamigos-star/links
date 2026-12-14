@@ -185,6 +185,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Miedo a los perros","image":"https://psicolinks.com/ilustraciones/miedos.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/miedo-a-los-perros.html","inLanguage":"es-ES"}
@@ -247,37 +282,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que explica por qué no se pasa solo</p>
   <h3>Deja de cruzar de acera: ahí está el problema</h3>
   <p>Cada vez que das un rodeo, el miedo baja al momento y te enseña que cruzar te salvó. Como nunca compruebas lo que habría pasado, el miedo queda intacto y un poco más grande. La evitación es lo que lo mantiene, no lo que lo alivia.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> empieza a contar cuántos rodeos das en una semana. Ese número es tu punto de partida y lo que hay que bajar.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Monta la escalera antes de empezar</h3>
   <p>Nadie pasa de cruzar de acera a acariciar un perro. Se sube por peldaños: ver fotos, ver vídeos, mirar uno atado a lo lejos, estar en el mismo parque, acercarte con dueño delante, tocarlo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escríbela y ordénala de menos a más. Tienes la herramienta hecha en <a href="/jerarquia-de-exposicion.html">jerarquía de exposición</a>.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Quédate hasta que baje, no hasta que puedas</h3>
   <p>La regla que decide si esto funciona o no: si te vas cuando la ansiedad está en lo más alto, la próxima vez será peor. Si te quedas, baja sola —siempre baja— y el cuerpo aprende que se puede estar ahí.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quédate hasta que la ansiedad haya bajado más o menos a la mitad. Apunta cuánto tardó: la próxima vez tardará menos, y verlo escrito es lo que sostiene.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/miedos-pasos.jpg" alt="Los tres tiempos de este tema: aparece el miedo, te vas, subes un peldaño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Empieza con un perro tranquilo y con dueño</h3>
   <p>La exposición se hace en condiciones que puedas controlar, no lanzándote a lo peor. Un perro mayor, tranquilo, atado y con su dueño delante es el escenario donde se empieza.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pídeselo a alguien de confianza. Explícale que necesitas que el perro esté quieto y que tú vas a acercarte a tu ritmo, no al del perro.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Quítate las muletas poco a poco</h3>
   <p>Ir siempre acompañado, cruzar mirando al móvil, llevar algo en la mano por si acaso. Alivian y son la trampa: mientras estén, tu cabeza atribuye a la muleta que no pasara nada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una vez que un peldaño ya te salga con la muleta, repítelo sin ella. Ese segundo paso es el que consolida.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Aprende a leer a un perro, que quita bastante miedo</h3>
   <p>Parte del miedo viene de no saber interpretar lo que hace. Saber qué significan las orejas, el rabo o quedarse rígido convierte a un animal impredecible en uno bastante más legible.</p>
@@ -296,7 +333,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

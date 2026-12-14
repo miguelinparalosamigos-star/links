@@ -197,6 +197,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Dormir mejor en 7 pasos","image":"https://psicolinks.com/ilustraciones/sueno.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/dormir-mejor-en-7-pasos.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -262,43 +297,45 @@
   </nav>
 
   <p class="lead">Están en orden de impacto: si solo cambias uno, empieza por el primero. No hace falta hacerlos todos perfectos; con la mitad bien sostenida notarás la diferencia en una o dos semanas.</p>
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>PASO 1 · EL MÁS IMPORTANTE</p>
   <h3>Levántate siempre a la misma hora</h3>
   <p>Tu reloj interno se ajusta por la hora a la que te levantas, no por la que te acuestas. Una hora fija de despertar —también el fin de semana— es el ancla que ordena todo lo demás.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige una hora de levantarte realista y mantenla ±30 minutos todos los días. Si una noche duermes mal, resiste la tentación de quedarte en la cama: levántate igual y recupera esa noche, no por la mañana.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>PASO 2</p>
   <h3>Luz por la mañana, penumbra por la noche</h3>
   <p>La luz es la señal principal que sincroniza el sueño. Luz intensa al empezar el día adelanta y afianza el ritmo; luz tenue al final lo prepara para dormir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> 10–20 minutos de luz natural en la primera hora del día (mejor al aire libre). Por la noche, baja luces y usa lámparas cálidas en lugar del techo a plena potencia.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>PASO 3</p>
   <h3>Cafeína con horario</h3>
   <p>La cafeína tarda muchas horas en eliminarse: media taza sigue en tu cuerpo por la tarde-noche aunque no lo notes. No solo cuesta más dormirte, también resta profundidad al sueño.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> última cafeína (café, té, refrescos de cola, energéticas) unas 8 horas antes de acostarte. Si te acuestas a las 23:00, corta sobre las 15:00.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>PASO 4</p>
   <h3>La cama es solo para dormir</h3>
   <p>Si trabajas, comes o das vueltas despierto en la cama, tu cerebro aprende que ahí «se está en vela». Reservar la cama para dormir vuelve a asociarla con el sueño.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si llevas ~20 minutos sin dormirte (o te desvelas), sal de la cama, ve a otra estancia con luz tenue, haz algo tranquilo y aburrido, y vuelve solo cuando tengas sueño de verdad.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>PASO 5</p>
   <h3>Media hora de «bajada» antes de dormir</h3>
   <p>El sueño no es un interruptor: es una rampa. Pasar de la pantalla o del trabajo directo a la almohada deja el cerebro acelerado. Necesita una transición.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> 30–60 minutos antes, corta lo estimulante (trabajo, noticias, discusiones, scroll) y repite una rutina sencilla: ducha templada, lectura en papel, estiramientos suaves o respiración lenta.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>PASO 6</p>
   <h3>Pon el cuerpo de tu parte</h3>
   <p>Varios hábitos de día deciden la noche: el ejercicio, la cena, el alcohol y la temperatura del dormitorio.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> muévete durante el día (mejor no muy intenso a última hora); cena ligero y no justo antes de acostarte; ojo con el alcohol, que ayuda a caer pero fragmenta el sueño; y deja la habitación fresca (18–19 °C), oscura y silenciosa.</div>
 </div>
-<div class="tool" id="h7">
+<div class="tool" data-n="7" id="h7">
   <p class="tool-kicker"><span class="num" aria-hidden="true">7</span>PASO 7</p>
   <h3>Si te desvelas de madrugada, no luches</h3>
   <p>Despertarse por la noche es normal. El problema aparece cuando empiezas a mirar el reloj y a calcular «cuánto me queda»: eso activa y espabila.</p>
@@ -321,7 +358,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

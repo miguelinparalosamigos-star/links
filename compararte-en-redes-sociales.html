@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Compararte en redes sociales","image":"https://psicolinks.com/ilustraciones/concentracion.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/compararte-en-redes-sociales.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Comparas tu detrás con el escaparate de otro</h3>
   <p>Tú te conoces los días malos, las dudas y lo que no cuentas. De los demás ves lo que han elegido enseñar, de entre lo mejor que les ha pasado. No es una comparación injusta: es que directamente no es una comparación.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando te pilles comparando, pregúntate qué no estás viendo de esa persona. No para consolarte: para recordar que estás mirando media foto.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que de verdad funciona</p>
   <h3>Cuenta las cuentas, no las horas</h3>
   <p>Se suele atacar el tiempo total de pantalla y el problema casi nunca es el tiempo: son cinco o seis cuentas concretas que te dejan peor cada vez. Bajar el tiempo sin tocar esas cuentas no cambia nada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> durante tres días, cada vez que cierres la aplicación anota si sales peor o igual. Al tercer día tendrás la lista de las que te hacen daño, y suele ser cortita.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Silencia, que no es lo mismo que dejar de seguir</h3>
   <p>Mucha gente no quita a nadie por no montar un lío o por no quedar mal. Silenciar resuelve eso: dejas de verlo, sigues siendo seguidor y nadie se entera.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> silencia hoy las cuentas de tu lista, durante dos semanas. No lo anuncies. A las dos semanas decides si las recuperas, y muchas veces ni te acuerdas.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Cambia mirar por hacer</h3>
   <p>El daño no está en las redes: está en pasar el rato mirando vidas en vez de teniendo la tuya. Media hora de consumo pasivo deja peor que media hora de cualquier cosa que hagas tú, aunque sea una tontería.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponle una alternativa concreta al momento en que sueles caer: al llegar a casa, en la cama, en el sofá después de comer. Sin alternativa concreta, la mano vuelve sola al móvil.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuidado con el bucle de publicar y mirar</h3>
   <p>Publicar algo y volver cada diez minutos a ver cuánto ha subido es el mismo mecanismo que una máquina tragaperras: recompensa impredecible. Y deja el ánimo colgando de un número.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te pasa, quita las notificaciones de «me gusta» y ponte una sola revisión al día. Y fíjate si publicas para contar algo o para que te digan que estás bien.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Fuera de la cama y fuera de la primera hora</h3>
   <p>Los dos momentos que más pesan son el último de la noche y el primero de la mañana, porque son los que tiñen el sueño y el día entero. Y son los más fáciles de cambiar.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

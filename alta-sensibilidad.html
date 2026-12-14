@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Alta sensibilidad (PAS): qué se sabe","image":"https://psicolinks.com/ilustraciones/autoestima.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/alta-sensibilidad.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Qué se sabe y qué no</h3>
   <p>La alta sensibilidad —o sensibilidad de procesamiento sensorial— es un rasgo propuesto en los años noventa que describe a personas que procesan los estímulos con más intensidad: les afecta más el ruido, la prisa, el ambiente o las emociones de otros. Hay investigación seria detrás, pero también mucho debate: no es un diagnóstico, no está en los manuales clínicos y los tests que circulan por internet no valen para etiquetar a nadie.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quédate con la parte útil —te conoces mejor— y desconfía de quien te venda cursos, terapias o productos «para PAS». Ahí es donde el rasgo se ha convertido en negocio.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más te protege</p>
   <h3>Ojo con que la etiqueta tape otra cosa</h3>
   <p>Esto es lo más importante y casi nadie lo dice. Lo que muchas personas describen como alta sensibilidad encaja también con ansiedad, con rasgos autistas, con TDAH o con haber crecido en un ambiente donde había que estar muy pendiente de los demás. Ponerle la etiqueta bonita a algo tratable retrasa el tratamiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te limita la vida —evitas planes, lo pasas mal a diario, te agotas— no te quedes en la etiqueta: pide una valoración profesional.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Regula la entrada de estímulos</h3>
   <p>Si te satura el ruido y el ajetreo, la intervención más eficaz es la más obvia y la que menos se aplica: reducir la exposición cuando puedes elegir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> tapones o auriculares en el transporte y en sitios ruidosos, luz más tenue por la tarde, hacer la compra a horas tranquilas. Tienes criterios en la guía «Antifaz y tapones» y en «Montar un rincón para concentrarte».</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/autoestima-pasos.jpg" alt="Los tres tiempos de este tema: la voz de dentro, te lo crees, pides la prueba"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Programa la recuperación, no la improvises</h3>
   <p>Después de un día intenso o de un plan social largo necesitas más tiempo de bajada que otras personas. Si no lo cuentas, lo pagas en irritabilidad y en insomnio.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> deja un hueco de descompresión después de los planes que sabes que te cargan, y no encadenes dos días fuertes seguidos si puedes evitarlo.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No confundas sensibilidad con obligación de aguantar</h3>
   <p>Muchas personas que se identifican con este rasgo son también las que absorben los problemas de todo el mundo. Notar mucho lo que le pasa a otro no te obliga a hacerte cargo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> practica decir que no y separar «me afecta» de «tengo que resolverlo». Te ayudan las guías «Poner límites» y «Dejar de complacer a todo el mundo».</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Aprovecha la parte buena, que la hay</h3>
   <p>El mismo procesamiento que te satura te hace captar matices, detectar el estado de ánimo de una sala o disfrutar de la música o del arte con una intensidad que otros no tienen. Es un rasgo, no un defecto.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

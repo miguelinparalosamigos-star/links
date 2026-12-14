@@ -199,6 +199,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -247,37 +282,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Contad cómo era vuestra casa, no cómo será esta</h3>
   <p>Cada uno llega con un manual invisible de la casa en la que creció: a qué hora se cena, si se friega al momento, si se entra sin llamar. Nadie lo ha elegido y todo el mundo lo defiende como si fuera lo normal.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una conversación de media hora contando cómo funcionaba tu casa de pequeño. Se descubren más diferencias en esa charla que en tres meses conviviendo, y sin que nadie tenga que tener razón.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Repartid por tareas, no por porcentajes</h3>
   <p>«Lo hacemos todo a medias» no sobrevive a la primera semana: se convierte en que uno lleva la cuenta y el otro no sabe que hay cuenta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> lista de tareas concretas —compra, basura, baño, papeleo, comida— y cada una con dueño. Se revisa a los dos meses. Es menos romántico y es lo que evita la discusión de «es que siempre me toca a mí».</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Hablad del dinero con números</h3>
   <p>Aquí es donde más se calla y más se acumula. Repartir el alquiler a medias con sueldos muy distintos es justo en apariencia y desigual en la práctica, y el que va justo no lo dice.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> poned los dos números encima de la mesa y decidid: a medias, o proporcional a lo que gana cada uno. Y un bote común para lo de la casa, aparte de lo de cada uno. Escrito, aunque sea en una nota del móvil.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Acordad el rato de estar solo</h3>
   <p>Vivir juntos borra los ratos de estar sin nadie, y para bastante gente eso es lo que más se echa de menos, aunque cueste decirlo porque suena a rechazo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> decidlo en alto y sin que nadie se lo tome a mal: cuánto rato solo necesita cada uno y cuándo. Pedirlo antes de necesitarlo evita tener que pedirlo de mala manera.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Poned una cita fija para lo pendiente</h3>
   <p>Sin un momento acordado, las quejas salen cuando revientan: a las once de la noche y con la palabra «siempre» dentro.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> veinte minutos una vez por semana para lo de la casa. Aburrido a propósito. Es el sitio donde van las cosas pequeñas, y por eso las pequeñas no se hacen grandes.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Decidid qué pasa si sale mal</h3>
   <p>Es la conversación que nadie quiere y la que más tranquilidad da. No es desconfiar: es que si nadie lo ha pensado, una ruptura se decide con prisa y con contrato de por medio.</p>
@@ -298,7 +335,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

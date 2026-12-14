@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -204,7 +219,9 @@
 
 <h2>Señales para levantarte e irte</h2>
 <ul><li>Promesas de curación rápida o garantizada, en un número fijo de sesiones y para cualquier problema.</li><li>Técnicas sin ningún respaldo vendidas como tratamiento: constelaciones, reiki, flores de Bach, «reprogramación» de cualquier cosa, terapias de vidas pasadas.</li><li>Que te desaconseje la medicación pautada por tu médico o que se meta en decisiones médicas.</li><li>Que hable de sus otros pacientes, aunque sea sin nombres.</li><li>Que difumine el marco: relación personal, mensajes fuera de horario sin encuadre, favores.</li><li>Cualquier insinuación de tipo sexual o económico fuera de la tarifa acordada. Esto no es una señal de alarma: es motivo de denuncia al colegio profesional.</li></ul>
-<h2>Preguntas útiles para la primera llamada</h2>
+  <img class="guia-pasos" src="/ilustraciones/tests-pasos.jpg" alt="Los tres tiempos de este tema: te lo preguntas, lo contestas, miras qué hacer"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Preguntas útiles para la primera llamada</h2>
 <p>No hace falta que suenes a inspector; son preguntas normales y cualquier profesional está acostumbrado a responderlas: ¿cuál es tu número de colegiado? ¿tienes experiencia con lo que me pasa? ¿desde qué enfoque trabajas? ¿cada cuánto son las sesiones y cuánto duran? ¿cuál es la tarifa y la política de cancelación?</p>
 <h2>Presencial u online, y cuándo cambiar</h2>
 <p>La terapia por videollamada ha demostrado resultados comparables a la presencial en muchos problemas frecuentes, así que elige por logística y comodidad más que por prejuicio. Lo que sí conviene es tener buena conexión y un sitio donde puedas hablar sin que te oigan, porque si no, acabas censurándote.</p>
@@ -220,7 +237,7 @@
 
 <footer class="site-footer">
   <p>Guía gratuita de psicoeducación. No sustituye la valoración de un profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

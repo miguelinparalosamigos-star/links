@@ -200,6 +200,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Miedo a salir de casa: por dónde empezar","image":"https://psicolinks.com/ilustraciones/miedos.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/miedo-a-salir-de-casa.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -263,37 +298,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Cada vez que no sales, mañana cuesta más</h3>
   <p>Es la regla más importante y la más difícil de aceptar: quedarse en casa alivia hoy y sube el precio de mañana. El miedo no se está quieto mientras esperas: crece.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no esperes a encontrarte mejor para salir. El orden es el contrario: se sale, y con las repeticiones se empieza a estar mejor.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · El tratamiento, en una frase</p>
   <h3>Sal por escalones, todos los días, y sin escapar</h3>
   <p>Salir un día a lo grande y quedarse tres en casa no sirve. Lo que apaga esto es lo pequeño y constante, y quedarse hasta que la ansiedad baja, no irse en el pico.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> monta la escalera: hasta el portal, la manzana, el súper de al lado a primera hora, el súper lleno, el autobús. Cada escalón todos los días hasta que aburra.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Quita las muletas una a una</h3>
   <p>La botella de agua, la pastilla en el bolsillo, ir siempre acompañado, llevar el móvil en la mano, quedarte cerca de la salida. Cada una le dice a tu cabeza que sin ella habría pasado algo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz la lista y ve retirándolas por orden, de la más fácil a la más difícil. Es la parte que más resultado da y la que más se salta la gente.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/miedos-pasos.jpg" alt="Los tres tiempos de este tema: aparece el miedo, te vas, subes un peldaño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Sostén la sensación en lugar de vigilarla</h3>
   <p>El mareo, el corazón acelerado y la sensación de irrealidad son un cuerpo activado. Son desagradables y no son peligrosos, y vigilarlos es lo que los amplifica.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando aparezcan, nómbralos y sigue andando. Nada de tomarte el pulso ni de comprobar si te vas a marear: eso es lo que los mantiene arriba.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuenta con los acompañantes, pero con fecha de caducidad</h3>
   <p>Ir con alguien está bien al principio y se convierte en un problema si se queda para siempre: entonces el que sale es el otro, no tú.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pacta un plan: primero contigo dentro, luego esperando fuera, luego a media calle, luego nada. Con fechas, para que no se eternice.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Apunta lo que haces, no lo que sientes</h3>
   <p>El ánimo del día engaña: en una semana buena parece que todo va bien y en una mala, que no ha servido de nada. Lo que no engaña es el registro de salidas.</p>
@@ -314,7 +351,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

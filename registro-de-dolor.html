@@ -158,7 +158,7 @@
   .hr-acciones button{ font:inherit; font-size:0.9rem; padding:0.55rem 1rem; border-radius:9px;
                        border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; }
   .hr-acciones button:hover{ border-color:var(--accent); color:var(--accent); }
-  @media print{ .hr-form, .hr-acciones, .hr-borrar{ display:none !important; } }
+  @media print{ .hr-form, .hr-acciones, .hr-borrar, .envio-correo{ display:none !important; } }
 
   /* El buscador de la cabecera (sustituye al menú). */
   .pl-buscador{ position:relative; max-width:470px; margin:1rem auto 0; text-align:left; }
@@ -215,6 +215,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  .envio-correo{ margin:0.9rem 0 0; padding:0.95rem 1.05rem; background:var(--surface);
+               border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:11px; }
+  .envio-correo label{ display:block; font-weight:600; font-size:0.94rem; margin:0 0 0.45rem; }
+  .ec-fila{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .ec-fila input{ flex:1 1 14rem; min-width:0; padding:0.65rem 0.8rem; border:1.5px solid var(--border);
+                  border-radius:9px; font-family:inherit; font-size:1rem; color:var(--ink); background:var(--paper); }
+  .ec-fila input:focus{ border-color:var(--accent); outline:none; }
+  .ec-fila input[aria-invalid]{ border-color:#B5541D; }
+  .ec-fila button{ border:none; border-radius:9px; background:var(--accent); color:#fff;
+                   font-family:inherit; font-weight:600; font-size:0.98rem; padding:0.65rem 1.2rem; cursor:pointer; }
+  .ec-error{ font-size:0.85rem; color:#B5541D; margin:0.5rem 0 0; }
+  .ec-nota{ font-size:0.82rem; line-height:1.5; color:var(--ink-soft); margin:0.55rem 0 0; }
+  @media print{ .envio-correo{ display:none !important; } }
+  .hr-acciones .hr-principal{ background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  .hr-acciones .hr-principal:hover{ color:#fff; opacity:0.92; }
 </style>
 </head>
 <body>
@@ -296,10 +311,21 @@
       <p class="sub">De lo más reciente a lo más antiguo.</p>
       <div class="hr-lista" id="hr-lista"></div>
       <div class="hr-acciones">
-        <button type="button" id="hr-imprimir">⬇ Guardar en PDF o imprimir</button>
-        <button type="button" id="hr-csv">Exportar a CSV</button>
+        <button type="button" class="hr-principal" id="hr-enviar" aria-expanded="false">Enviar a mi psicólog@</button>
+        <button type="button" id="hr-imprimir">Descargar en PDF</button>
         <button type="button" id="hr-borrar-todo">Borrar todo</button>
       </div>
+      <div class="envio-correo" id="envio-correo" hidden>
+    <label for="env-email">¿A qué correo se lo mando?</label>
+    <div class="ec-fila">
+      <input type="email" id="env-email" inputmode="email" autocomplete="email" spellcheck="false"
+             placeholder="el correo de tu psicólog@">
+      <button type="button" id="env-ir">Enviar &rarr;</button>
+    </div>
+    <p class="ec-error" id="env-error" hidden>Esa dirección no parece un correo. Míralo otra vez.</p>
+    <p class="ec-nota">Se guarda aquí, en tu dispositivo, para la próxima vez. El correo lo manda tu
+    propio programa de correo: por Psicolinks no pasa nada.</p>
+  </div>
     </div>
   </div>
 
@@ -317,7 +343,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>
@@ -446,26 +472,36 @@
 
   document.getElementById('hr-imprimir').addEventListener('click', function(){ window.print(); });
 
-  document.getElementById('hr-csv').addEventListener('click', function(){
+  /* Lo que va en el correo: la hoja entera, en texto llano. */
+  function comoTexto(){
     var v = leer();
-    var cab = ['cuando'].concat(CAMPOS.map(function(c){ return c.label; }));
-    var filas = v.map(function(e){
-      return ['cuando'].concat(CAMPOS.map(function(c){ return c.k; })).map(function(k){
-        return '"' + String(e[k] == null ? '' : e[k]).replace(/"/g, '""') + '"';
-      }).join(',');
+    if (!v.length) return 'Todavía no hay nada apuntado.';
+    var L = ['Mi registro de dolor', 'Anotaciones: ' + v.length, ''];
+    v.forEach(function(e){
+      L.push(e.cuando || '');
+      CAMPOS.forEach(function(c){
+        if (e[c.k] === '' || e[c.k] == null) return;
+        L.push('  ' + c.label + ': ' + e[c.k]);
+      });
+      L.push('');
     });
-    var csv = '\ufeff' + cab.map(function(c){ return '"' + c + '"'; }).join(',') + '\n' + filas.join('\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = 'pl_dolor.csv';
-    a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    L.push('Hoja del registro: https://psicolinks.com/registro-de-dolor.html');
+    return L.join('\n');
+  }
+  /* Enviar a mi psicólog@: el correo se pide una vez y se guarda aquí. */
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.PL_correo) PL_correo.montar({ boton:'hr-enviar', caja:'envio-correo',
+      campo:'env-email', ir:'env-ir', error:'env-error',
+      asunto:'Mi registro de dolor · Psicolinks', texto:comoTexto });
   });
+
+
 
   pintar();
 })();
 </script>
 <script src="/buscador-psicolinks.js" defer></script>
+<script src="/enviar-psicolinks.js" defer></script>
 <script src="cookies-psicolinks.js" defer></script>
 <script type="text/plain" data-categoria="analiticas" src="https://www.googletagmanager.com/gtag/js?id=G-8KY8MR3L9Y"></script>
 <script type="text/plain" data-categoria="analiticas">

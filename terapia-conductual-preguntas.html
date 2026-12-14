@@ -214,6 +214,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué hago exactamente cuando me pasa?", "acceptedAnswer": {"@type": "Answer", "text": "Es la pregunta que más cambia las cosas, y la que peor se contesta al principio. «Tengo ansiedad» no es una conducta: es una etiqueta. «Salgo del supermercado sin comprar», «miro el móvil cuarenta veces», «no cojo el teléfono», «me tomo dos copas antes de entrar» sí lo son. Lo primero se discute; lo segundo se cuenta, se mide y se cambia."}}, {"@type": "Question", "name": "¿Qué pasa justo antes?", "acceptedAnswer": {"@type": "Answer", "text": "Nada aparece de la nada. Suele haber un momento del día, un sitio, una persona, un pensamiento o un estado del cuerpo que va delante casi siempre. A eso se le llama antecedente, y encontrarlo es media faena: si sabes dónde se enciende, puedes intervenir antes de que se encienda."}}, {"@type": "Question", "name": "¿Qué consigo o de qué me libro justo después?", "acceptedAnswer": {"@type": "Answer", "text": "Esta es la clave de por qué algo se repite aunque te haga daño. Casi todas las conductas que se mantienen están quitando algo desagradable de en medio: la evitación quita ansiedad, la copa quita incomodidad, el móvil quita aburrimiento, gritar acaba la discusión. Funciona a corto plazo, y por eso se repite; el problema es lo que cuesta a largo."}}, {"@type": "Question", "name": "¿Cuántas veces, cuánto dura y desde cuándo?", "acceptedAnswer": {"@type": "Answer", "text": "Sin números no se sabe si algo mejora: la memoria es mala jueza y en una mala semana parece que nada ha cambiado nunca. Una cuenta sencilla durante dos semanas —veces al día, minutos, intensidad del 0 al 10— es la línea de partida contra la que se compara todo lo demás."}}, {"@type": "Question", "name": "¿Qué he dejado de hacer por esto?", "acceptedAnswer": {"@type": "Answer", "text": "Aquí es donde se ve el tamaño real del problema. No en cómo de fuerte es el malestar, sino en cuánta vida se ha llevado por delante: sitios a los que ya no vas, planes que rechazas, cosas que solo haces acompañado. Esa lista suele ser, además, el orden en que se va a recuperar."}}, {"@type": "Question", "name": "¿Qué he probado ya y qué pasó exactamente?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que has intentado sin éxito no es una lista de fracasos: es información. Muchas veces la solución intentada forma parte del problema —evitar, comprobar, buscar tranquilidad, controlar los pensamientos— porque alivia hoy y refuerza mañana. Un profesional necesita saber esto antes de proponerte nada."}}, {"@type": "Question", "name": "¿Qué haría si esto ya no fuera un problema?", "acceptedAnswer": {"@type": "Answer", "text": "Contestar en concreto, no en abstracto: no «estaría bien», sino «volvería a quedar los viernes», «cogería el coche para ir a ver a mi hermana», «dormiría del tirón». Esas frases son los objetivos de la terapia, y son las que dicen si está funcionando."}}, {"@type": "Question", "name": "¿Cómo sabremos, tú y yo, que esto va mejor?", "acceptedAnswer": {"@type": "Answer", "text": "Un buen criterio se puede comprobar sin discutir: dormir seis horas seguidas cuatro noches por semana, entrar solo al supermercado, hacer la llamada que llevas meses aplazando. Si el criterio es «sentirme bien», no hay manera de saber si se avanza."}}, {"@type": "Question", "name": "¿Desde qué enfoque trabajas y por qué encaja con lo mío?", "acceptedAnswer": {"@type": "Answer", "text": "Para los motivos más frecuentes —ansiedad, insomnio, fobias, obsesiones, ánimo bajo— las terapias cognitivo-conductuales y contextuales son las que más evidencia acumulan. Que te lo pueda explicar en cristiano es buena señal; que responda con jerga o vaguedades, no."}}, {"@type": "Question", "name": "¿Vamos a hacer un análisis de qué mantiene esto?", "acceptedAnswer": {"@type": "Answer", "text": "En un enfoque conductual las primeras sesiones se dedican a eso: cuándo pasa, qué va antes, qué viene después y qué lo sostiene. Si a la cuarta sesión no sabrías explicarle a alguien qué mantiene tu problema, dilo en voz alta."}}, {"@type": "Question", "name": "¿Qué voy a tener que hacer entre sesiones?", "acceptedAnswer": {"@type": "Answer", "text": "Esta es la parte que a mucha gente le sorprende: el trabajo de verdad pasa fuera de la consulta. Registros, exposición por pasos, cambios concretos en la semana. Una hora de conversación cada quince días no cambia una conducta que llevas años repitiendo."}}, {"@type": "Question", "name": "¿Cuánto puede durar y cómo lo mediremos?", "acceptedAnswer": {"@type": "Answer", "text": "Para muchos motivos de consulta se suele hablar de entre 8 y 20 sesiones, semanales al principio y espaciándose después. Y la medida no debería ser una impresión: puede ser un cuestionario repetido, un registro o los objetivos concretos que fijasteis al empezar."}}, {"@type": "Question", "name": "¿Qué hacemos si a las X sesiones no mejora?", "acceptedAnswer": {"@type": "Answer", "text": "Una pregunta incómoda y muy útil. La respuesta razonable es: se revisa el análisis, se cambia el plan y, si hace falta, se deriva o se valora consultar con medicina. La respuesta mala es «hay que tener paciencia» sin nada más."}}, {"@type": "Question", "name": "¿Qué pasa con la medicación?", "acceptedAnswer": {"@type": "Answer", "text": "Un psicólogo no receta: esa decisión es de un médico. Para muchos problemas la psicoterapia sola basta, y en otros la combinación va mejor. Lo que nunca debería pasar es que un psicólogo te desaconseje una medicación pautada por tu médico."}}]}
@@ -290,42 +325,44 @@
 
   <p class="bloque-sub">Contestarlas por escrito, aunque sea a medias, hace que la primera sesión rinda el doble.
   No hace falta que sean respuestas buenas: hacen falta respuestas concretas.</p>
-  <div class="tool" id="h1">
+  <div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Pregunta 1</p>
   <h3>¿Qué hago exactamente cuando me pasa?</h3>
   <p>Es la pregunta que más cambia las cosas, y la que peor se contesta al principio. «Tengo ansiedad» no es una conducta: es una etiqueta. «Salgo del supermercado sin comprar», «miro el móvil cuarenta veces», «no cojo el teléfono», «me tomo dos copas antes de entrar» sí lo son. Lo primero se discute; lo segundo se cuenta, se mide y se cambia.</p>
 </div>
-  <div class="tool" id="h2">
+  <div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Pregunta 2</p>
   <h3>¿Qué pasa justo antes?</h3>
   <p>Nada aparece de la nada. Suele haber un momento del día, un sitio, una persona, un pensamiento o un estado del cuerpo que va delante casi siempre. A eso se le llama antecedente, y encontrarlo es media faena: si sabes dónde se enciende, puedes intervenir antes de que se encienda.</p>
 </div>
-  <div class="tool" id="h3">
+  <div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Pregunta 3</p>
   <h3>¿Qué consigo o de qué me libro justo después?</h3>
   <p>Esta es la clave de por qué algo se repite aunque te haga daño. Casi todas las conductas que se mantienen están quitando algo desagradable de en medio: la evitación quita ansiedad, la copa quita incomodidad, el móvil quita aburrimiento, gritar acaba la discusión. Funciona a corto plazo, y por eso se repite; el problema es lo que cuesta a largo.</p>
 </div>
-  <div class="tool" id="h4">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Pregunta 4</p>
   <h3>¿Cuántas veces, cuánto dura y desde cuándo?</h3>
   <p>Sin números no se sabe si algo mejora: la memoria es mala jueza y en una mala semana parece que nada ha cambiado nunca. Una cuenta sencilla durante dos semanas —veces al día, minutos, intensidad del 0 al 10— es la línea de partida contra la que se compara todo lo demás.</p>
 </div>
-  <div class="tool" id="h5">
+  <div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Pregunta 5</p>
   <h3>¿Qué he dejado de hacer por esto?</h3>
   <p>Aquí es donde se ve el tamaño real del problema. No en cómo de fuerte es el malestar, sino en cuánta vida se ha llevado por delante: sitios a los que ya no vas, planes que rechazas, cosas que solo haces acompañado. Esa lista suele ser, además, el orden en que se va a recuperar.</p>
 </div>
-  <div class="tool" id="h6">
+  <div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Pregunta 6</p>
   <h3>¿Qué he probado ya y qué pasó exactamente?</h3>
   <p>Lo que has intentado sin éxito no es una lista de fracasos: es información. Muchas veces la solución intentada forma parte del problema —evitar, comprobar, buscar tranquilidad, controlar los pensamientos— porque alivia hoy y refuerza mañana. Un profesional necesita saber esto antes de proponerte nada.</p>
 </div>
-  <div class="tool" id="h7">
+  <div class="tool" data-n="7" id="h7">
   <p class="tool-kicker"><span class="num" aria-hidden="true">7</span>Pregunta 7</p>
   <h3>¿Qué haría si esto ya no fuera un problema?</h3>
   <p>Contestar en concreto, no en abstracto: no «estaría bien», sino «volvería a quedar los viernes», «cogería el coche para ir a ver a mi hermana», «dormiría del tirón». Esas frases son los objetivos de la terapia, y son las que dicen si está funcionando.</p>
 </div>
-  <div class="tool" id="h8">
+    <img class="guia-pasos" src="/ilustraciones/tests-pasos.jpg" alt="Los tres tiempos de este tema: te lo preguntas, lo contestas, miras qué hacer"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="8" id="h8">
   <p class="tool-kicker"><span class="num" aria-hidden="true">8</span>Pregunta 8</p>
   <h3>¿Cómo sabremos, tú y yo, que esto va mejor?</h3>
   <p>Un buen criterio se puede comprobar sin discutir: dormir seis horas seguidas cuatro noches por semana, entrar solo al supermercado, hacer la llamada que llevas meses aplazando. Si el criterio es «sentirme bien», no hay manera de saber si se avanza.</p>
@@ -346,32 +383,32 @@
   <h2 class="bloque-tit2">Seis preguntas para hacerle al psicólogo</h2>
   <p class="bloque-sub">Son preguntas normales y un buen profesional las agradece. Si alguna incomoda de verdad,
   eso también es información.</p>
-  <div class="tool" id="h9">
+  <div class="tool" data-n="9" id="h9">
   <p class="tool-kicker"><span class="num" aria-hidden="true">9</span>Pregunta 9</p>
   <h3>¿Desde qué enfoque trabajas y por qué encaja con lo mío?</h3>
   <p>Para los motivos más frecuentes —ansiedad, insomnio, fobias, obsesiones, ánimo bajo— las terapias cognitivo-conductuales y contextuales son las que más evidencia acumulan. Que te lo pueda explicar en cristiano es buena señal; que responda con jerga o vaguedades, no.</p>
 </div>
-  <div class="tool" id="h10">
+  <div class="tool" data-n="10" id="h10">
   <p class="tool-kicker"><span class="num" aria-hidden="true">10</span>Pregunta 10</p>
   <h3>¿Vamos a hacer un análisis de qué mantiene esto?</h3>
   <p>En un enfoque conductual las primeras sesiones se dedican a eso: cuándo pasa, qué va antes, qué viene después y qué lo sostiene. Si a la cuarta sesión no sabrías explicarle a alguien qué mantiene tu problema, dilo en voz alta.</p>
 </div>
-  <div class="tool" id="h11">
+  <div class="tool" data-n="11" id="h11">
   <p class="tool-kicker"><span class="num" aria-hidden="true">11</span>Pregunta 11</p>
   <h3>¿Qué voy a tener que hacer entre sesiones?</h3>
   <p>Esta es la parte que a mucha gente le sorprende: el trabajo de verdad pasa fuera de la consulta. Registros, exposición por pasos, cambios concretos en la semana. Una hora de conversación cada quince días no cambia una conducta que llevas años repitiendo.</p>
 </div>
-  <div class="tool" id="h12">
+  <div class="tool" data-n="12" id="h12">
   <p class="tool-kicker"><span class="num" aria-hidden="true">12</span>Pregunta 12</p>
   <h3>¿Cuánto puede durar y cómo lo mediremos?</h3>
   <p>Para muchos motivos de consulta se suele hablar de entre 8 y 20 sesiones, semanales al principio y espaciándose después. Y la medida no debería ser una impresión: puede ser un cuestionario repetido, un registro o los objetivos concretos que fijasteis al empezar.</p>
 </div>
-  <div class="tool" id="h13">
+  <div class="tool" data-n="13" id="h13">
   <p class="tool-kicker"><span class="num" aria-hidden="true">13</span>Pregunta 13</p>
   <h3>¿Qué hacemos si a las X sesiones no mejora?</h3>
   <p>Una pregunta incómoda y muy útil. La respuesta razonable es: se revisa el análisis, se cambia el plan y, si hace falta, se deriva o se valora consultar con medicina. La respuesta mala es «hay que tener paciencia» sin nada más.</p>
 </div>
-  <div class="tool" id="h14">
+  <div class="tool" data-n="14" id="h14">
   <p class="tool-kicker"><span class="num" aria-hidden="true">14</span>Pregunta 14</p>
   <h3>¿Qué pasa con la medicación?</h3>
   <p>Un psicólogo no receta: esa decisión es de un médico. Para muchos problemas la psicoterapia sola basta, y en otros la combinación va mejor. Lo que nunca debería pasar es que un psicólogo te desaconseje una medicación pautada por tu médico.</p>
@@ -391,7 +428,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

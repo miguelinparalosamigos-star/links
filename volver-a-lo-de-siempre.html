@@ -183,6 +183,25 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Volver a lo de siempre: por qué reaparece lo antiguo","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/volver-a-lo-de-siempre.html","datePublished":"2026-08-29","dateModified":"2026-08-29","inLanguage":"es-ES"}
@@ -234,37 +253,37 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Pregunta qué dejó de dar resultado, no qué falló en ti</h3>
   <p>Cuando vuelve lo antiguo, la primera reacción suele ser mirarse a uno mismo: «no tengo fuerza de voluntad», «ya sabía yo». Es una pregunta que no lleva a ningún sitio. La que sirve es otra: ¿qué pasó con la alternativa? Casi siempre había dejado de funcionar antes de que volvieras a lo de siempre. Salir a andar ya no te despejaba porque llegabas reventado. Decir las cosas en el momento ya no te servía porque la última vez acabó en bronca. Lo antiguo no vuelve porque sea más fuerte: vuelve porque lo nuevo se quedó sin resultado y algo tiene que ocupar ese hueco.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> coge la última vez que volviste a lo de siempre y reconstruye los siete días anteriores, no el momento. Busca dónde la alternativa dejó de darte algo —tiempo, calma, compañía, que el otro te escuchara—. Ahí está el trabajo.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Ten escritos tus momentos de riesgo antes de que lleguen</h3>
   <p>Los momentos en que esto pasa son bastante predecibles, y son casi siempre los mismos: cansancio acumulado, una racha de estrés, un cambio de horario o de turno, una mudanza, ponerte malo, las vacaciones, un duelo, una obra en casa. Todo lo que te quita tiempo o energía para lo nuevo. No hace falta adivinar nada: hace falta tenerlo escrito antes, porque en el momento no vas a estar para análisis.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe cinco situaciones tuyas, con nombre y apellidos —«la semana de cierre de mes», «cuando me toca turno de tarde», «Navidad en casa de mis padres»—. Si quieres hacerlo más a fondo, el <a href="/plan-de-prevencion-de-recaidas.html">plan de prevención de recaídas</a> lo lleva paso a paso.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3 · La que más cambia las cosas</p>
   <h3>Deja la alternativa lo más fácil posible justo en esos días</h3>
   <p>Lo que te protege no es la fuerza de voluntad: es que la alternativa siga dando resultado. Y en una semana mala, lo que decide si sigue dando resultado es lo que cuesta ponerla en marcha. Si andar significa cambiarte, coger el coche e ir al parque, en una semana mala no va a pasar. Si significa dar una vuelta a la manzana con lo puesto, igual sí. Bajar el listón en los momentos malos no es rendirse: es lo que impide que el hueco lo ocupe lo de antes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> para cada momento de riesgo de tu lista, define ahora la versión mínima de la alternativa y déjala preparada —ropa fuera, la app abierta, el mensaje ya escrito—. En <a href="/crear-habitos-que-duren.html">crear hábitos que duren</a> tienes cómo montar esa versión mínima.</div>
 </div>
-<div class="tool" id="h4">
+<div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Reduce en vez de abandonar</h3>
   <p>Hay semanas en las que la alternativa entera no se sostiene, y eso no se arregla apretando los dientes. El problema es que solemos manejarlo en todo o nada: si no puedo hacerlo como debe hacerse, lo dejo. Y en cuanto lo dejas del todo, la conducta antigua tiene el terreno libre. Mantener una versión pequeña —diez minutos, un día a la semana, la mitad— conserva el hilo. Recuperar algo que sigue medio en marcha cuesta mucho menos que recuperar algo abandonado.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> decide de antemano tu «modo mínimos» para cada cosa que estés sosteniendo, y ponle un límite de tiempo: «mientras dure el turno de noche, andar tres días de quince minutos». Cuando pase la racha, vuelves a lo de antes.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Vuelve el mismo día, no «el lunes»</h3>
   <p>Una recaída no te devuelve al punto de partida. Lo aprendido sigue ahí y se recupera mucho más rápido la segunda vez: los ocho meses sin fumar no se han evaporado, y la forma nueva de discutir que ya funcionó una vez vuelve antes de lo que crees. Lo que sí hace daño es el paréntesis: dejarlo aparcado hasta el lunes, hasta septiembre, hasta que se calme todo. En ese hueco es donde lo antiguo se reinstala y vuelve a dar resultado.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponte una regla escrita antes de necesitarla: «si vuelvo a hacerlo, retomo en las siguientes veinticuatro horas, aunque sea la versión mínima». Y no esperes a sentirte con ganas: las ganas suelen venir después de retomar, no antes.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Apunta lo que pasó para verlo venir la próxima vez</h3>
   <p>La primera vez que vuelve lo antiguo casi nadie sabe por qué. La tercera, si lo has ido apuntando, se ve venir con días de antelación: el patrón se repite mucho más de lo que parece. No hace falta un diario, hacen falta cuatro líneas en el momento —qué semana era, qué se cayó primero, qué pasó justo antes—. Es información sobre las condiciones, no sobre ti.</p>
@@ -287,7 +306,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

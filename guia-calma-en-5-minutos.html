@@ -131,6 +131,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -231,6 +246,8 @@
     <p class="truco"><strong>Para qué sirve:</strong> ocupa la atención con los sentidos y corta el bucle de darle vueltas a lo mismo. Muy útil en un momento de agobio agudo.</p>
   </div>
 
+    <img class="guia-pasos" src="/ilustraciones/calma-pasos.jpg" alt="Los tres tiempos de este tema: sube la tensión, aguantas, alargas la salida"
+       width="1360" height="264" loading="lazy" decoding="async">
   <h2>Cómo hacer que funcione de verdad</h2>
   <p>El mayor error es guardar estas técnicas solo para cuando ya estás muy mal. Se entrenan como un músculo: practica una de ellas un par de minutos al día, en calma, cuando <em>no</em> las necesitas. Así, el día que sí las necesites, tu cuerpo ya sabrá el camino.</p>
   <p>Elige una, ponte un recordatorio suave (al levantarte, antes de dormir) y dale una semana. Con eso basta para empezar a notar la diferencia.</p>

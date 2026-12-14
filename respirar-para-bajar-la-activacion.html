@@ -181,6 +181,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Respirar para bajar la activación","image":"https://psicolinks.com/ilustraciones/calma.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/respirar-para-bajar-la-activacion.html","inLanguage":"es-ES"}
@@ -243,37 +278,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que casi todo el mundo hace al revés</p>
   <h3>Lo que baja el pulso es soltar el aire, no cogerlo</h3>
   <p>Aquí está el error que casi todo el mundo comete. «Respira hondo» hace que la gente coja mucho aire y lo suelte deprisa, que es exactamente lo que hace la ansiedad. Lo que activa el freno del cuerpo es que la espiración dure más que la inspiración: al soltar el aire despacio, el pulso baja de verdad, y eso se puede medir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> coge aire cuatro segundos por la nariz y suéltalo seis u ocho por la boca, como si soplaras una vela sin apagarla. La cuenta exacta da igual; lo que importa es que soltar dure más que coger.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Con la barriga, no con el pecho</h3>
   <p>Si al respirar se te mueven los hombros y el pecho, estás usando la respiración de emergencia, la que el cuerpo pone en marcha cuando cree que hay peligro. La que calma es la de abajo, la que mueve la tripa.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una mano en el pecho y otra en la barriga. Respira intentando que solo se mueva la de abajo. Si al principio no te sale, túmbate: tumbado sale casi solo.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Poco rato y muchas veces, no media hora una vez</h3>
   <p>La gente lo intenta veinte minutos el día que está fatal, no le funciona y lo abandona. Esto se parece más a la forma física que a una pastilla: el efecto viene de repetirlo cuando estás bien, para que el cuerpo lo tenga aprendido cuando estés mal.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> dos minutos, tres veces al día, en momentos concretos que ya existan: al sentarte en el coche, antes de comer, al meterte en la cama.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/calma-pasos.jpg" alt="Los tres tiempos de este tema: sube la tensión, aguantas, alargas la salida"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No esperes a estar al ocho para usarlo</h3>
   <p>A partir de cierto nivel de activación, la respiración no te va a bajar de golpe, y si esperas eso te va a decepcionar. Sirve mucho mejor para no llegar arriba que para bajar desde arriba.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> úsalo cuando notes que vas por la mitad, no cuando ya estés desbordado. En pleno pico, lo que ayuda es moverse o salir del sitio, no contar respiraciones.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Si tienes ataques de pánico, cuidado con esto</h3>
   <p>Aquí hay que decir algo que casi ninguna guía dice. Si tu problema son los ataques de pánico, centrarte mucho en cómo respiras puede volverse en contra: la respiración pasa a ser una cosa que vigilas, y vigilar la respiración es lo que dispara la sensación de que no te entra aire.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te pasa eso, no conviertas la respiración en tu herramienta principal. Úsala suelta y sin medir, y trabaja lo otro: <a href="/cuando-te-da-un-ataque-de-panico.html">qué hacer en un ataque de pánico</a>.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>No hace falta app, y las apps tienen un problema</h3>
   <p>Cualquier aplicación de respiración hace lo mismo que una cuenta mental, y viene con la pega de que está dentro del móvil, que es de donde suele venir buena parte de la activación. Además acaba siendo otra cosa que se te olvida abrir.</p>
@@ -292,7 +329,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

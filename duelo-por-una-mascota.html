@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Duelo por una mascota: cómo se pasa","image":"https://psicolinks.com/ilustraciones/duelo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/duelo-por-una-mascota.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Es un duelo, aunque te digan que no</h3>
   <p>Lo más doloroso de perder a un animal suele ser lo de fuera: «era un perro», «cógete otro». Ese mensaje te deja sin permiso para estar mal, y un duelo sin permiso se alarga. La vinculación con un animal que ha estado contigo diez o quince años es real y su pérdida se procesa como cualquier otra.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no discutas con quien no lo entienda ni intentes justificarte. Busca a la gente que sí lo entiende, aunque sean dos personas, y con el resto no entres al trapo.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Cuenta con la culpa, que casi siempre aparece</h3>
   <p>Con los animales la culpa tiene una forma concreta: la decisión de la eutanasia, «lo dejé demasiado tarde», «lo hice demasiado pronto», «no vi los síntomas», «no estuve en el último momento». Es prácticamente universal y casi siempre desproporcionada respecto a lo que sabías entonces.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe qué sabías <em>en aquel momento</em>, no lo que sabes ahora. Casi siempre decidiste con la información que tenías y pensando en su sufrimiento, no en tu comodidad.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Los cambios de rutina duelen más que el momento</h3>
   <p>El golpe grande se lleva peor por acumulación: la hora del paseo, el ruido al abrir la puerta, el comedero, el hueco en el sofá. Cada rutina rota es un recordatorio a lo largo del día.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no vacíes la casa de golpe ni conserves todo intacto durante meses: los dos extremos suelen doler más. Ve retirando cosas a tu ritmo y llena algunas de esas franjas con otra actividad, aunque sea salir a andar a la misma hora.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/duelo-pasos.jpg" alt="Los tres tiempos de este tema: viene la ola, la empujas, la dejas pasar"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Hazle un cierre, aunque te parezca una tontería</h3>
   <p>Los rituales funcionan porque le dan al duelo un lugar y una forma. Con los animales casi nunca hay ninguno, y por eso muchas veces queda una sensación de que se fue sin más.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> algo pequeño y tuyo: una caja con su collar y unas fotos, plantar algo, escribirle una carta contándole cómo fue vuestra vida. Se hace una vez y ayuda más de lo que parece.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuida a quien también le quería</h3>
   <p>Si hay niños en casa, evita el «se ha ido» o «se ha dormido»: confunde y a veces genera miedo a dormir. Se puede decir con palabras claras y adaptadas a la edad, y dejarles participar en el cierre.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> diles la verdad con sencillez, permíteles preguntar las veces que necesiten y déjales poner algo en la caja o dibujar. Y cuenta con el otro animal de la casa, si lo hay: es frecuente que busque, coma menos o esté decaído unas semanas.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Otro animal, cuando sea por él y no contra el vacío</h3>
   <p>No hay un plazo correcto para volver a adoptar, y quien te dice que esperes un año y quien te dice que mañana mismo están los dos improvisando. Lo que importa es desde dónde lo haces.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

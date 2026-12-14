@@ -196,6 +196,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"El miedo al qué dirán","image":"https://psicolinks.com/ilustraciones/miedos.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/el-miedo-al-que-diran.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>La gente piensa en ti menos de lo que crees</h3>
   <p>Cada uno va a lo suyo, ocupado con su propio "qué dirán". Ese fallo que crees que todos notaron, casi nadie lo registró; y a los cinco minutos ya estaban pensando en sus cosas. No eres el centro de la película de los demás.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando temas el juicio de todos, recuérdate que la mayoría ni se fija ni se acuerda. Bajarte del centro del escenario quita muchísima presión.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>No puedes gustar a todo el mundo (ni hace falta)</h3>
   <p>Hagas lo que hagas, a alguien no le va a parecer bien: es imposible agradar a todos, y perseguirlo te obliga a no ser tú. Mejor gustar a quien de verdad te importa que caer bien a cualquiera.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> asume por adelantado que siempre habrá a quien no le encaje lo que haces, y que no pasa nada. Elige a quién quieres agradar de verdad, y suelta al resto.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Distingue una crítica útil del ruido</h3>
   <p>No toda opinión merece tu peso. Algunas críticas son constructivas y te sirven; la mayoría son ruido, gusto personal o proyecciones del otro. Meterlas todas en el mismo saco te hunde sin motivo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ante una crítica, separa: ¿es algo concreto que puedo usar para mejorar, o solo la opinión de alguien? Quédate con lo primero y deja ir lo segundo.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/miedos-pasos.jpg" alt="Los tres tiempos de este tema: aparece el miedo, te vas, subes un peldaño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>Actúa según tus valores, aunque te miren</h3>
   <p>El miedo al qué dirán se agranda cada vez que te escondes por él, y se encoge cada vez que actúas a pesar de él. Hacer lo que va contigo aunque temas el juicio es lo que de verdad te libera.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz eso que te frenas por miedo a la opinión ajena (opinar, vestir a tu manera, poner un límite, apuntarte a algo). Cada vez que actúas pese al miedo, el miedo pierde poder.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Trabaja tu propia aprobación</h3>
   <p>Cuanto más te apruebas tú, menos necesitas que te aprueben los demás. Si tu tranquilidad depende de la opinión ajena, vives en sus manos; si te sostienes tú, el qué dirán pesa mucho menos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> antes de decidir por lo que pensarán, pregúntate qué opinas tú de lo que haces. Te ayudan las guías «Mejorar tu autoestima» y «Dejar de complacer a todo el mundo».</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>La mayoría del "qué dirán" es imaginado</h3>
   <p>Casi siempre el juicio que temes está en tu cabeza, no en la realidad: anticipas críticas y reacciones que luego no ocurren. Renuncias a cosas por un castigo social que casi nunca llega.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

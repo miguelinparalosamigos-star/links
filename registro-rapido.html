@@ -126,6 +126,23 @@
   .rs-via p{ margin:0.2rem 0 0; font-size:0.9rem; line-height:1.5; }
   .rs-pie{ font-size:0.8rem; line-height:1.5; color:var(--ink-soft); margin:0.9rem 0 0;
            padding-top:0.7rem; border-top:1px solid var(--border); }
+  /* El análisis funcional en cuatro líneas: A · B · C · para qué sirve, y
+     debajo la línea de trabajo que sale de ahí. Va arriba a propósito —
+     es lo que se lee en el minuto antes de la sesión. */
+  .rs-af{ border:1.5px solid var(--accent); border-radius:12px; padding:0.9rem 1rem 0.85rem;
+          margin:1.1rem 0 0; background:var(--surface); }
+  .rs-af-tit{ font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.09em;
+              text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem; }
+  .rs-af-rejilla{ display:grid; grid-template-columns:auto 1fr; gap:0.32rem 0.8rem; align-items:baseline; }
+  .rs-af-rejilla .e{ font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.05em;
+                     text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; }
+  .rs-af-rejilla .v{ font-size:0.92rem; line-height:1.45; }
+  .rs-af-lin{ display:grid; grid-template-columns:auto 1fr; gap:0.32rem 0.8rem; align-items:baseline;
+              margin:0.75rem 0 0; padding-top:0.7rem; border-top:1px solid var(--border); }
+  .rs-af-lin .e{ font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.05em;
+                 text-transform:uppercase; color:var(--stamp); white-space:nowrap; }
+  .rs-af-lin .v{ font-size:0.92rem; line-height:1.5; }
+  .rs-af-pie{ font-size:0.78rem; line-height:1.45; color:var(--ink-soft); margin:0.6rem 0 0; }
   .rr-periodos{ display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin:1.8rem 0 0; }
   .rr-peti{ font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.09em; text-transform:uppercase;
             color:var(--ink-soft); margin-right:0.3rem; }
@@ -149,7 +166,40 @@
   .rr-fun p:last-child{ margin-bottom:0; }
   .rr-fun .probar{ background:var(--surface); border-radius:8px; padding:0.55rem 0.7rem; margin:0.55rem 0 0; }
   .rr-fun .probar b{ color:#8C3B4A; }
+  /* la línea de trabajo: va en el PDF, que es lo que lee el profesional */
+  .rr-fun .linea{ border-left:2.5px solid var(--accent); padding:0.15rem 0 0.15rem 0.65rem;
+                  margin:0.55rem 0 0; font-size:0.9rem; line-height:1.5; }
+  .rr-fun .linea b{ color:var(--accent); }
   .rr-fun .dato{ border-top:1px solid var(--border); padding-top:0.5rem; margin-top:0.55rem; }
+  .rr-campo .opc{ font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.12em;
+                  text-transform:uppercase; color:var(--ink-soft); background:var(--paper);
+                  border-radius:999px; padding:0.15rem 0.5rem; margin-left:0.4rem;
+                  vertical-align:0.1rem; font-weight:400; }
+  /* Mientras no se toca, la barra del «después» se ve apagada: así se
+     entiende que está en blanco y no en 5. */
+  #rr-m2{ opacity:0.45; }
+  #rr-m2.tocado{ opacity:1; }
+  /* Las tres partes del A-B-C. El informe se leía como una lista de cuentas
+     sueltas; con esto se ve la secuencia de un vistazo, que es como se mira un
+     autorregistro en consulta. */
+  .rr-parte{ display:flex; align-items:baseline; gap:0.6rem; flex-wrap:wrap;
+             margin:2.6rem 0 1rem; padding:0 0 0.6rem;
+             border-bottom:2px solid var(--accent); }
+  .rr-parte .letra{ display:inline-grid; place-items:center; width:1.7rem; height:1.7rem;
+                    border-radius:999px; background:var(--accent); color:#fff;
+                    font-family:var(--font-mono); font-weight:700; font-size:0.85rem; }
+  .rr-parte .nom{ font-family:var(--font-display); font-weight:600; font-size:1.15rem; }
+  .rr-parte .que{ flex:1 1 100%; font-size:0.86rem; color:var(--ink-soft); line-height:1.5; }
+  @media print{ .rr-parte{ margin:14pt 0 6pt; break-after:avoid; }
+                .rr-bloque h2, .rr-bloque .sub{ break-after:avoid; }
+                .rr-bloque{ break-inside:auto; } }
+  .solo-papel{ display:none; }
+  @media print{ .solo-papel{ display:inline; } .solo-pantalla{ display:none; }
+                p.solo-papel{ display:block; } }
+  .rs-pocas{ background:#FDF3E7; border-left:3px solid var(--stamp); border-radius:8px;
+             padding:0.6rem 0.85rem; font-size:0.86rem; line-height:1.5; margin:0 0 0.8rem; }
+  .rr-cad{ font-family:var(--font-display); font-size:1.08rem; font-weight:600;
+           color:var(--accent); margin:0; line-height:1.4; }
   .rr-marcas{ display:grid; gap:0.5rem; }
   .rr-marca{ background:var(--paper); border:1px solid var(--border); border-left:3px solid var(--accent);
              border-radius:10px; padding:0.7rem 0.9rem; }
@@ -200,6 +250,10 @@
     .rs-via p{ font-size:8.4pt; line-height:1.4; }
     .rs-pie{ font-size:7.6pt; margin:7pt 0 0; padding-top:5pt; }
     .rs-tit{ margin:8pt 0 4pt; padding-top:6pt; }
+    .rs-af{ padding:6pt 8pt; margin:7pt 0 0; break-inside:avoid; }
+    .rs-af-rejilla .v, .rs-af-lin .v{ font-size:8.6pt; line-height:1.35; }
+    .rs-af-lin{ margin:5pt 0 0; padding-top:4pt; }
+    .rs-af-pie{ font-size:7.4pt; margin:4pt 0 0; }
     .rr-bloque h2{ font-size:11pt; margin:0 0 4pt; padding-bottom:2pt; border-bottom:1px solid #ccc; }
 
     .rr-cifras{ gap:5pt; }
@@ -217,6 +271,7 @@
     .rr-fun .cab b, .rr-marca .cab b{ font-size:9pt; }
     .rr-fun .tipo{ font-size:7pt; margin:1pt 0 3pt; }
     .rr-fun .probar, .rr-marca .abre{ padding:3pt 5pt; margin-top:3pt; }
+    .rr-fun .linea{ margin-top:3pt; padding-left:5pt; font-size:8.2pt; line-height:1.35; }
     .rr-fun .dato{ padding-top:3pt; margin-top:3pt; }
     .rr-cadena{ break-inside:avoid; padding:6pt 9pt; margin:0 0 6pt; }
     .rr-cadena p{ font-size:10pt; }
@@ -312,6 +367,19 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  .envio-correo{ margin:0.9rem 0 0; padding:0.95rem 1.05rem; background:var(--surface);
+               border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:11px; }
+  .envio-correo label{ display:block; font-weight:600; font-size:0.94rem; margin:0 0 0.45rem; }
+  .ec-fila{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .ec-fila input{ flex:1 1 14rem; min-width:0; padding:0.65rem 0.8rem; border:1.5px solid var(--border);
+                  border-radius:9px; font-family:inherit; font-size:1rem; color:var(--ink); background:var(--paper); }
+  .ec-fila input:focus{ border-color:var(--accent); outline:none; }
+  .ec-fila input[aria-invalid]{ border-color:#B5541D; }
+  .ec-fila button{ border:none; border-radius:9px; background:var(--accent); color:#fff;
+                   font-family:inherit; font-weight:600; font-size:0.98rem; padding:0.65rem 1.2rem; cursor:pointer; }
+  .ec-error{ font-size:0.85rem; color:#B5541D; margin:0.5rem 0 0; }
+  .ec-nota{ font-size:0.82rem; line-height:1.5; color:var(--ink-soft); margin:0.55rem 0 0; }
+  @media print{ .envio-correo{ display:none !important; } }
 </style>
 </head>
 <body>
@@ -355,9 +423,20 @@
     </div>
     <div class="rr-campo">
       <label for="rr-m">¿Cuánto malestar?</label>
+      <span class="pista">En el momento, cuando estaba pasando.</span>
       <div class="rr-escala">
         <input type="range" id="rr-m" min="0" max="10" step="1" value="5">
         <output id="rr-m-val" for="rr-m">5</output>
+      </div>
+      <p class="rr-extremos"><span>nada</span><span>lo peor</span></p>
+    </div>
+    <div class="rr-campo">
+      <label for="rr-m2">¿Y un rato después? <span class="opc">opcional</span></label>
+      <span class="pista">Media hora más tarde, más o menos. Si no lo sabes, no toques la barra
+      y se queda en blanco. Esta es la que dice si lo que hiciste te sirvió de verdad.</span>
+      <div class="rr-escala">
+        <input type="range" id="rr-m2" min="0" max="10" step="1" value="5">
+        <output id="rr-m2-val" for="rr-m2">—</output>
       </div>
       <p class="rr-extremos"><span>nada</span><span>lo peor</span></p>
     </div>
@@ -381,8 +460,19 @@
       que hay detrás.</p>
       <div class="rs-mini" id="rr-mini"></div>
       <div class="rs-tabla" id="rr-tabla-resumen"></div>
-      <p class="rs-tit">Tres cosas por donde tirar</p>
+      <!-- El análisis funcional en cuatro líneas, para leerlo antes de entrar
+           en sesión. Debajo, en la parte C, está desarrollado. -->
+      <div class="rs-af" id="rr-af" hidden>
+        <p class="rs-af-tit">El análisis funcional, en cuatro líneas</p>
+        <div class="rs-af-rejilla" id="rr-af-rejilla"></div>
+        <p class="rs-af-lin"><span class="e">Por dónde iría</span><span class="v" id="rr-af-linea"></span></p>
+        <p class="rs-af-pie">Formulación de trabajo, no un plan cerrado: sale de la respuesta que más se
+        repite y de cómo está escrito el pensamiento. Quien decide es quien ve al paciente.</p>
+      </div>
+
+      <p class="rs-tit" id="rr-vias-tit" hidden>Otras cosas por donde tirar</p>
       <div id="rr-vias"></div>
+
       <p class="rs-pie">Son <strong>hipótesis para hablar en sesión</strong>, no un diagnóstico, y salen
       de cuentas sobre lo apuntado: medias, porcentajes y conteos. Una media más alta no prueba que una
       cosa cause la otra.</p>
@@ -396,12 +486,84 @@
       <div id="rr-evolucion"></div>
     </section>
 
+    <section class="rr-bloque" id="rr-bloque-cadena" hidden>
+      <h2>La secuencia entera</h2>
+      <p class="sub">Qué lo dispara → qué te dices → qué haces. Es la cadena que un psicólogo
+      busca primero, y es un conteo: de todas las combinaciones que aparecen en lo que has
+      apuntado, la que más veces sale. No es una interpretación.</p>
+      <div id="rr-cadena"></div>
+    </section>
+
+    <p class="rr-parte"><span class="letra">A</span><span class="nom">Qué lo dispara</span><span class="que">el antecedente: la situación, el sitio, la hora y con quién</span></p>
+    <section class="rr-bloque">
+      <h2>Qué situación lo dispara</h2>
+      <p class="sub">No es lo mismo que «dónde». El sitio puede ser el mismo y la situación,
+      distinta: tres cosas en el trabajo pueden ser tres problemas diferentes, y tres
+      reclamaciones de dinero son el mismo problema aunque pasen en tres sitios. Sale de lo
+      que escribes en «qué pasó»; una anotación puede caer en varias.</p>
+      <div id="rr-antecedentes"></div>
+    </section>
+
+    <section class="rr-bloque">
+      <h2>Dónde</h2>
+      <p class="sub">Sacado de lo que escribes: si dices «oficina», «en casa» o «el metro», cuenta ahí.
+      Lo que no reconozca no aparece en este gráfico.</p>
+      <div id="rr-donde"></div>
+    </section>
+
+    <section class="rr-bloque" id="rr-bloque-quien" hidden>
+      <h2>Con quién</h2>
+      <div id="rr-quienes"></div>
+    </section>
+
+    <section class="rr-bloque">
+      <h2>A qué hora</h2>
+      <div id="rr-cuando"></div>
+    </section>
+
+    <section class="rr-bloque" id="rr-bloque-dia" hidden>
+      <h2>Qué días</h2>
+      <p class="sub">Solo los días de la semana en los que has apuntado más de una vez.</p>
+      <div id="rr-dia"></div>
+    </section>
+
+    <p class="rr-parte"><span class="letra">B</span><span class="nom">Qué te dices</span><span class="que">el pensamiento: cómo está escrito, qué emoción nombra y qué se repite</span></p>
+    <section class="rr-bloque">
+      <h2>Cómo lo dices, y por dónde se abre</h2>
+      <p class="sub">Formas de hablar que en terapia se miran siempre. Lo que se cuenta son palabras;
+      lo que hace cada tipo y la pregunta que lo abre están escritos de antemano, no sacados de ti.
+      <strong>No es un diagnóstico y no dice que el pensamiento sea falso</strong> — de hecho puede
+      ser verdad y seguir sin convenirte pensarlo así.</p>
+      <div id="rr-marcas"></div>
+    </section>
+
+    <section class="rr-bloque">
+      <h2>Qué emociones nombras</h2>
+      <p class="sub">Sacado de tus palabras, no de una pregunta: si escribes «me puse de mala ostia»,
+      cuenta como enfado. Lo que no nombras no sale.</p>
+      <div id="rr-emociones"></div>
+    </section>
+
+    <section class="rr-bloque">
+      <h2>Lo que más se repite</h2>
+      <p class="sub">Palabras y frases que aparecen dos veces o más en lo que has escrito.</p>
+      <div id="rr-palabras"></div>
+    </section>
+
+    <p class="rr-parte"><span class="letra">C</span><span class="nom">Qué haces y qué pasa después</span><span class="que">la conducta y su consecuencia: lo único que se puede cambiar</span></p>
     <section class="rr-bloque">
       <h2>Qué haces después</h2>
       <p class="sub">Lo que viene detrás es lo que más dice, porque es lo único que puedes cambiar.
       Mira el malestar medio de cada fila: normalmente no es el mismo. Una anotación puede contar en
       varias —«me callé y respiré hondo» son las dos—, así que pueden pasar del 100&nbsp;%.</p>
       <div id="rr-hechos"></div>
+    </section>
+
+    <section class="rr-bloque" id="rr-bloque-alivio" hidden>
+      <h2>Qué alivia de verdad</h2>
+      <p class="sub">Cuánto baja el malestar entre el momento y un rato después, según lo que se hizo.
+      Es la única cuenta de esta hoja que compara un episodio consigo mismo.</p>
+      <div id="rr-alivio"></div>
     </section>
 
     <section class="rr-bloque" id="rr-bloque-funcional" hidden>
@@ -423,73 +585,21 @@
       registro está midiendo.</p>
     </section>
 
-    <section class="rr-bloque">
-      <h2>Qué emociones nombras</h2>
-      <p class="sub">Sacado de tus palabras, no de una pregunta: si escribes «me puse de mala ostia»,
-      cuenta como enfado. Lo que no nombras no sale.</p>
-      <div id="rr-emociones"></div>
-    </section>
-
-    <section class="rr-bloque">
-      <h2>Dónde</h2>
-      <p class="sub">Sacado de lo que escribes: si dices «oficina», «en casa» o «el metro», cuenta ahí.
-      Lo que no reconozca no aparece en este gráfico.</p>
-      <div id="rr-donde"></div>
-    </section>
-
-    <section class="rr-bloque" id="rr-bloque-quien" hidden>
-      <h2>Con quién</h2>
-      <div id="rr-quienes"></div>
-    </section>
-
-    <section class="rr-bloque" id="rr-bloque-alivio" hidden>
-      <h2>Qué alivia de verdad</h2>
-      <p class="sub">Cuánto baja el malestar entre el momento y un rato después, según lo que se hizo.
-      Es la única cuenta de esta hoja que compara un episodio consigo mismo.</p>
-      <div id="rr-alivio"></div>
-    </section>
-
-    <section class="rr-bloque">
-      <h2>A qué hora</h2>
-      <div id="rr-cuando"></div>
-    </section>
-
-    <section class="rr-bloque">
-      <h2>Qué días</h2>
-      <p class="sub">Por si se repite en los mismos días de la semana.</p>
-      <div id="rr-dia"></div>
-    </section>
-
-    <section class="rr-bloque">
-      <h2>Cómo lo dices, y por dónde se abre</h2>
-      <p class="sub">Formas de hablar que en terapia se miran siempre. Lo que se cuenta son palabras;
-      lo que hace cada tipo y la pregunta que lo abre están escritos de antemano, no sacados de ti.
-      <strong>No es un diagnóstico y no dice que el pensamiento sea falso</strong> — de hecho puede
-      ser verdad y seguir sin convenirte pensarlo así.</p>
-      <div id="rr-marcas"></div>
-    </section>
-
-    <section class="rr-bloque">
-      <h2>Lo que más se repite</h2>
-      <p class="sub">Palabras y frases que aparecen dos veces o más en lo que has escrito.</p>
-      <div id="rr-palabras"></div>
-    </section>
-
     <div class="rr-acciones">
-      <button type="button" class="principal" id="rr-enviar" aria-expanded="false">Enviar a mi psicólogo</button>
+      <button type="button" class="principal" id="rr-enviar" aria-expanded="false">Enviar a mi psicólog@</button>
       <button type="button" id="rr-imprimir">Descargar en PDF</button>
     </div>
-    <div class="envio-ops" id="rr-envio-ops" hidden>
-      <span class="envio-eti">Elige por dónde:</span>
-      <a id="rr-wa" href="#" target="_blank" rel="noopener">WhatsApp (resumen)</a>
-      <a id="rr-mail" href="#">Correo (los patrones)</a>
-      <button type="button" id="rr-copiar">Copiar y pegarlo yo</button>
-      <span class="envio-largo" id="rr-largo" hidden>Es mucho texto para un correo: copia y pega, o manda el PDF.</span>
+  <div class="envio-correo" id="rr-correo" hidden>
+    <label for="rr-email">¿A qué correo se lo mando?</label>
+    <div class="ec-fila">
+      <input type="email" id="rr-email" inputmode="email" autocomplete="email" spellcheck="false"
+             placeholder="el correo de tu psicólog@">
+      <button type="button" id="rr-ir">Enviar &rarr;</button>
     </div>
-    <p class="rr-nota"><strong>Para mandárselo a tu psicólogo o psicóloga.</strong> «Enviar» abre el menú
-    de compartir de tu móvil o de tu ordenador y eliges tú por dónde. Copiar e imprimir no sacan nada de
-    este dispositivo; enviarlo sí lo envía.</p>
-    <textarea class="oculto" id="rr-oculto" aria-hidden="true" tabindex="-1"></textarea>
+    <p class="ec-error" id="rr-error" hidden>Esa dirección no parece un correo. Míralo otra vez.</p>
+    <p class="ec-nota">Se guarda aquí, en tu dispositivo, para la próxima vez. El correo lo manda tu
+    propio programa de correo: por Psicolinks no pasa nada.</p>
+  </div>
 
     <section class="rr-bloque">
       <h2>Lo que has ido apuntando</h2>
@@ -522,7 +632,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>
@@ -593,7 +703,8 @@
       (m[k] = m[k] || []).push(e.m);
     });
     return Object.keys(m).map(function(k){
-      return { k: k, n: m[k].length, media: un(media(m[k])), pct: Math.round(m[k].length / v.length * 100) };
+      return { k: k, n: m[k].length, total: v.length, media: un(media(m[k])),
+               pct: Math.round(m[k].length / v.length * 100) };
     }).sort(function(a,b){ return b.n - a.n; });
   }
 
@@ -688,18 +799,29 @@
   var MARCAS = [
     ['Absolutos', 'siempre, nunca, nadie, otra vez…',
      ['siempre', 'nunca', 'jamas', 'nadie', 'ninguno', 'ninguna', 'todo el mundo',
-      'otra vez', 'siempre igual', 'lo de siempre', 'lo mismo de siempre', 'todo me sale']],
-    ['Exigencias', 'tengo que, debería, hay que…',
-     ['tengo que', 'debería', 'deberia', 'tendria que', 'debo', 'hay que',
-      'no puedo permitirme', 'obligado', 'obligada', 'no me queda otra']],
-    ['Anticipar lo peor', 'y si…, ya me va a…, seguro que…',
-     ['y si ', 'seguro que', 'ya me va', 'ya me viene', 'ya vera', 'ya veras',
-      'va a volver a', 'otra vez me va', 'va a salir mal', 'no voy a poder',
-      'no lo voy a soportar', 'insoportable', 'terrible', 'horrible', 'catastrofe',
-      'desastre', 'me voy a morir', 'seguro me']],
+      'otra vez', 'siempre igual', 'lo de siempre', 'lo mismo de siempre', 'todo me sale',
+      'cada vez que', 'como siempre', 'no hay manera', 'todos los dias', 'ni una vez',
+      'nada me sale', 'siempre acaba', 'siempre pasa']],
+    /* «tener que» y «teniendo que» son la misma exigencia que «tengo que» y se
+       escriben más a menudo; sin ellas se perdían casi todas. */
+    ['Exigencias', 'tengo que, tener que, debería, hay que…',
+     ['tengo que', 'tener que', 'teniendo que', 'tenia que', 'debería', 'deberia',
+      'no deberia', 'deberian', 'tendria que', 'tendrian que', 'no tendria', 'debo',
+      'hay que', 'me toca', 'no puedo permitirme', 'obligado', 'obligada', 'obligad',
+      'no me queda otra', 'no me queda mas remedio', 'a la fuerza']],
+    /* «a ver si…» es la forma más común en español de anticipar un daño, y la
+       lista original solo miraba «y si». */
+    ['Anticipar lo peor', 'y si…, a ver si…, me va a dar…',
+     ['y si ', 'a ver si', 'no vaya a ser', 'seguro que', 'ya me va', 'ya me viene',
+      'ya vera', 'ya veras', 'va a volver a', 'otra vez me va', 'va a salir mal',
+      'no voy a poder', 'no lo voy a soportar', 'insoportable', 'terrible', 'horrible',
+      'catastrofe', 'desastre', 'me voy a morir', 'seguro me', 'me va a dar',
+      'me va a pasar', 'me va a doler', 'se me va a', 'me pega un', 'voy a acabar',
+      'acabare', 'me da algo', 'como me de', 'como me pase']],
     ['Etiquetas sobre ti', 'soy un…, soy inútil, no valgo…',
      ['soy un', 'soy una', 'soy tonto', 'soy tonta', 'inutil', 'no valgo', 'no sirvo',
-      'fracasado', 'fracasada', 'patetico', 'patetica', 'no doy la talla', 'soy idiota']],
+      'fracasado', 'fracasada', 'patetico', 'patetica', 'no doy la talla', 'soy idiota',
+      'soy incapaz', 'soy un desastre', 'estoy fatal', 'no puedo con nada']],
     /* Los juicios sobre los demás son tan frecuentes como los que uno se hace a
        sí mismo, y en los enfados aparecen antes. La lista es cerrada a
        propósito: «es una» a secas engancharía «es una reunión». */
@@ -708,16 +830,28 @@
       'es una idiota', 'es tonto', 'es tonta', 'es un imbecil', 'es una imbecil',
       'es un egoista', 'es una egoista', 'es un desastre', 'es un cretino',
       'es un impresentable', 'es un sinverguenza', 'menudo', 'menuda', 'panda de',
-      'no tiene remedio', 'no cambiara nunca']],
+      'no tiene remedio', 'no cambiara nunca', 'es un cara', 'es una cara',
+      'que cara mas', 'es un aprovechad', 'es una aprovechad', 'es un rata',
+      'es una rata', 'es un tacaño', 'no tiene verguenza', 'sinverguenza']],
     ['Adivinar a los demás', 'pensarán, se me nota, lo hace a propósito…',
      ['pensara', 'pensaran', 'van a pensar', 'se me nota', 'se nota', 'me esta juzgando',
       'me estan juzgando', 'se van a reir', 'se estan riendo', 'notan',
-      'lo hace a proposito', 'lo hace aposta', 'lo hace para', 'sabe que me']],
+      'lo hace a proposito', 'lo hace aposta', 'lo hace para', 'sabe que me',
+      'seguro que piensa', 'me toma por', 'me ve como', 'lo hace porque']],
     ['Exagerar el tamaño', 'mil historias, no aguanto, todo el rato…',
      ['mil ', 'un monton', 'no aguanto', 'no soporto', 'todo el rato', 'todo el dia',
-      'mil veces', 'ni harto', 'me muero de']]
+      'mil veces', 'ni harto', 'me muero de', 'no puedo mas', 'me supera',
+      'es una locura', 'estoy hasta']],
+    /* NUEVA. En el enfado es la creencia que más aparece y no estaba: la de que
+       lo que ha pasado no debería haber pasado porque no es justo. Se reconoce
+       por el vocabulario de deuda y de robo, no por la palabra «injusto». */
+    ['Injusticia', 'no hay derecho, me lo deben, se aprovecha…',
+     ['no es justo', 'no hay derecho', 'injust', 'me ratea', 'ratea', 'me roba',
+      'robando', 'me esta quitando', 'me quitan', 'que me devuelvan', 'me lo deben',
+      'me deben', 'se aprovecha', 'aprovechandose', 'a mi costa', 'por que a mi',
+      'por que siempre a mi', 'me toman el pelo', 'toman el pelo', 'me la tienen jurada',
+      'no me lo merezco', 'con lo que yo', 'y encima']]
   ];
-
   /* Para cada tipo de frase: qué está haciendo ahí (que es la parte
      funcional) y la pregunta que la abre (que es la parte de
      reestructuración). La pregunta NO es la misma para todos, y ahí está el
@@ -744,7 +878,10 @@
       abre: '¿cómo lo sabes? ¿Qué otra explicación encaja con lo mismo que viste? Y la que lo resuelve de verdad: ¿se lo puedes preguntar?' },
     'Exagerar el tamaño': {
       hace: 'le pone el volumen que hace falta para que el malestar se tome en serio — muchas veces porque de pequeño no se tomaba en serio si no',
-      abre: 'pon el número: ¿cuántas veces, cuánto rato, del 0 al 10 dónde está esto de verdad? Bajar el volumen no es quitarle importancia; es poder medirlo' }
+      abre: 'pon el número: ¿cuántas veces, cuánto rato, del 0 al 10 dónde está esto de verdad? Bajar el volumen no es quitarle importancia; es poder medirlo' },
+    'Injusticia': {
+      hace: 'sostiene el enfado y lo justifica, que es lo que hace que se pueda aguantar tanto tiempo. Y tiene una trampa: mientras el asunto sea «esto no debería pasar», la energía se va en tener razón y no en resolverlo',
+      abre: 'aquí no se discute si es injusto — muchas veces lo es. Se separan dos preguntas que van juntas y no son la misma: «¿tengo razón?» y «¿qué puedo hacer?». Y la que de verdad mueve: si esto no se arregla nunca, ¿qué haces tú? Porque lo que suele estar pasando es que la reclamación está aparcada esperando a que el otro reconozca la injusticia, y eso puede no llegar' }
   };
 
   /* ------------------------------------------- qué hace después
@@ -754,26 +891,88 @@
      así que los porcentajes pueden sumar más de cien. */
   var CONDUCTAS = [
     ['Me callé o aguanté', ['callar', 'me calle', 'callarme', 'callarse', 'no dije nada',
-      'no decir nada', 'aguantar', 'aguante', 'tragar', 'me trague', 'morderme la lengua',
-      'disimular', 'disimule', 'buena cara', 'como si nada', 'no me afectara', 'hacer como que']],
+      'no decir nada', 'aguantar', 'aguante', 'tragar', 'me trague', 'me lo trague',
+      'morderme la lengua', 'disimular', 'disimule', 'buena cara', 'como si nada',
+      'no me afectara', 'hacer como que', 'no le dije', 'me quede callad',
+      'lo deje pasar', 'no insisti', 'me lo guarde']],
     ['Contesté mal o discutí', ['grit', 'contestar mal', 'conteste mal', 'hablarle mal',
       'le hable mal', 'discut', 'mandar a paseo', 'mande a paseo', 'a la mierda', 'borde',
-      'mal tono', 'portazo', 'insult', 'le solte', 'me encare']],
+      'mal tono', 'portazo', 'insult', 'le solte', 'me encare', 'le conteste',
+      'le dije de todo', 'explote', 'salte', 'me puse borde', 'le monte']],
     ['Me fui o lo evité', ['me fui', 'irme', 'me marche', 'marcharme', 'no fui', 'cancele',
       'no quede', 'no sali', 'evit', 'colgue', 'bloquee', 'me baje', 'me encerre',
-      'no conteste', 'no abri', 'lo deje para']],
+      'no conteste', 'no abri', 'lo deje para', 'me largue', 'me pire', 'sali de ahi',
+      'no volvi', 'lo pospuse', 'aplace', 'no me presente']],
+    /* Reclamar, insistir y volver a llamar es afrontamiento, no otra cosa; sin
+       estas palabras se contaba como «nada» y desaparecía del informe justo la
+       respuesta que hay que reforzar. */
     ['Lo dije o lo hablé', ['se lo dije', 'lo hable', 'lo dije', 'pedi', 'explique',
-      'puse un limite', 'dije que no', 'hable con', 'se lo pedi', 'lo plantee']],
+      'puse un limite', 'dije que no', 'hable con', 'se lo pedi', 'lo plantee',
+      'reclam', 'llame para', 'volvi a llamar', 'insisti', 'lo exigi', 'pedid',
+      'se lo he dicho', 'le he dicho', 'lo he hablado', 'puse limites', 'le plante cara',
+      'se lo plantee', 'por mis huevos', 'no pienso dejarlo', 'voy a reclamar',
+      'lo recupero', 'lo voy a recuperar']],
     ['Me distraje', ['movil', 'tele', 'serie', 'redes', 'instagram', 'tiktok', 'youtube',
       'fumar', 'fume', 'beber', 'bebi', 'videojuego', 'jugar', 'limpiar', 'comer algo',
       'me puse a', 'ponerme a']],
     ['Le di vueltas', ['dar vueltas', 'di vueltas', 'rumiar', 'no paraba de pensar',
       'no pude parar de pensar', 'no me lo quitaba', 'estuve pensando', 'darle vueltas']],
+    /* NUEVA. Intentar no pensar es una conducta, aunque no se vea: es la que
+       más rebota, porque el esfuerzo por apartar un pensamiento lo trae de
+       vuelta. Se apuntaba y no se contaba en ningún sitio. */
+    ['Intenté no pensar en ello', ['no pensar', 'no pensarlo', 'intente no pensar',
+      'trate de no pensar', 'quitarmelo de la cabeza', 'quitarme de la cabeza',
+      'pensar en otra cosa', 'en otra cosa', 'apartarlo', 'bloquearlo', 'olvidarlo',
+      'no darle vueltas', 'no quiero pensar', 'me distraje para no']],
+    /* NUEVA. Convencerse de que no era para tanto puede ser una reevaluación
+       sana o puede ser tragarse el enfado con otro nombre. El informe no lo
+       decide: lo señala para hablarlo. */
+    ['Le quité importancia', ['no es para tanto', 'tiene razon', 'tiene un poco de razon',
+      'intente pensar que', 'me dije que', 'lo relativice', 'quitarle importancia',
+      'quite importancia', 'quitandole importancia', 'reste importancia',
+      'dije que bueno', 'dije que vale', 'que ya daba igual', 'me da igual', 'lo dejé estar',
+      'no pasa nada', 'tampoco es', 'lo entiendo', 'sera por algo']],
     ['Busqué que me tranquilizaran', ['pregunte', 'buscar en internet', 'busque en internet',
       'google', 'mirar si', 'comprobar', 'comprobe', 'pedir opinion', 'llame a', 'se lo conte a']],
     ['Respiré o me calmé', ['respir', 'salir a andar', 'sali a andar', 'pasear', 'pase',
       'ducha', 'medit', 'estirar', 'contar hasta']]
   ];
+
+
+  /* ------------------------------------------- qué lo dispara (el antecedente)
+     Miguel: «no queda claro cuál es el antecedente que genera el problema».
+     Tenía razón: se agrupaba el SITIO —oficina, casa, metro— pero no el TIPO
+     de situación, que es lo que de verdad se repite. Tres anotaciones en el
+     trabajo pueden ser tres cosas distintas; tres reclamaciones de dinero son
+     el mismo antecedente aunque pasen en tres sitios.
+     Una anotación puede caer en varias: son marcas, no cajones. */
+  var ANTECEDENTES = [
+    ['Reclamar o pedir algo', ['reclam', 'pedi ', 'pedir', 'le pedi', 'exigir', 'exigi',
+      'devuelv', 'que me devuelvan', 'cobrar', 'llamando al', 'llame al', 'llamar al',
+      'factura', 'presupuesto', 'garantia', 'reembolso', 'me lo deben']],
+    ['Discutir o que me contesten mal', ['discut', 'pele', 'bronca', 'me dijo que no',
+      'me contesto', 'me solto', 'me echo en cara', 'reproch', 'riña', 'me grito',
+      'se puso borde', 'mal tono', 'me llevo la contraria']],
+    ['Dinero', ['dinero', 'pagar', 'pago', 'cobr', 'nomina', 'nominas', 'sueldo', 'banco',
+      'deuda', 'alquiler', 'recibo', 'euros', 'me ratea', 'precio', 'caro']],
+    ['El cuerpo me avisó', ['dolor', 'me dolia', 'mareo', 'corazon', 'palpitacion',
+      'digestion', 'estomago', 'respirar', 'taquicardia', 'me note', 'me encontre',
+      'malestar', 'cansancio', 'tension', 'nudo', 'me subio']],
+    ['Antes de algo que temía', ['antes de', 'iba a ', 'tenia que ir', 'tenia que llamar',
+      'tenia que hablar', 'examen', 'entrevista', 'cita', 'presentacion', 'me tocaba']],
+    ['Con la familia o la pareja', ['mi madre', 'mi padre', 'mis padres', 'mi pareja',
+      'mi mujer', 'mi marido', 'mi novi', 'mi hijo', 'mi hija', 'mi hermano', 'mi hermana',
+      'suegr', 'mi ex', 'en casa con']],
+    ['Con gente delante', ['delante de', 'toda la gente', 'todo el mundo', 'reunion',
+      'grupo', 'en publico', 'me preguntaron', 'me miraron', 'cena con', 'quedada']],
+    ['Solo y sin nada que hacer', ['solo en casa', 'sola en casa', 'aburr', 'sin nada que',
+      'no tenia nada', 'me quede solo', 'me quede sola', 'domingo por la tarde']],
+    ['El móvil o las redes', ['movil', 'whatsapp', 'instagram', 'redes', 'mensaje',
+      'no me contesta', 'lo vi en', 'me llego un', 'correo']],
+    ['Trabajo o estudios', ['trabajo', 'oficina', 'jefe', 'jefa', 'compañer', 'curro',
+      'turno', 'clase', 'profesor', 'universidad', 'empresa', 'cliente']]
+  ];
+  var ANTECEDENTES_RE = compilar(ANTECEDENTES.map(function(c){ return [c[0], '', c[1]]; }));
 
   /* ------------------------------------------------ qué emoción se nombra
      No se pregunta —ya son bastantes campos—: se busca en lo que la persona
@@ -818,13 +1017,14 @@
   /* Cuenta en cuántas anotaciones aparece cada etiqueta, y con qué malestar
      medio. Una anotación puede caer en varias: son marcas, no cajones. */
   function contar(reglas, v, dame){
+    /* `total` viaja con cada fila para poder escribir «2 de 3» cuando hay pocas */
     var out = [];
     reglas.forEach(function(m){
       var ms = [], resto = [];
       v.forEach(function(e){
         (casan(m[2], pelar(dame(e))) ? ms : resto).push(e.m);
       });
-      if (ms.length) out.push({ k: m[0], ej: m[1], n: ms.length,
+      if (ms.length) out.push({ k: m[0], ej: m[1], n: ms.length, total: v.length,
         media: un(media(ms)),
         /* el malestar de las veces que NO hiciste eso: sin ese contraste,
            «me callé: 5.3/10» es un número que no dice nada */
@@ -832,6 +1032,20 @@
         pct: Math.round(ms.length / v.length * 100) });
     });
     return out.sort(function(a, b){ return b.n - a.n; });
+  }
+
+  /* Cuántas anotaciones no ha reconocido NINGUNA regla de la lista. No es lo
+     mismo que «total menos la categoría más frecuente»: si tres apuntes caen
+     en tres categorías distintas, están los tres reconocidos, y decir que hay
+     dos sin reconocer era sencillamente falso. */
+  function sinReconocer(reglas, v, dame){
+    var s = 0;
+    v.forEach(function(e){
+      var t = pelar(dame(e));
+      for (var i = 0; i < reglas.length; i++) if (casan(reglas[i][2], t)) return;
+      s++;
+    });
+    return s;
   }
 
   /* ------------------------------------------------ para qué puede servir
@@ -848,66 +1062,117 @@
       corta: 'el conflicto y la incomodidad de ese momento',
       mantiene: 'la otra persona no se entera de nada, así que la situación se repite igual; y lo que no se dice se va acumulando',
       tipo: 'Alivio inmediato · refuerzo negativo',
-      probar: 'una frase corta, en el momento y sin reproche: «espera, eso me ha sentado mal» o «necesito decirte una cosa». No hace falta tener razón ni ganar la conversación — basta con que la otra persona sepa que ha pasado algo, que es justo lo que ahora no sabe. <strong>Sí, va a estar incómodo un rato</strong>: eso no es que haya salido mal, es el precio, y dura mucho menos que lo que se acumula callando. Lo que sí alarga la incomodidad es decirlo con etiqueta, decirlo tarde y todo junto, o quedarse pidiendo perdón por haberlo dicho' },
+      probar: 'una frase corta, en el momento y sin reproche: «espera, eso me ha sentado mal» o «necesito decirte una cosa». No hace falta tener razón ni ganar la conversación — basta con que la otra persona sepa que ha pasado algo, que es justo lo que ahora no sabe. <strong>Sí, va a estar incómodo un rato</strong>: eso no es que haya salido mal, es el precio, y dura mucho menos que lo que se acumula callando. Lo que sí alarga la incomodidad es decirlo con etiqueta, decirlo tarde y todo junto, o quedarse pidiendo perdón por haberlo dicho',
+      linea: 'entrenamiento en asertividad con ensayo conductual en sesión, y exposición graduada a la incomodidad interpersonal. La diana no es «que se atreva»: es que compruebe que la incomodidad de decirlo sube, se mantiene un rato y baja sola, y que dura menos que lo que se acumula callando. Jerarquía de situaciones de menor a mayor coste social' },
     'Contesté mal o discutí': {
       corta: 'la tensión, que sale hacia fuera, y a veces frena al otro en el acto',
       mantiene: 'el otro se retira o sube el tono, y después suele llegar culpa o vergüenza — que es material para la siguiente',
       tipo: 'Descarga inmediata · refuerzo negativo',
-      probar: 'lo mismo que ibas a decir, pero en dos frases y sin la etiqueta: cambia «eres un…» por «cuando pasa esto, me pasa esto». Y si estás muy encendido, decir en alto «ahora no puedo, lo hablamos luego» y volver de verdad luego' },
+      probar: 'lo mismo que ibas a decir, pero en dos frases y sin la etiqueta: cambia «eres un…» por «cuando pasa esto, me pasa esto». Y si estás muy encendido, decir en alto «ahora no puedo, lo hablamos luego» y volver de verdad luego',
+      linea: 'trabajo sobre la señal temprana —qué nota en el cuerpo dos minutos antes— y demora pactada («ahora no, luego»), con vuelta real después. Después, la misma queja convertida en conducta observable en vez de etiqueta. Y reparación, que es lo que evita que la culpa alimente el siguiente episodio' },
     'Me fui o lo evité': {
       corta: 'casi todo el malestar, y muy deprisa',
       mantiene: 'es la que más estrecha la vida: cada vez que funciona, la próxima vez cuesta más, no menos',
       tipo: 'Evitación · el refuerzo negativo más potente de la lista',
-      probar: 'quedarte un poco más de lo que aguantaste la última vez, aunque sea un minuto, y salir cuando el malestar haya empezado a bajar y no en el pico. Ahí está la hoja de <a href="/jerarquia-de-exposicion.html">jerarquía de exposición</a> para ordenarlo por pasos' },
+      probar: 'quedarte un poco más de lo que aguantaste la última vez, aunque sea un minuto, y salir cuando el malestar haya empezado a bajar y no en el pico. Ahí está la hoja de <a href="/jerarquia-de-exposicion.html">jerarquía de exposición</a> para ordenarlo por pasos',
+      linea: 'exposición graduada con prevención de la evitación. Ojo con el criterio: el objetivo no es que baje la ansiedad, es que la conducta deje de depender de ella. Jerarquía por unidades de malestar y permanencia hasta que la curva ceda dentro del ensayo, no antes' },
     'Lo dije o lo hablé': {
       corta: 'nada a corto plazo — normalmente el malestar sube justo antes',
       mantiene: 'no mantiene el problema: es la única de la lista que puede cambiar la situación de fuera. Se sostiene por el resultado, no por el alivio',
       tipo: 'Afrontamiento · se refuerza por lo que consigue',
-      probar: 'nada: esta es la que hay que repetir. Si aparece poco, mira en qué situaciones sí te sale y qué tienen de distinto. Y una advertencia honesta: decirlo <strong>sube</strong> el malestar en el momento y a veces deja un rato raro después. Eso no significa que sea mala idea — significa que el pago va por delante' },
+      probar: 'nada: esta es la que hay que repetir. Si aparece poco, mira en qué situaciones sí te sale y qué tienen de distinto. Y una advertencia honesta: decirlo <strong>sube</strong> el malestar en el momento y a veces deja un rato raro después. Eso no significa que sea mala idea — significa que el pago va por delante',
+      linea: 'esto no hay que tratarlo, hay que reforzarlo y ampliarlo. La pregunta útil es la contraria: en qué situaciones NO aparece y qué tienen esas de distinto. Suele haber una jerarquía escondida ahí' },
     'Me distraje': {
       corta: 'el malestar, sin tocar lo que lo produce',
       mantiene: 'el problema sigue entero y vuelve; y si la distracción es comer, beber o pantalla, añade un problema propio',
       tipo: 'Escape · refuerzo negativo',
-      probar: 'distraerte, pero con hora de vuelta: veinte minutos y luego el paso pequeño que estabas esquivando. La distracción no es el problema; el problema es cuando sustituye' },
+      probar: 'distraerte, pero con hora de vuelta: veinte minutos y luego el paso pequeño que estabas esquivando. La distracción no es el problema; el problema es cuando sustituye',
+      linea: 'discriminar distracción funcional de evitación encubierta: la prueba es si después vuelve a la tarea o si la tarea desaparece. Si desaparece, activación conductual — hacer la conducta valiosa con el malestar puesto, no cuando se haya ido' },
     'Le di vueltas': {
       corta: 'nada, aunque da la sensación de estar haciendo algo',
       mantiene: 'alarga el malestar en el tiempo en lugar de acabarlo; es la peor relación esfuerzo/resultado de todas',
       tipo: 'Sensación de control · se refuerza por parecer útil',
-      probar: 'pasar de «¿por qué?» a «¿qué hago?»: si tiene solución, un paso concreto con fecha; si no la tiene, aplazarlo a una hora fija con <a href="/tiempo-de-preocupacion.html">tiempo de preocupación</a>' },
+      probar: 'pasar de «¿por qué?» a «¿qué hago?»: si tiene solución, un paso concreto con fecha; si no la tiene, aplazarlo a una hora fija con <a href="/tiempo-de-preocupacion.html">tiempo de preocupación</a>',
+      linea: 'entrenamiento en detección temprana de la rumia y tiempo de preocupación acotado (misma hora, mismo sitio, tiempo fijo). Y la discriminación clave: si el problema es soluble, resolución de problemas; si no lo es, práctica de dejar el pensamiento sin resolver' },
     'Busqué que me tranquilizaran': {
       corta: 'la duda, y bastante rápido',
       mantiene: 'el alivio dura poco y hay que repetirlo, y cada repetición traslada un poco más la seguridad fuera de uno mismo',
       tipo: 'Búsqueda de seguridad · refuerzo negativo',
-      probar: 'esperar antes de preguntar o comprobar, empezando por diez minutos, y anotar si el malestar bajó solo. Casi siempre baja, y eso es lo que hay que ver escrito' },
+      probar: 'esperar antes de preguntar o comprobar, empezando por diez minutos, y anotar si el malestar bajó solo. Casi siempre baja, y eso es lo que hay que ver escrito',
+      linea: 'prevención de respuesta sobre la búsqueda de reaseguro, retirada gradual y pactada — incluida la del entorno, que suele ser quien lo administra sin saberlo. Conviene explicárselo a la familia o la pareja, o la retirada se vive como abandono' },
+    'Intenté no pensar en ello': {
+      corta: 'nada de forma fiable: el pensamiento se va unos segundos y vuelve',
+      mantiene: 'es de las pocas respuestas que empeoran el problema por sí mismas. Para comprobar que no estás pensando en algo hay que pensar en ello, así que el esfuerzo lo trae de vuelta y además le añade la sensación de que no se puede con ello',
+      tipo: 'Supresión · el efecto es el contrario del buscado',
+      probar: 'lo opuesto y suena raro: dejarlo estar. No discutirlo, no apartarlo — verlo pasar y seguir con lo que estabas haciendo, aunque siga ahí de fondo. Si vuelve veinte veces, veinte veces. Lo que baja la frecuencia no es echarlo, es dejar de pelearse con él',
+      linea: 'aquí el control ES el problema: la supresión produce rebote. La línea no es reestructuración sino aceptación y defusión — dejar el pensamiento donde está y seguir con lo que estaba haciendo. Ejercicios de contacto con el pensamiento sin pelearse con él' },
+    'Le quité importancia': {
+      corta: 'el enfado o el disgusto, bastante rápido y sin conflicto con nadie',
+      mantiene: 'depende de una cosa, y es la que hay que mirar en sesión: si es «reevaluación» —de verdad lo ves de otra manera— es de las respuestas más útiles que hay. Si es «quitarte la razón para no tener que decir nada», funciona igual que callarse, pero por dentro: el asunto sigue ahí y encima ya no tienes permiso para enfadarte',
+      tipo: 'Puede ser reevaluación o puede ser autoinvalidación',
+      probar: 'la prueba es sencilla: ¿el malestar bajó y se quedó abajo, o volvió al rato? Y la segunda: ¿seguirías pensando lo mismo si te lo hicieran a otra persona a la que quieres? Si a ella le dirías que no es normal, contigo tampoco lo es',
+      linea: 'primero discriminar: ¿reevaluación o autoinvalidación? La prueba es si el malestar bajó y se quedó abajo o volvió al rato. Si es autoinvalidación, validar antes de reevaluar — si no, el trabajo cognitivo refuerza justo lo que la mantiene' },
     'Respiré o me calmé': {
       corta: 'la activación del cuerpo',
       mantiene: 'depende de para qué se use: si sirve para poder hacer lo que toca, ayuda; si sustituye a hacerlo, funciona igual que una evitación',
       tipo: 'Regulación · según vaya antes de afrontar o en lugar de afrontar',
-      probar: 'respirar y después hacer lo que ibas a hacer, no en vez de hacerlo. Si al calmarte se te quitan las ganas de afrontar, está haciendo de evitación' }
+      probar: 'respirar y después hacer lo que ibas a hacer, no en vez de hacerlo. Si al calmarte se te quitan las ganas de afrontar, está haciendo de evitación',
+      linea: 'mantenerla como facilitador y nunca como sustituto: respirar y después hacer lo que iba a hacer. Si al calmarse se le quitan las ganas de afrontar, está funcionando como evitación y hay que tratarla como tal' }
   };
 
   /* La cadena que más se repite: de todas las combinaciones «así lo dijo →
      esto hizo después», la que sale más veces. Es un conteo de pares, no una
      interpretación. */
   function cadena(v){
-    var c = {};
+    /* Miguel: «no queda claro cuál es el antecedente que genera el problema».
+       Antes esto solo encadenaba pensamiento → conducta. Ahora hace la cadena
+       entera —qué lo dispara → qué se dice → qué hace— que es como se lee un
+       autorregistro en consulta.
+
+       Y si ninguna se repite, en vez de no enseñar nada se enseña la del
+       episodio que más malestar tuvo, diciendo claramente que es un ejemplo y
+       no un patrón. Un hueco en blanco no ayuda a nadie; un ejemplo mal
+       etiquetado, tampoco — así que va etiquetado. */
+    var c = {}, suelto = {};
     v.forEach(function(e){
+      var ant = pelar((e.q || '') + ' · ' + (e.p || ''));
       var pen = pelar(e.p || ''), con = pelar(e.d || '');
-      MARCAS_RE.forEach(function(m){
-        if (!casan(m[2], pen)) return;
-        CONDUCTAS_RE.forEach(function(k){
-          if (!casan(k[2], con)) return;
-          var id = m[0] + ' → ' + k[0];
-          (c[id] = c[id] || []).push(e.m);
+      ANTECEDENTES_RE.forEach(function(a){
+        if (!casan(a[2], ant)) return;
+        MARCAS_RE.forEach(function(m){
+          if (!casan(m[2], pen)) return;
+          CONDUCTAS_RE.forEach(function(k){
+            if (!casan(k[2], con)) return;
+            var id = a[0] + '  →  ' + m[0] + '  →  ' + k[0];
+            (c[id] = c[id] || []).push(e.m);
+            /* cuántas anotaciones toca cada eslabón por separado: sirve para
+               desempatar hacia la cadena más específica */
+            [a[0], m[0], k[0]].forEach(function(x){ suelto[x] = (suelto[x] || 0) + 1; });
+          });
         });
       });
     });
+    /* Una cadena hecha de eslabones que aparecen en todas partes describe
+       menos que una hecha de eslabones que solo salen ahí. «Anticipar lo
+       peor» en una anotación de siete dice más que «Absolutos» en cinco. */
+    function ancho(k){
+      return k.split('  →  ').reduce(function(t, x){ return t + (suelto[x] || 0); }, 0);
+    }
+    /* Gana la que más veces sale. Si empatan —y con pocas anotaciones empatan
+       todas a una— gana la del malestar más alto: si vamos a enseñar un
+       ejemplo, que sea el episodio que peor lo pasó, no el primero que salió
+       en el orden de la lista. */
     var mejor = null;
     Object.keys(c).forEach(function(k){
-      if (!mejor || c[k].length > c[mejor].length) mejor = k;
+      if (!mejor) { mejor = k; return; }
+      if (c[k].length > c[mejor].length) { mejor = k; return; }
+      if (c[k].length !== c[mejor].length) return;
+      if (media(c[k]) > media(c[mejor])) { mejor = k; return; }
+      if (media(c[k]) === media(c[mejor]) && ancho(k) < ancho(mejor)) mejor = k;
     });
-    if (!mejor || c[mejor].length < 2) return null;   /* con una vez no hay patrón */
-    return { k: mejor, n: c[mejor].length, media: un(media(c[mejor])) };
+    if (!mejor) return null;
+    return { k: mejor, n: c[mejor].length, media: un(media(c[mejor])),
+             patron: c[mejor].length >= 2 };
   }
 
   function desde(v, dias){
@@ -993,10 +1258,14 @@
       franjas: agrupar(v, function(e){ return franja(e.h); }),
       semana: agrupar(v, function(e){ return diaSemana(e.f); }),
       palabras: palabrasRepetidas(v),
+      antecedentes: contar(ANTECEDENTES_RE, v, function(e){ return (e.q || '') + ' · ' + (e.p || ''); }),
       marcas: contar(MARCAS_RE, v, function(e){ return e.p || ''; }),
       emociones: contar(EMOCIONES_RE, v, function(e){ return (e.p || '') + ' · ' + (e.q || ''); }),
       hechos: contar(CONDUCTAS_RE, v, function(e){ return e.d || ''; }),
       cadena: cadena(v),
+      sinAnt: sinReconocer(ANTECEDENTES_RE, v, function(e){ return (e.q || '') + ' · ' + (e.p || ''); }),
+      sinMarca: sinReconocer(MARCAS_RE, v, function(e){ return e.p || ''; }),
+      sinCond: sinReconocer(CONDUCTAS_RE, v, function(e){ return e.d || ''; }),
       conductas: repetidas(v, 'd'),
       serie: serieDe(v, per)
     };
@@ -1048,12 +1317,16 @@
   }
 
 
+  /* Con pocas anotaciones un «100 %» es literalmente «una de una», y leerlo
+     como porcentaje engaña. Por debajo de cinco se enseña la cuenta. */
+  var MOSTRAR_PCT = true;
   function barras(filas, total){
     if (!filas.length) return '';
     return '<div class="rr-barras">' + filas.map(function(f){
       return '<div class="rr-barra"><span>' + esc(f.k) + '</span>' +
         '<span class="via"><i style="width:' + f.pct + '%"></i></span>' +
-        '<span class="num">' + f.pct + '% · ' + f.media + '/10</span></div>';
+        '<span class="num">' + (MOSTRAR_PCT ? f.pct + '%' : f.n + ' de ' + (f.total || '?')) +
+        ' · ' + f.media + '/10</span></div>';
     }).join('') + '</div>';
   }
 
@@ -1073,9 +1346,57 @@
     function seccion(tit, filas){
       if (!filas.length) return;
       L.push(''); L.push(tit.toUpperCase());
-      filas.forEach(function(f){ L.push('  · ' + f.k + ': ' + f.pct + '% de las veces · malestar medio ' + f.media + '/10'); });
+      /* Por debajo de cinco anotaciones, cuentas y no porcentajes: «33 %» con
+         tres apuntes es un número con pinta de dato que no lo es. */
+      filas.forEach(function(f){ L.push('  · ' + f.k + ': ' +
+        (a.n >= 5 ? f.pct + '% de las veces' : f.n + ' de ' + a.n) +
+        ' · malestar medio ' + f.media + '/10'); });
     }
+    if (a.n < 5) {
+      L.push('');
+      L.push('AVISO: con ' + a.n + ' anotaciones esto son cuentas, no patrones.');
+      L.push('Los porcentajes empiezan a significar algo a partir de cinco.');
+    }
+    if (a.cadena) {
+      L.push(''); L.push('──────────────────────────────');
+      L.push('LA SECUENCIA ENTERA (qué lo dispara → qué se dice → qué hace)');
+      L.push('  ' + a.cadena.k);
+      L.push('  ' + (a.cadena.patron
+        ? nveces(a.cadena.n) + ' · malestar medio ' + a.cadena.media + '/10'
+        : 'una sola vez, malestar ' + a.cadena.media + '/10 — es un ejemplo, todavía no un patrón'));
+    }
+    L.push(''); L.push('══════════════════════════════');
+    L.push('A · QUÉ LO DISPARA');
+    seccion('Tipo de situación', a.antecedentes);
+    seccion('Dónde', a.lugares);
+    seccion('Con quién', a.personas);
+    seccion('A qué hora', a.franjas);
+    seccion('Qué día (solo los que se repiten)', a.semana.filter(function(d){ return d.n >= 2; }));
+
+    L.push(''); L.push('══════════════════════════════');
+    L.push('B · QUÉ SE DICE');
     seccion('Emociones que se nombran', a.emociones);
+
+    if (a.marcas.length) {
+      L.push(''); L.push('──────────────────────────────');
+      L.push('CÓMO ESTÁN ESCRITOS LOS PENSAMIENTOS');
+      L.push('  (contador de palabras, no es un diagnóstico. Lo que hace cada');
+      L.push('   tipo y por dónde se abre está escrito de antemano.)');
+      a.marcas.forEach(function(m){
+        var c = COMO_ABRIR[m.k];
+        L.push('');
+        L.push('  · ' + m.k.toUpperCase() + ' (' + m.ej + '): ' + m.n + ' de ' + a.n +
+          (a.n >= 5 ? ' · ' + m.pct + '%' : ''));
+        if (c) {
+          L.push('      Qué hace ahí: ' + c.hace + '.');
+          L.push('      Por dónde se abre: ' + c.abre + '.');
+        }
+      });
+    }
+
+
+    L.push(''); L.push('══════════════════════════════');
+    L.push('C · QUÉ HACE Y QUÉ PASA DESPUÉS');
     seccion('Qué hace después', a.hechos);
 
     var conF = a.hechos.filter(function(h){ return FUNCION[h.k]; });
@@ -1086,11 +1407,6 @@
       L.push('   corta y lo que mantiene es lo que se sabe en general de cada');
       L.push('   respuesta; lo único sacado de estos datos va marcado «EN LOS');
       L.push('   DATOS».)');
-      if (a.cadena) {
-        L.push('');
-        L.push('  SECUENCIA MÁS REPETIDA: ' + a.cadena.k);
-        L.push('    ' + a.cadena.n + ' veces · malestar medio ' + a.cadena.media + '/10');
-      }
       conF.forEach(function(h){
         var f = FUNCION[h.k];
         L.push('');
@@ -1098,6 +1414,7 @@
         L.push('      Corta en el momento: ' + f.corta + '.');
         L.push('      Mantiene a la larga: ' + f.mantiene + '.');
         L.push('      Qué probar: ' + f.probar.replace(/<[^>]+>/g, '') + '.');
+        if (f.linea) L.push('      POR DÓNDE IRÍA EL TRABAJO: ' + f.linea.replace(/<[^>]+>/g, '') + '.');
         if (h.resto !== null) {
           var d = un(h.media - h.resto);
           L.push('      EN LOS DATOS: con esta respuesta, ' + h.media + '/10; sin ella, ' +
@@ -1111,27 +1428,6 @@
       L.push('  alivian, por eso se repiten. La pregunta no es «¿me quita el');
       L.push('  malestar ahora?», sino «¿me deja mejor la próxima vez?».');
     }
-    seccion('Dónde', a.lugares);
-    seccion('Con quién', a.personas);
-    seccion('A qué hora', a.franjas);
-    seccion('Qué día', a.semana);
-
-    if (a.marcas.length) {
-      L.push(''); L.push('──────────────────────────────');
-      L.push('CÓMO ESTÁN ESCRITOS LOS PENSAMIENTOS');
-      L.push('  (contador de palabras, no es un diagnóstico. Lo que hace cada');
-      L.push('   tipo y por dónde se abre está escrito de antemano.)');
-      a.marcas.forEach(function(m){
-        var c = COMO_ABRIR[m.k];
-        L.push('');
-        L.push('  · ' + m.k.toUpperCase() + ' (' + m.ej + '): ' + m.n + ' de ' + a.n + ' · ' + m.pct + '%');
-        if (c) {
-          L.push('      Qué hace ahí: ' + c.hace + '.');
-          L.push('      Por dónde se abre: ' + c.abre + '.');
-        }
-      });
-    }
-
     if (a.palabras.length) {
       L.push(''); L.push('LO QUE MÁS SE REPITE EN LOS PENSAMIENTOS');
       a.palabras.forEach(function(p){ L.push('  · "' + p.k + '" ×' + p.n); });
@@ -1162,6 +1458,15 @@
     return L.join('\n');
   }
 
+  /* Cuántas anotaciones se han quedado sin clasificar. Decirlo es más honesto
+     que enseñar solo las que sí: si de diez apuntes solo entiende tres, el
+     porcentaje de esos tres no representa nada. */
+  function noClasificado(total, sin, que){
+    if (!sin) return '';
+    return '<p class="sub" style="margin:0.6rem 0 0;">De ' + total + ' anotaciones, en ' +
+      (sin === 1 ? 'una' : sin) + ' no he reconocido ' + que + '. Lo de arriba es un mínimo, no un total.</p>';
+  }
+
   /* ------------------------------------------------------------- pintar */
   /* ─────────────────────────────────────────── EL RESUMEN DE UNA HOJA
      Miguel: «es mucha info, esquematízalo un poco porque si no no me entero
@@ -1171,6 +1476,7 @@
      más se repite, y tres cosas por donde tirar sacadas de lo que ya está
      calculado. El detalle sigue detrás, para quien lo quiera. */
   function mayus(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  function nveces(n){ return n + (n === 1 ? ' vez' : ' veces'); }
   function fila(eti, valor, nota){
     if (!valor) return '';
     return '<div class="rs-fila"><span class="e">' + esc(eti) + '</span>' +
@@ -1182,38 +1488,57 @@
     if (a.n < 3) { bloque.hidden = true; return; }
     bloque.hidden = false;
 
-    var h0 = a.hechos[0], m0 = a.marcas[0], e0 = a.emociones[0];
+    var h0 = a.hechos[0], m0 = a.marcas[0], e0 = a.emociones[0], a0 = a.antecedentes[0];
+    /* Con menos de cinco anotaciones los porcentajes engañan: «100 % por la
+       mañana» con tres apuntes es un número que parece un dato y no lo es. Por
+       debajo de ese umbral se enseñan cuentas y no proporciones. */
+    var pct = a.n >= 5;
     var L = '';
     L += fila('Anotaciones', a.n + ' en ' + a.dias + (a.dias === 1 ? ' día' : ' días'),
               'malestar medio ' + a.media + '/10' +
-              (a.cambio === null ? '' : ' · ' + (a.cambio > 0 ? '+' : '') + a.cambio + ' frente al periodo anterior'));
-    if (h0) L += fila('Lo que más hace después', '<b>' + esc(h0.k) + '</b> · ' + h0.pct + '&nbsp;%',
+              ((a.cambio === null || !pct) ? '' : ' · ' + (a.cambio > 0 ? '+' : '') + a.cambio + ' frente al periodo anterior'));
+    if (a0) L += fila('Qué lo dispara', '<b>' + esc(a0.k) + '</b>' + (pct ? ' · ' + a0.pct + '&nbsp;%' : ' · ' + a0.n + ' de ' + a.n),
+              'malestar ' + a0.media + '/10' + (a.antecedentes[1] ? ' · después, ' + a.antecedentes[1].k.toLowerCase() : ''));
+    if (h0) L += fila('Lo que más hace después', '<b>' + esc(h0.k) + '</b> · ' + (pct ? h0.pct + '&nbsp;%' : h0.n + ' de ' + a.n),
               'malestar ' + h0.media + '/10' + (h0.resto === null ? '' : ' · sin eso, ' + h0.resto + '/10'));
-    if (a.cadena) L += fila('Secuencia dominante', '<b>' + esc(a.cadena.k) + '</b>',
-              a.cadena.n + ' veces · ' + a.cadena.media + '/10');
+    if (a.cadena) L += fila(a.cadena.patron ? 'Secuencia dominante' : 'Secuencia (ejemplo)',
+              '<b>' + esc(a.cadena.k) + '</b>',
+              a.cadena.patron
+                ? nveces(a.cadena.n) + ' · malestar ' + a.cadena.media + '/10'
+                : 'una sola vez, malestar ' + a.cadena.media + '/10 — todavía no es un patrón');
     if (m0) L += fila('Cómo lo dice', '<b>' + esc(m0.k) + '</b> · ' + m0.n + ' de ' + a.n,
               a.marcas[1] ? 'después, ' + a.marcas[1].k.toLowerCase() : '');
-    if (e0) L += fila('Emoción que más nombra', '<b>' + esc(e0.k) + '</b> · ' + e0.pct + '&nbsp;%',
+    if (e0) L += fila('Emoción que más nombra', '<b>' + esc(e0.k) + '</b> · ' + (pct ? e0.pct + '&nbsp;%' : e0.n + ' de ' + a.n),
               'malestar ' + e0.media + '/10');
-    if (a.lugares[0]) L += fila('Dónde', '<b>' + esc(a.lugares[0].k) + '</b> · ' + a.lugares[0].pct + '&nbsp;%',
+    if (a.lugares[0]) L += fila('Dónde', '<b>' + esc(a.lugares[0].k) + '</b> · ' + (pct ? a.lugares[0].pct + '&nbsp;%' : a.lugares[0].n + ' de ' + a.n),
               'malestar ' + a.lugares[0].media + '/10');
-    if (a.franjas[0]) L += fila('Cuándo', '<b>' + esc(a.franjas[0].k) + '</b> · ' + a.franjas[0].pct + '&nbsp;%',
-              a.semana[0] ? 'sobre todo en ' + a.semana[0].k.toLowerCase() : '');
-    document.getElementById('rr-tabla-resumen').innerHTML = L;
+    if (a.franjas[0]) L += fila('Cuándo', '<b>' + esc(a.franjas[0].k) + '</b> · ' + (pct ? a.franjas[0].pct + '&nbsp;%' : a.franjas[0].n + ' de ' + a.n),
+              (pct && a.semana[0] && a.semana[0].n >= 2) ? 'sobre todo en ' + a.semana[0].k.toLowerCase() : '');
+    document.getElementById('rr-tabla-resumen').innerHTML =
+      (pct ? '' : '<p class="rs-pocas">Con <b>' + a.n + ' anotaciones</b> esto todavía no son ' +
+        'patrones: son las anotaciones contadas. A partir de <b>cinco</b> empiezan a salir ' +
+        'porcentajes; con dos semanas de apuntes, el patrón se sostiene.</p>') + L;
     /* la misma gráfica, en pequeño y arriba del todo: en un informe es lo
        primero que se mira, y en el PDF va en la hoja que se lee */
     document.getElementById('rr-mini').innerHTML = grafica(a.serie);
 
-    /* Tres cosas por donde tirar. Salen de lo que ya está calculado: no hay
-       nada aquí que no esté justificado más abajo en el propio informe. */
+    /* Cosas por donde tirar. Salen de lo que ya está calculado: no hay nada
+       aquí que no esté justificado más abajo en el propio informe.
+
+       Si el análisis funcional de arriba ha salido, estas dos primeras sobran:
+       dicen lo mismo con otras palabras y se comen media hoja. Se enseñan solo
+       cuando no hay análisis funcional que enseñar. */
+    var hayAF = !!(h0 && FUNCION[h0.k]);
     var vias = [];
-    if (h0 && FUNCION[h0.k]) {
-      vias.push({ t: 'La respuesta que más se repite', d: '<b>' + esc(h0.k) + '</b> (' + h0.pct +
-        '&nbsp;%). ' + mayus(FUNCION[h0.k].probar) + '.' });
-    }
-    if (m0 && COMO_ABRIR[m0.k]) {
-      vias.push({ t: 'El pensamiento que más se repite', d: '<b>' + esc(m0.k) + '</b> (' + m0.n + ' de ' +
-        a.n + '). ' + mayus(COMO_ABRIR[m0.k].abre) + '.' });
+    if (!hayAF) {
+      if (h0 && FUNCION[h0.k]) {
+        vias.push({ t: 'La respuesta que más se repite', d: '<b>' + esc(h0.k) + '</b> (' +
+          (pct ? h0.pct + '&nbsp;%' : h0.n + ' de ' + a.n) + '). ' + mayus(FUNCION[h0.k].probar) + '.' });
+      }
+      if (m0 && COMO_ABRIR[m0.k]) {
+        vias.push({ t: 'El pensamiento que más se repite', d: '<b>' + esc(m0.k) + '</b> (' + m0.n + ' de ' +
+          a.n + '). ' + mayus(COMO_ABRIR[m0.k].abre) + '.' });
+      }
     }
     /* El contraste más grande entre hacer algo y no hacerlo: es el dato que
        más se parece a «esto le está funcionando y esto no». */
@@ -1231,11 +1556,65 @@
         (baja ? 'Merece la pena mirar qué tiene de distinto.' :
                 'Conviene mirar si es causa o si es que aparece en las peores situaciones.') });
     }
+    var tit = document.getElementById('rr-vias-tit');
+    if (tit) tit.hidden = !vias.length;
     document.getElementById('rr-vias').innerHTML = vias.length
       ? vias.map(function(v){
           return '<div class="rs-via"><span class="t">' + esc(v.t) + '</span><p>' + v.d + '</p></div>';
         }).join('')
-      : '<p class="sub" style="margin:0;">Con unas cuantas anotaciones más aparecen aquí.</p>';
+      : '';
+
+    pintarAF(a, h0, m0, a0, e0);
+  }
+
+  /* ────────────────────────────────── EL ANÁLISIS FUNCIONAL, EN CUATRO LÍNEAS
+     Miguel: «hazme un pequeño análisis funcional para verlo a primera y
+     dime cómo ves tratar ese problema».
+
+     Cuatro líneas y una quinta: A, B, C, para qué sirve, y de ahí la línea de
+     trabajo. Todo sale de lo que ya está contado más abajo — no hay aquí
+     ninguna inferencia que no esté sostenida por una cuenta.
+
+     Y una cosa que hay que decir en voz alta: esto es una FORMULACIÓN DE
+     TRABAJO, no un plan de tratamiento. Sale de la topografía de la respuesta
+     («se calló», «se fue») y la topografía no es la función: callarse delante
+     de un jefe que toma represalias es una decisión sensata, y sale contado
+     igual que callarse por miedo. Quien distingue eso es quien tiene delante
+     al paciente, no un contador de palabras. */
+  function pintarAF(a, h0, m0, a0, e0){
+    var caja = document.getElementById('rr-af');
+    if (!caja) return;
+    var f = h0 && FUNCION[h0.k] ? FUNCION[h0.k] : null;
+    /* sin la conducta no hay análisis funcional: la C es la pieza que lo
+       sostiene, y sin ella lo demás son dos listas sueltas */
+    if (!f) { caja.hidden = true; return; }
+    caja.hidden = false;
+
+    function li(e, v){ return '<span class="e">' + esc(e) + '</span><span class="v">' + v + '</span>'; }
+    var R = '';
+    R += li('A · antecedente', a0
+      ? '<b>' + esc(a0.k) + '</b> · ' + a0.n + ' de ' + a.n +
+        (a.lugares[0] ? ' · sobre todo en ' + esc(a.lugares[0].k.toLowerCase()) : '')
+      : '<span style="color:var(--ink-soft)">no reconocido en lo escrito</span>');
+    R += li('B · lo que se dice', m0
+      ? '<b>' + esc(m0.k) + '</b> · ' + m0.n + ' de ' + a.n +
+        (e0 ? ' · emoción que nombra: ' + esc(e0.k.toLowerCase()) : '')
+      : '<span style="color:var(--ink-soft)">no reconocido en lo escrito</span>');
+    R += li('C · lo que hace', '<b>' + esc(h0.k) + '</b> · ' + h0.n + ' de ' + a.n +
+      ' · malestar ' + h0.media + '/10' +
+      (h0.resto === null ? '' : ' (sin eso, ' + h0.resto + '/10)'));
+    R += li('Para qué sirve', '<b>' + esc(f.tipo) + '.</b> Corta en el momento: ' + f.corta +
+      '. A la larga: ' + f.mantiene + '.');
+    document.getElementById('rr-af-rejilla').innerHTML = R;
+
+    /* La línea de trabajo: la de la conducta, más el matiz cognitivo si la
+       forma de hablar dominante tiene uno propio. */
+    var L = mayus(f.linea) + '.';
+    if (m0 && COMO_ABRIR[m0.k]) {
+      L += ' <b>En la parte cognitiva</b>, lo que más se repite es «' + esc(m0.k.toLowerCase()) +
+           '»: ' + COMO_ABRIR[m0.k].abre + '.';
+    }
+    document.getElementById('rr-af-linea').innerHTML = L;
   }
 
   /* ------------------------------------------------ la parte del análisis
@@ -1247,18 +1626,17 @@
     var caja = document.getElementById('rr-funcional');
     var bloque = document.getElementById('rr-bloque-funcional');
     var conFuncion = a.hechos.filter(function(h){ return FUNCION[h.k]; });
-    if (a.n < 4 || !conFuncion.length) {
+    /* Antes pedía cuatro anotaciones. Con dos ya hay conducta que analizar y
+       el análisis funcional no es una media: es qué hace y qué pasa después. */
+    if (a.n < 2 || !conFuncion.length) {
       bloque.hidden = true;
       return;
     }
     bloque.hidden = false;
 
+    /* La secuencia entera ya sale en su propio bloque, arriba del informe.
+       Repetirla aquí solo gastaba media hoja diciendo lo mismo. */
     var L = '';
-    if (a.cadena) {
-      L += '<div class="rr-cadena"><span class="eti">La secuencia que más se repite</span>' +
-        '<p>' + esc(a.cadena.k) + '</p>' +
-        '<span class="num">' + a.cadena.n + ' veces · malestar medio ' + a.cadena.media + '/10</span></div>';
-    }
 
     L += conFuncion.map(function(h){
       var f = FUNCION[h.k];
@@ -1277,7 +1655,9 @@
         '<p><b>Qué corta en el momento.</b> ' + esc(f.corta) + '.</p>' +
         '<p><b>Qué mantiene a la larga.</b> ' + esc(f.mantiene) + '.</p>' +
         '<p class="probar"><b>Qué probar la próxima vez.</b> ' + f.probar + '.</p>' +
-        comp + '</div>';
+        comp +
+        (f.linea ? '<p class="linea solo-papel"><b>Por dónde iría el trabajo.</b> ' + f.linea + '.</p>' : '') +
+        '</div>';
     }).join('');
 
     caja.innerHTML = L;
@@ -1289,7 +1669,7 @@
   function marcarVacias(){
     var bloques = document.querySelectorAll('#rr-panel .rr-bloque');
     Array.prototype.forEach.call(bloques, function(b){
-      var hay = b.querySelector('.rr-barra, .rr-marca, .rr-pal, .rr-fun, .rr-item, .rs-fila, svg');
+      var hay = b.querySelector('.rr-barra, .rr-marca, .rr-pal, .rr-fun, .rr-item, .rs-fila, .rr-cad, svg');
       if (hay) b.removeAttribute('data-vacio'); else b.setAttribute('data-vacio', '1');
     });
   }
@@ -1334,6 +1714,7 @@
       (a.cambio === null ? '' :
         '<div class="rr-cifra"><b>' + (a.cambio > 0 ? '+' : '') + a.cambio + '</b><span>frente al periodo anterior</span></div>');
 
+    MOSTRAR_PCT = a.n >= 5;
     document.getElementById('rr-evolucion').innerHTML = grafica(a.serie);
     document.getElementById('rr-evo-pie').textContent = a.serie.pie;
     document.getElementById('rr-papel-per').textContent = 'Periodo: ' + a.per.n.toLowerCase() +
@@ -1344,12 +1725,38 @@
       : '<p class="sub" style="margin:0;">Todavía no has nombrado ninguna emoción en lo que escribes.</p>';
 
     document.getElementById('rr-hechos').innerHTML = a.hechos.length
-      ? barras(a.hechos)
+      ? barras(a.hechos) + noClasificado(a.n, a.sinCond, 'qué hiciste después')
       : '<p class="sub" style="margin:0;">Aún no se reconoce ninguna de las respuestas habituales en «qué hice después».</p>';
 
     pintarResumen(a);
     pintarFuncional(a);
     setTimeout(marcarVacias, 0);
+    /* A · qué lo dispara. Si no reconoce nada, lo dice: un hueco en blanco no
+       distingue «no hay patrón» de «no he sabido leerlo», y son cosas muy
+       distintas para quien luego lo mira en consulta. */
+    document.getElementById('rr-antecedentes').innerHTML = a.antecedentes.length
+      ? barras(a.antecedentes.slice(0,7)) + noClasificado(a.n, a.sinAnt, 'qué tipo de situación era')
+      : '<p class="sub" style="margin:0;">No he sabido reconocer el tipo de situación en ninguna '
+        + 'de tus anotaciones. Si en «qué pasó» pones un poco más de contexto —con quién, '
+        + 'a cuenta de qué— empieza a agruparse solo.</p>';
+
+    /* La secuencia completa, en una frase. Es lo que un psicólogo busca primero. */
+    var cajaC = document.getElementById('rr-bloque-cadena');
+    if (cajaC) {
+      cajaC.hidden = !a.cadena;
+      if (a.cadena) {
+        document.getElementById('rr-cadena').innerHTML =
+          '<p class="rr-cad"><b>' + esc(a.cadena.k) + '</b></p>' +
+          '<p class="sub" style="margin:0.3rem 0 0;">' +
+          (a.cadena.patron
+            ? 'Se repite <b>' + nveces(a.cadena.n) + '</b> · malestar medio ' + a.cadena.media + '/10'
+            : '<b>Todavía no es un patrón</b>: esta secuencia ha salido una sola vez '
+              + '(malestar ' + a.cadena.media + '/10). Se enseña como ejemplo de cómo se '
+              + 'encadena lo que apuntas; con más anotaciones aparecerá la que de verdad '
+              + 'se repita.') + '</p>';
+      }
+    }
+
     document.getElementById('rr-donde').innerHTML = barras(a.lugares.slice(0,6));
     var cajaQ = document.getElementById('rr-bloque-quien');
     if (cajaQ) {
@@ -1367,19 +1774,37 @@
       }).join('');
     }
     document.getElementById('rr-cuando').innerHTML = barras(a.franjas);
-    document.getElementById('rr-dia').innerHTML = barras(a.semana);
+    /* Los días de la semana solo dicen algo cuando hay anotaciones de sobra:
+       con tres apuntes son tres días distintos a «1 de 3» cada uno, que es
+       ruido con pinta de dato. Aparece cuando hay al menos dos por día. */
+    var cajaD = document.getElementById('rr-bloque-dia');
+    if (cajaD) {
+      /* y solo los días que se repiten: un lunes suelto no es «los lunes». */
+      var repes = a.semana.filter(function(d){ return d.n >= 2; });
+      cajaD.hidden = !(a.n >= 5 && repes.length);
+      document.getElementById('rr-dia').innerHTML = barras(repes);
+    }
 
     var nm = document.getElementById('rr-marcas');
     nm.innerHTML = a.marcas.length
       ? '<div class="rr-marcas">' + a.marcas.map(function(m){
           var c = COMO_ABRIR[m.k];
+          /* En pantalla se enseña la forma de hablar, no la etiqueta: «aquí has
+             escrito un “y si…”» en vez de «anticipación catastrófica». En el PDF
+             que va al psicólogo sí sale el nombre, porque ahí lo lee alguien que
+             sabe qué hacer con él. Es la misma información con distinto envoltorio
+             para que nadie se autodiagnostique en el sofá. */
           return '<div class="rr-marca">' +
-            '<p class="cab"><b>' + esc(m.k) + '</b><span>' + m.n + ' de ' + a.n + '</span></p>' +
-            '<p class="mej">' + esc(m.ej) + '</p>' +
+            '<p class="cab"><b class="solo-papel">' + esc(m.k) + '</b>' +
+              '<b class="solo-pantalla">Aquí has escrito: ' + esc(m.ej) + '</b>' +
+              '<span>' + m.n + ' de ' + a.n + '</span></p>' +
+            '<p class="mej solo-papel">' + esc(m.ej) + '</p>' +
             (c ? '<p><b>Qué está haciendo ahí.</b> ' + esc(c.hace) + '.</p>' +
                  '<p class="abre"><b>Por dónde se abre.</b> ' + esc(c.abre) + '.</p>' : '') +
-            '</div>'; }).join('') + '</div>'
-      : '<p class="sub" style="margin:0;">De momento no aparece ninguna de estas formas de hablar.</p>';
+            '</div>'; }).join('') + '</div>' + noClasificado(a.n, a.sinMarca, 'ninguna de estas formas de hablar')
+      : '<p class="sub" style="margin:0;">En tus ' + a.n + ' anotaciones no he reconocido ninguna '
+        + 'de estas formas de hablar. Puede ser que no aparezcan, o que estén escritas con otras '
+        + 'palabras: cuanto más literal pongas el pensamiento, mejor se ven.</p>';
 
     var np = document.getElementById('rr-palabras');
     np.innerHTML = a.palabras.length
@@ -1402,6 +1827,14 @@
   var rango = document.getElementById('rr-m');
   if (rango) rango.addEventListener('input', function(){ document.getElementById('rr-m-val').textContent = this.value; });
 
+  /* La barra del «después». Hasta que no se toca, no hay valor: se marca con
+     la clase «tocado» y así se distingue «cero» de «no lo he puesto». */
+  var rango2 = document.getElementById('rr-m2');
+  if (rango2) rango2.addEventListener('input', function(){
+    this.classList.add('tocado');
+    document.getElementById('rr-m2-val').textContent = this.value;
+  });
+
   var form = document.getElementById('rr-form');
   if (form) form.addEventListener('submit', function(ev){
     ev.preventDefault();
@@ -1416,10 +1849,16 @@
     // La hora la pone el propio registro: la de ahora, que es cuando se apunta.
     var reg = { q: q, p: p, d: d, m: +rango.value,
                 f: hoy(), h: ahora(), ts: Date.now() };
+    /* El «después» solo se guarda si la persona ha movido la barra. Si no la
+       toca, no hay dato — y un 5 inventado estropearía la cuenta del alivio,
+       que es justo para lo que sirve este campo. */
+    if (rango2 && rango2.classList.contains('tocado')) reg.m2 = +rango2.value;
     v.push(reg);
     guardar(v);
     form.reset();
     rango.value = 5; document.getElementById('rr-m-val').textContent = '5';
+    if (rango2) { rango2.value = 5; rango2.classList.remove('tocado');
+                  document.getElementById('rr-m2-val').textContent = '—'; }
     var ok = document.getElementById('rr-ok');
     ok.textContent = 'Guardado. Llevas ' + v.length + (v.length === 1 ? ' anotación.' : ' anotaciones.');
     setTimeout(function(){ ok.textContent = ''; }, 4000);
@@ -1460,7 +1899,7 @@
       if (!filas.length) return;
       L.push('');
       L.push(tit + ': ' + filas.slice(0,3).map(function(f){
-        return f.k + ' ' + f.pct + '% (' + f.media + '/10)'; }).join(' · '));
+        return f.k + ' ' + (a.n >= 5 ? f.pct + '%' : f.n + '/' + a.n) + ' (' + f.media + '/10)'; }).join(' · '));
     }
     tres('Qué hago después', a.hechos);
     tres('Emociones', a.emociones);
@@ -1478,19 +1917,7 @@
   }
   function avisar(b, t){ var x = b.textContent; b.textContent = t; setTimeout(function(){ b.textContent = x; }, 1900); }
 
-  var bc = document.getElementById('rr-copiar');
-  if (bc) bc.addEventListener('click', function(){
-    var t = texto(true), b = this;
-    function ok(){ avisar(b, '¡Copiado!'); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function(){ viejo(t, ok); });
-    else viejo(t, ok);
-  });
-  function viejo(t, ok){
-    var a = document.getElementById('rr-oculto');
-    a.value = t; a.select();
-    try { document.execCommand('copy'); ok(); } catch(e){ alert('Copia el texto a mano, por favor.'); }
-  }
-
+    
   var bi = document.getElementById('rr-imprimir');
   if (bi) bi.addEventListener('click', function(){ window.print(); });
 
@@ -1502,33 +1929,14 @@
     pintar();
   });
 
-  var be = document.getElementById('rr-enviar');
-  if (be) be.addEventListener('click', function(){
-    var t = texto(true), b = this;
-    if (navigator.share) { navigator.share({ title: 'Mi registro · Psicolinks', text: t }).catch(function(){}); return; }
-    var ops = document.getElementById('rr-envio-ops');
-    var wa = document.getElementById('rr-wa'), mail = document.getElementById('rr-mail'), largo = document.getElementById('rr-largo');
-    /* El informe completo se pasa enseguida del límite de una dirección web.
-       Por correo cabe bastante más que por WhatsApp, así que se ofrece el
-       resumen por WhatsApp y el informe entero por correo. */
-    var resumen = extracto();
-    if (encodeURIComponent(resumen).length > 1800) { wa.hidden = true; } else {
-      wa.hidden = false; wa.href = 'https://wa.me/?text=' + encodeURIComponent(resumen);
-    }
-    /* Lo único que crece sin techo es el listado de anotaciones una a una:
-       con quince apuntes el correo ya no cabía y el botón desaparecía. Los
-       patrones sí tienen tamaño acotado, así que por correo van los patrones
-       y las anotaciones se quedan para el PDF, que no tiene límite. */
-    var porCorreo = texto(false) + '\n\nLas anotaciones una a una van en el PDF: en la página, ' +
-      'el botón «Descargar en PDF».';
-    if (encodeURIComponent(porCorreo).length > 6000) { mail.hidden = true; largo.hidden = false; } else {
-      mail.hidden = false; largo.hidden = true;
-      mail.href = 'mailto:?subject=' + encodeURIComponent('Mi registro · Psicolinks') +
-        '&body=' + encodeURIComponent(porCorreo);
-    }
-    if (wa.hidden && mail.hidden) largo.hidden = false;
-    ops.hidden = false;
-    b.setAttribute('aria-expanded', 'true');
+  
+  /* Enviar a mi psicólog@: se pide el correo, se guarda y se abre el correo
+     del propio usuario con el informe dentro. Está en enviar-psicolinks.js. */
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.PL_correo) PL_correo.montar({ boton:'rr-enviar', caja:'rr-correo',
+      campo:'rr-email', ir:'rr-ir', error:'rr-error',
+      asunto:'Mi registro rápido · Psicolinks',
+      texto:function(){ return texto(false) + '\n\nLas anotaciones una a una van en el PDF.'; } });
   });
 
   pintar();
@@ -1536,6 +1944,7 @@
 })();
 </script>
 
+<script src="/enviar-psicolinks.js" defer></script>
 <script src="/buscador-psicolinks.js" defer></script>
 <script src="cookies-psicolinks.js" defer></script>
 <script type="text/plain" data-categoria="analiticas" src="https://www.googletagmanager.com/gtag/js?id=G-8KY8MR3L9Y"></script>

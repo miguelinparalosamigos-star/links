@@ -130,6 +130,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -227,6 +242,8 @@
     <p class="hazlo"><strong>Hazlo así:</strong> no mires la hora, respira lento y largo (inhala 4, exhala 6) y suelta la exigencia de dormirte. Si se alarga, aplica el paso 4: levántate un rato y vuelve con sueño.</p>
   </div>
 
+    <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
   <h2>La regla de oro</h2>
   <p>Constancia por encima de perfección. Un horario estable y aburrido de sueño vence casi siempre a cualquier truco puntual. Dale a tu cuerpo dos semanas antes de juzgar si funciona.</p>
 

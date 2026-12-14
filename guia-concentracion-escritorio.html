@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -203,14 +218,16 @@
     <p>Mirar hacia abajo durante horas termina en cuello y espalda, y el dolor es una fuente de distracción constante. Un elevador para el portátil, con teclado y ratón aparte, es la intervención más barata en ergonomía.</p>
   </div>
 
-<h2>Opciones a considerar</h2>
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Opciones a considerar</h2>
 <p>Como siempre: no he probado cada modelo en un laboratorio, te oriento por perfiles según los criterios de arriba.</p>
   <div class="pick">
     <span class="pick-tag">Ruido · lo que más se nota</span>
     <h3>Auriculares con cancelación activa de ruido</h3>
     <p>Para casas ruidosas, oficinas abiertas o bibliotecas con conversación. Si vas a usarlos muchas horas, prioriza el peso y la comodidad de las almohadillas por encima de la calidad de sonido.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=auriculares+cancelacion+activa+ruido+diadema" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=auriculares+cancelacion+activa+ruido+diadema&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -219,7 +236,7 @@
     <h3>Tapones para concentrarse</h3>
     <p>Cortan menos que unos auriculares buenos, pero cuestan una fracción y no dan calor. Los mismos criterios que para dormir: material y SNR.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=tapones+oidos+estudiar+concentracion" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=tapones+oidos+estudiar+concentracion&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -228,7 +245,7 @@
     <h3>Flexo con temperatura de color e intensidad regulables</h3>
     <p>Que puedas bajar la intensidad y calentar el tono por la tarde. Busca que ilumine la mesa sin reflejar en la pantalla.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=lampara+escritorio+led+regulable+temperatura+color" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=lampara+escritorio+led+regulable+temperatura+color&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -237,12 +254,12 @@
     <h3>Temporizador de estudio físico</h3>
     <p>Los de cubo, que giras a 5, 15, 30 o 60 minutos, son los más cómodos: no hay que configurar nada y no te llevan a ninguna pantalla.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=temporizador+cubo+estudio+pomodoro" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=temporizador+cubo+estudio+pomodoro&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
 <div class="nota"><strong>Y para que las horas cundan.</strong> Las condiciones ayudan, pero lo que decide cuánto aprendes es qué haces dentro de esas horas: lo tienes en <a href="/guia-tecnicas-de-estudio.html">Técnicas de estudio que sí funcionan</a>.</div>
-<p class="disclosure">Los enlaces llevan a Amazon y <strong>no son de afiliado</strong>: no gano nada si compras. Están porque son los productos de los que habla el texto.</p>
+<p class="disclosure">Los enlaces llevan a Amazon y <strong>son de afiliado</strong>: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Están porque son los productos de los que habla el texto.</p>
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
     <p>Soy <strong>Miguel Martínez</strong>, psicólogo colegiado nº&nbsp;CV17649. Paso consulta <strong>online para toda España</strong> y <strong>presencial en Valencia</strong>. Si esto te está pasando de verdad y quieres que alguien mire tu caso, escríbeme y te digo cómo trabajo, sin compromiso.</p>
@@ -253,7 +270,7 @@
 
 <footer class="site-footer">
   <p>Guía orientativa de psicoeducación y consumo, no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

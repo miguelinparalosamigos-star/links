@@ -167,6 +167,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -227,6 +242,8 @@
     <strong>A quién no le conviene.</strong> No se recomiendan para bebés ni niños pequeños (riesgo de asfixia), ni para personas con problemas respiratorios, circulatorios o de movilidad para quitársela solas, sin consultarlo antes con un médico. En caso de duda por salud, pregunta primero.
   </div>
 
+    <img class="guia-pasos" src="/ilustraciones/calma-pasos.jpg" alt="Los tres tiempos de este tema: sube la tensión, aguantas, alargas la salida"
+       width="1360" height="264" loading="lazy" decoding="async">
   <h2>Opciones a considerar</h2>
   <p>No he probado cada modelo en un laboratorio; lo que hago es orientarte por perfiles según los criterios de arriba, para que elijas con cabeza. El botón te lleva a un producto que cumple ese perfil, y en «Más opciones» puedes comparar más modelos.</p>
 
@@ -235,9 +252,9 @@
     <h3>Manta de ~7 kg, 135×200, microperlas de vidrio</h3>
     <p>El punto medio que le vale a la mayoría de adultos (60–75 kg). Tamaño individual, relleno silencioso y bien repartido. Si es tu primera manta de peso, empieza por aquí.</p>
     <div class="btns">
-      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B09HKF6XGM" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
-      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+7+kg+135x200+microperlas+vidrio" target="_blank" rel="noopener sponsored">Más opciones →</a>
-      <span class="pub">Enlaces a Amazon, sin comisión</span>
+      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B09HKF6XGM?tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+7+kg+135x200+microperlas+vidrio&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Más opciones →</a>
+      <span class="pub">Enlaces de afiliado de Amazon</span>
     </div>
   </div>
 
@@ -246,9 +263,9 @@
     <h3>Manta de peso transpirable (bambú / algodón / verano)</h3>
     <p>Misma presión relajante pero con funda que respira, para no acabar sudando. La opción sensata si duermes caliente o vives en zona calurosa.</p>
     <div class="btns">
-      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B0CW95YY6T" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
-      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+transpirable+bambu+verano" target="_blank" rel="noopener sponsored">Más opciones →</a>
-      <span class="pub">Enlaces a Amazon, sin comisión</span>
+      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B0CW95YY6T?tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+transpirable+bambu+verano&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Más opciones →</a>
+      <span class="pub">Enlaces de afiliado de Amazon</span>
     </div>
   </div>
 
@@ -257,9 +274,9 @@
     <h3>Manta de ~5 kg</h3>
     <p>Para personas de complexión menuda (en torno a 50 kg) o para quien quiere un peso más discreto para empezar sin agobiarse.</p>
     <div class="btns">
-      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B0CHMQVQND" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
-      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+5+kg" target="_blank" rel="noopener sponsored">Más opciones →</a>
-      <span class="pub">Enlaces a Amazon, sin comisión</span>
+      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B0CHMQVQND?tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+5+kg&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Más opciones →</a>
+      <span class="pub">Enlaces de afiliado de Amazon</span>
     </div>
   </div>
 
@@ -268,9 +285,9 @@
     <h3>Manta de ~9 kg</h3>
     <p>Para personas más corpulentas (en torno a 90 kg) que necesitan más presión para notar el efecto envolvente.</p>
     <div class="btns">
-      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B08JC82T57" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
-      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+9+kg" target="_blank" rel="noopener sponsored">Más opciones →</a>
-      <span class="pub">Enlaces a Amazon, sin comisión</span>
+      <a class="btn btn-amazon" href="https://www.amazon.es/dp/B08JC82T57?tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn-mas" href="https://www.amazon.es/s?k=manta+de+peso+9+kg&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Más opciones →</a>
+      <span class="pub">Enlaces de afiliado de Amazon</span>
     </div>
   </div>
 
@@ -289,7 +306,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

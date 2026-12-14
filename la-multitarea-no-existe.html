@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"La multitarea no existe","image":"https://psicolinks.com/ilustraciones/concentracion.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/la-multitarea-no-existe.html","inLanguage":"es-ES"}
@@ -241,37 +276,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que explica la sensación de no avanzar</p>
   <h3>No haces dos cosas a la vez: las alternas muy rápido</h3>
   <p>Salvo cuando una de las dos es automática de verdad —andar, doblar ropa—, el cerebro no reparte: cambia. Escribes un correo, miras el móvil, vuelves al correo. Y cada vuelta tiene un peaje: unos segundos para recuperar dónde estabas, y más probabilidad de meter la pata. Multiplicado por las cincuenta veces que pasa en una mañana, ahí está la sensación de haber trabajado mucho y no haber terminado nada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la próxima vez que te sientas disperso, no cuentes las horas: cuenta los cambios. Suele ser el número que explica el día.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Nótalo en tu propio cronómetro antes de creértelo</h3>
   <p>Esto suena a consejo de libro de productividad hasta que lo mides. Y se puede medir en dos minutos: lo que cuesta frenar algo automático para dar otra respuesta encima es exactamente el peaje del que habla toda esta guía.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> hazte el <a href="/experimento-stroop.html">test de Stroop</a> del laboratorio. Son dos rondas cronometradas, y la diferencia la produces tú, no un estudio.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>El móvil boca abajo no basta: lejos</h3>
   <p>Un aviso no hace falta ni leerlo para robarte: basta con que la cabeza haga el amago de mirar. Y el móvil sobre la mesa, aunque esté en silencio, sigue siendo un sitio al que mirar cada dos minutos sin darte cuenta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> fuera de la habitación o dentro de un cajón durante bloques concretos. No es fuerza de voluntad: es quitar el objeto de en medio, que es mucho más fácil.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Bloques de una cosa, con final claro</h3>
   <p>Trabajar «hasta que se acabe» no funciona porque no hay borde, y sin borde la cabeza se escapa. Un bloque cerrado sí: veinticinco o cuarenta minutos con una sola tarea y un descanso de verdad después, no un descanso mirando otra pantalla.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige una sola cosa, ponle un tiempo y escríbela antes de empezar. Y apunta en un papel lo que se te cruce por la cabeza durante el bloque en vez de irte a hacerlo: casi todo puede esperar veinte minutos.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Las reuniones y las comidas también cuentan</h3>
   <p>Contestar mensajes en una reunión, ver una serie mientras comes, escuchar a alguien mientras miras el móvil. Es el mismo peaje, pero encima lo paga otra persona: la conversación se queda a medias y el otro lo nota, aunque no diga nada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una cosa cada vez también aquí. Y si de verdad tienes que atender el móvil, dilo en voz alta: «perdona, tengo que mirar esto un segundo». Eso repara casi todo.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Si te pasa incluso cuando te lo propones, mira otra cosa</h3>
   <p>Una cosa es un mundo lleno de interrupciones y otra distinta es no poder sostener la atención ni cuando el sitio está en silencio, no haber terminado nunca nada, perder cosas todo el rato y que esto venga de siempre, no de este trabajo.</p>
@@ -290,7 +327,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

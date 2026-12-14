@@ -200,6 +200,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Miedo al miedo","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/miedo-al-miedo.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -263,37 +298,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>El problema ya no es el ataque: es esperarlo</h3>
   <p>Después de dos o tres ataques, lo que domina el día deja de ser el miedo original y pasa a ser el miedo a que vuelva. Estás vigilando el cuerpo todo el rato, y esa vigilancia es lo que mantiene el sistema encendido.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> fíjate en cuántas veces al día compruebas cómo estás. Ese número es el problema, más que los ataques en sí.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más resultado da</p>
   <h3>Deja de comprobarte el pulso y las sensaciones</h3>
   <p>Tomarse el pulso, respirar hondo a ver si entra el aire, tragar para ver si se puede. Cada comprobación calma diez segundos, confirma que había motivo para preocuparse y hace falta repetirla antes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz la lista de tus comprobaciones y ve quitándolas de una en una, de la más fácil a la más difícil. La ansiedad sube al principio y baja después: eso es la señal de que va bien.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Las sensaciones no son el ataque: son el eco</h3>
   <p>Un cuerpo que ha estado en alarma tarda horas en volver del todo. Los pinchazos, el mareo suave y el corazón que se nota no son el ataque empezando: son el rastro del anterior, o simplemente un cuerpo normal al que ahora estás escuchando.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando aparezca una sensación, ponle nombre —«sensación»— y sigue con lo que estabas haciendo. Sin analizarla y sin medirla.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Provoca las sensaciones a propósito</h3>
   <p>Suena al revés y es una de las piezas del tratamiento que mejor funciona: si el miedo es a notar el corazón acelerado, hay que aprender a notarlo sin que pase nada. Se hace por pasos y sin sorpresas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sube y baja escaleras rápido, o respira más deprisa medio minuto, y quédate con la sensación hasta que baje sola. Empieza corto. Si tienes algún problema de corazón o de respiración, consúltalo antes con tu médico.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Retira las muletas, incluida la pastilla del bolsillo</h3>
   <p>El agua, el ansiolítico sin abrir, ir siempre acompañado, sentarte cerca de la puerta. Cada una le dice a tu cabeza que sin ella habría pasado algo, y así el miedo nunca llega a desmentirse.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quítalas de una en una, empezando por la más fácil. Si tomas medicación pautada, esto se habla con quien te la recetó: no se retira por tu cuenta.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Vuelve a los sitios que has ido dejando</h3>
   <p>El miedo al miedo va cerrando el mapa: primero el metro, luego el centro comercial, luego salir solo. Cada renuncia alivia hoy y encoge la vida mañana.</p>
@@ -312,7 +349,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

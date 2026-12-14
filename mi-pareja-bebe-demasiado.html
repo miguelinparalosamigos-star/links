@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando tu pareja bebe demasiado","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/mi-pareja-bebe-demasiado.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Habla de conductas, no de etiquetas</h3>
   <p>La palabra «alcohólico» cierra la conversación en un segundo: el otro se defiende y ahí se acaba. Los hechos concretos, en cambio, son difíciles de discutir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> en vez de «tienes un problema con la bebida», di lo que has visto: «el sábado no te acordabas de la vuelta a casa» o «llevas cinco noches seguidas». Datos, sin adjetivos.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La del momento</p>
   <h3>Elige el momento: nunca borracho, nunca en la bronca</h3>
   <p>Hablarlo mientras bebe no sirve de nada —no se retiene y se responde a la defensiva— y hablarlo en mitad de una discusión convierte el tema en munición.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> busca un momento tranquilo, sobrio y sin prisa. Y avisa de que quieres hablar de algo, para que no llegue por sorpresa.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Deja de tapar las consecuencias</h3>
   <p>Poner la excusa en el trabajo, limpiar el desastre, pagar lo roto, llevarle a casa. Se hace por amor y por vergüenza, y tiene un efecto contrario al que buscas: quita justo lo que empuja a cambiar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> deja de dar explicaciones por él o por ella. No es castigar; es dejar de sostener. Avisa antes de que vas a dejar de hacerlo, para que no parezca una venganza.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Ten claro qué depende de ti</h3>
   <p>No puedes hacer que otra persona deje de beber: eso lo decide quien bebe. Sí puedes decidir qué haces tú, qué aguantas y hasta dónde.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe dos listas: lo que puedes cambiar tú y lo que no. La segunda es más larga de lo que te gustaría, y aceptarla es lo que te devuelve algo de aire.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Pon límites concretos y cúmplelos</h3>
   <p>Los ultimátums que no se cumplen enseñan que no pasa nada. Uno solo, pequeño y sostenido vale más que diez grandes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige uno que puedas cumplir de verdad: «si llegas así, duermo en el otro cuarto», «no voy contigo a esa cena». Y avisado antes, no en caliente.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Busca ayuda para ti, aunque él o ella no quiera</h3>
   <p>Vivir con esto desgasta muchísimo, y muchas parejas aguantan años esperando a que el otro dé el paso para poder pedir ayuda ellas.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -208,7 +223,9 @@
     <p>Al terminar, haz algo con el papel: guardarlo cerrado o romperlo, como prefieras. Y no lo releas cada día; releerlo constantemente lo convierte en rumiar, que es justo lo contrario de lo que buscamos.</p>
   </div>
 
-<h2>Tres variantes que también valen</h2>
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Tres variantes que también valen</h2>
 <p><strong>El volcado de preocupaciones antes de dormir.</strong> Cinco minutos apuntando lo que tienes pendiente y lo que te ronda. Sirve para no llevártelo a la cama; combina bien con el paso 5 de <a href="/dormir-mejor-en-7-pasos.html">Dormir mejor en 7 pasos</a>.</p>
 <p><strong>Tres cosas del día.</strong> Anotar cada noche tres cosas que hayan ido bien, por pequeñas que sean, y por qué. Sencillo y con más respaldo del que parece.</p>
 <p><strong>La carta que no se envía.</strong> Escribirle a alguien —vivo o no, presente o no— todo lo que no le dijiste, sin intención de mandarlo. Para asuntos cerrados en falso.</p>
@@ -219,7 +236,7 @@
     <h3>Un cuaderno que te apetezca abrir</h3>
     <p>Tamaño A5, hojas lisas o de puntos y que abra plano en la mesa. Nada más.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=cuaderno+a5+puntos+tapa+dura" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=cuaderno+a5+puntos+tapa+dura&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
@@ -228,11 +245,11 @@
     <h3>Diarios guiados con preguntas</h3>
     <p>Traen una pregunta o un espacio por día. Ayudan si la hoja en blanco te bloquea, aunque quitan libertad.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=diario+guiado+gratitud+español" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=diario+guiado+gratitud+español&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver en Amazon →</a>
     </div>
   </div>
 
-<p class="disclosure">Los enlaces llevan a Amazon y <strong>no son de afiliado</strong>: no gano nada si compras. Están porque son los productos de los que habla el texto.</p>
+<p class="disclosure">Los enlaces llevan a Amazon y <strong>son de afiliado</strong>: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Están porque son los productos de los que habla el texto.</p>
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
     <p>Soy <strong>Miguel Martínez</strong>, psicólogo colegiado nº&nbsp;CV17649. Paso consulta <strong>online para toda España</strong> y <strong>presencial en Valencia</strong>. Si esto te está pasando de verdad y quieres que alguien mire tu caso, escríbeme y te digo cómo trabajo, sin compromiso.</p>
@@ -243,7 +260,7 @@
 
 <footer class="site-footer">
   <p>Guía orientativa de psicoeducación, no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

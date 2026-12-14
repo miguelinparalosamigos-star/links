@@ -8,7 +8,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Psicolinks">
 <meta property="og:title" content="Libros de psicología que sí recomiendo">
-<meta property="og:description" content="Ocho libros con lo bueno y lo discutible de cada uno. Ninguno está aquí por comisión.">
+<meta property="og:description" content="Ocho libros con lo bueno y lo discutible de cada uno. Elegidos por lo que valen, no por la comisión.">
 <meta property="og:url" content="https://psicolinks.com/libros-recomendados.html">
 <meta property="og:image" content="https://psicolinks.com/og-image.jpg">
 <meta property="og:locale" content="es_ES">
@@ -183,6 +183,25 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Libros de psicología que sí recomiendo","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/libros-recomendados.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -211,7 +230,7 @@
   <div class="stamp">📎 Recomendaciones · Lecturas</div>
   <h1>Libros que sí recomiendo</h1>
   <p class="autor">Seleccionados por <strong>Miguel Martínez</strong>, psicólogo · Colegiado nº CV17649</p>
-  <p class="lead">Ocho libros que recomiendo de verdad, con lo bueno y lo discutible de cada uno. No están todos los que son y no hay ninguno aquí por comisión: los que no me convencen, no aparecen.</p>
+  <p class="lead">Ocho libros que recomiendo de verdad, con lo bueno y lo discutible de cada uno. No están todos los que son y ninguno está aquí por la comisión: los que no me convencen, no aparecen.</p>
   <p class="nota-libros" style="font-size:0.9rem;color:var(--ink-soft);">Los dos primeros son míos. El resto no: son los que llevo años recomendando en consulta.</p>
 
   <div class="idea"><strong>Antes de comprar nada.</strong> Un libro no sustituye a la terapia, y hay momentos en que leer sobre lo que te pasa es justo lo que no toca — cuando se convierte en otra forma de darle vueltas. Si estás mal de verdad, empieza por <a href="/donde-pedir-ayuda.html">pedir ayuda</a> y deja los libros para acompañar el proceso.</div>
@@ -245,82 +264,82 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Del que escribe esta web</p>
   <h3>La superregla</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Miguel Martínez</p>
   <p>Sobre la ansiedad y sobre lo que la mantiene: la evitación, las comprobaciones y todo lo que
   alivia diez minutos y deja el problema intacto. Es el tema del que más se escribe en esta web, así
   que si te han servido las guías de ansiedad, este va por ahí.</p>
-  <div class="hazlo"><a href="https://amzn.to/3TLnBZL" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/dp/B0FJZM3Y6H?tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Del que escribe esta web</p>
   <h3>Es que yo soy así</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Miguel Martínez</p>
   <p>Sobre las etiquetas con las que uno se define —«yo soy tímido», «yo soy desastre», «yo soy
   así»— y sobre lo que esas frases acaban impidiendo. Va de personalidad, de costumbres y de cuánto
   de lo que damos por fijo se puede mover.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/dp/B0GSJYQNHD" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/dp/B0GSJYQNHD?tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Libro recomendado</p>
   <h3>Sentirse bien</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">David D. Burns</p>
   <p>El clásico de la terapia cognitivo-conductual en formato de autoayuda, y de los pocos que se han puesto a prueba en estudios con resultados razonables para el ánimo bajo. Es denso y con ejercicios: no se lee, se trabaja.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=sentirse+bien+david+burns+libro" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=sentirse+bien+david+burns+libro&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h4">
+<div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Libro recomendado</p>
   <h3>La trampa de la felicidad</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Russ Harris</p>
   <p>La mejor puerta de entrada a la terapia de aceptación y compromiso: en lugar de pelearte con los pensamientos, aprender a llevarlos contigo mientras haces lo que te importa. Muy práctico y fácil de leer.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=la+trampa+de+la+felicidad+russ+harris" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=la+trampa+de+la+felicidad+russ+harris&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Libro recomendado</p>
   <h3>Sé amable contigo mismo</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Kristin Neff</p>
   <p>Sobre autocompasión, que es lo contrario de la autoexigencia machacona y no tiene nada que ver con la autoindulgencia. Va bien si te hablas fatal y ya lo sabes pero no sabes qué hacer con ello.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=se+amable+contigo+mismo+kristin+neff" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=se+amable+contigo+mismo+kristin+neff&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Libro recomendado</p>
   <h3>Hábitos atómicos</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">James Clear</p>
   <p>El más divulgativo de la lista. No es un libro científico, pero ordena muy bien las ideas que sí funcionan: empezar pequeño, cambiar el entorno, encadenar el hábito nuevo a uno viejo.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=habitos+atomicos+james+clear" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=habitos+atomicos+james+clear&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h7">
+<div class="tool" data-n="7" id="h7">
   <p class="tool-kicker"><span class="num" aria-hidden="true">7</span>Libro recomendado</p>
   <h3>Cómo aprendemos</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Héctor Ruiz Martín</p>
   <p>Escrito en español y pensado para nuestro sistema educativo. Explica por qué releer engaña y qué hacer en su lugar, con la investigación detrás. Para estudiantes, docentes y familias.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=como+aprendemos+hector+ruiz+martin" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=como+aprendemos+hector+ruiz+martin&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h8">
+<div class="tool" data-n="8" id="h8">
   <p class="tool-kicker"><span class="num" aria-hidden="true">8</span>Libro recomendado</p>
   <h3>El cerebro del niño</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Daniel J. Siegel y Tina Payne Bryson</p>
   <p>Crianza con explicaciones y ejemplos concretos para las situaciones de todos los días. Toma la neurociencia como metáfora más que como prueba, pero las estrategias que propone son sensatas.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=el+cerebro+del+nino+siegel+bryson" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=el+cerebro+del+nino+siegel+bryson&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h9">
+<div class="tool" data-n="9" id="h9">
   <p class="tool-kicker"><span class="num" aria-hidden="true">9</span>Libro recomendado</p>
   <h3>El cuerpo lleva la cuenta</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Bessel van der Kolk</p>
   <p>El libro sobre trauma más leído de la última década. Se lee muy bien y ayuda a entender por qué el cuerpo sigue en alerta; eso sí, algunos de los tratamientos que defiende tienen menos respaldo del que el texto sugiere.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=el+cuerpo+lleva+la+cuenta+van+der+kolk" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=el+cuerpo+lleva+la+cuenta+van+der+kolk&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
-<div class="tool" id="h10">
+<div class="tool" data-n="10" id="h10">
   <p class="tool-kicker"><span class="num" aria-hidden="true">10</span>Libro recomendado</p>
   <h3>Pensar rápido, pensar despacio</h3>
   <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 0.5rem;">Daniel Kahneman</p>
   <p>No es un libro de autoayuda: es el mejor mapa divulgativo de cómo decidimos y en qué nos equivocamos sistemáticamente. Algunos estudios que cita han envejecido mal, pero la idea central se sostiene.</p>
-  <div class="hazlo"><a href="https://www.amazon.es/s?k=pensar+rapido+pensar+despacio+kahneman" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
+  <div class="hazlo"><a href="https://www.amazon.es/s?k=pensar+rapido+pensar+despacio+kahneman&tag=concienciacon-21" target="_blank" rel="noopener sponsored" style="font-weight:600;">Verlo en Amazon →</a></div>
 </div>
 
-  <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.55;margin:1.6rem 0 0;padding-top:1rem;border-top:1px solid var(--border);">Los enlaces llevan a Amazon y no son de afiliado: no gano nada si compras. Recomiendo solo libros que conozco y que usaría con un paciente. <a href="/aviso-legal.html">Más información</a>.</p>
+  <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.55;margin:1.6rem 0 0;padding-top:1rem;border-top:1px solid var(--border);">Los enlaces llevan a Amazon y son de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Recomiendo solo libros que conozco y que usaría con un paciente. <a href="/aviso-legal.html">Más información</a>.</p>
 
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
@@ -333,7 +352,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

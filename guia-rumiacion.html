@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -213,7 +228,9 @@
     <p>A veces le das vueltas a algo que efectivamente hay que resolver. Entonces la salida no es dejar de pensar, es pensar bien: define el problema en una frase, escribe tres opciones posibles, elige una y decide cuál es el primer paso concreto y cuándo lo haces. Un problema con plan deja de rondar.</p>
   </div>
 
-<h2>Dos cosas que empeoran el bucle</h2>
+  <img class="guia-pasos" src="/ilustraciones/memoria-pasos.jpg" alt="Los tres tiempos de este tema: lo recuerdas así, das por hecho, lo compruebas"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Dos cosas que empeoran el bucle</h2>
 <p><strong>Buscar tranquilización.</strong> Preguntar mil veces si hiciste bien, buscar síntomas en internet, releer la conversación. Calma un rato y refuerza la necesidad de comprobar.</p>
 <p><strong>Rumiar en la cama.</strong> Es el escenario perfecto: a oscuras, sin nada que hacer y con la guardia baja. Si te pasa cada noche, el arreglo está en el paso 4 y el paso 7 de <a href="/dormir-mejor-en-7-pasos.html">Dormir mejor en 7 pasos</a>.</p>
 <div class="nota"><strong>Cuándo pedir ayuda.</strong> Si el bucle te ocupa la mayor parte del día, te impide funcionar o gira sobre hacerte daño, esto no es cuestión de técnicas: habla con un profesional. En España, el <strong>024</strong> y el <strong>112</strong> están disponibles siempre, y son gratuitos y confidenciales.</div>
@@ -227,7 +244,7 @@
 
 <footer class="site-footer">
   <p>Guía gratuita de psicoeducación. No sustituye la valoración de un profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

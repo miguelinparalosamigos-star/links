@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Me cuesta pedir ayuda","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/me-cuesta-pedir-ayuda.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Crees que van a decir que no, y casi nunca pasa</h3>
   <p>Está medido: la gente subestima muchísimo la probabilidad de que alguien acceda a echar una mano si se lo piden directamente. Vivimos con una predicción que es sistemáticamente pesimista y nunca la comprobamos, porque no pedimos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la próxima vez, antes de pedir, escribe qué crees que va a pasar. Pide. Y compara. Dos o tres veces bastan para que la predicción empiece a cambiar.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más cambia la respuesta</p>
   <h3>Pide algo concreto, pequeño y con fecha</h3>
   <p>«Avísame si necesitas algo» no lo usa nadie, y «necesito ayuda» es demasiado grande para que el otro sepa por dónde entrar. Lo que se puede conceder es lo concreto.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> convierte lo que necesitas en una frase con qué, cuándo y cuánto: «¿puedes recoger tú a los niños el jueves?». Se contesta en dos segundos y por eso se contesta.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Deja de disculparte al pedir</h3>
   <p>Empezar con «perdona que te moleste, sé que estás liado, no hace falta que…» no suaviza: le dice al otro que esto es una carga y le da la salida hecha. Y a ti te confirma que pedir es abusar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quita las disculpas y deja la petición desnuda. «Oye, ¿me echas una mano con esto el sábado?». Se pide mejor sin envoltorio.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Que te ayuden no te pone en deuda</h3>
   <p>Muchos no piden por no deber nada. Pero las relaciones no funcionan como una cuenta corriente: pedir y dar es lo que las construye, y la gente suele sentirse más cerca de quien le ha pedido algo, no menos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te cuesta esta idea, mira cómo te sientes tú cuando alguien te pide ayuda a ti. Rara vez piensas «vaya carga»: normalmente te alegra que hayan contado contigo.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Empieza por lo fácil, no por lo importante</h3>
   <p>Si lo primero que pides después de años es lo más difícil, con la persona más complicada y en el peor momento, sale mal y se confirma la teoría.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> monta la escalera: pídele algo pequeño a alguien fácil, esta semana. Preguntar una dirección cuenta. Luego se sube.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Si el problema es de fondo, ponle nombre</h3>
   <p>Muchas veces esto no va de timidez: va de haber aprendido que molestar tiene consecuencias, o de que en tu casa nadie pedía nada nunca. Eso no se arregla con trucos de conversación.</p>
@@ -309,7 +346,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Mi hijo tiene ansiedad","image":"https://psicolinks.com/ilustraciones/familia.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/mi-hijo-tiene-ansiedad.html","inLanguage":"es-ES"}
@@ -254,37 +289,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que cambia el papel de los padres</p>
   <h3>Lo que más ayuda no es quitarle el miedo, es acompañarlo</h3>
   <p>La reacción natural cuando un hijo lo pasa mal es hacer que deje de pasarlo mal cuanto antes: contestarle la duda, acompañarle, hablar por él, dejar que se quede en casa. Alivia en el momento y es lo que cualquiera haría. El problema es lo que le enseña: que eso que le da miedo era de verdad peligroso y que él solo no habría podido.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la frase que resume lo que sí funciona tiene dos mitades y hay que decir las dos: <em>«sé que esto te da mucho miedo de verdad, y sé que puedes con ello»</em>. Ni minimizar ni rescatar.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Mira qué has ido cambiando tú</h3>
   <p>Se llama acomodación familiar y es lo mejor estudiado que hay en ansiedad infantil: los cambios que la familia va haciendo para que el niño no lo pase mal. Dormir con él, contestar la misma pregunta veinte veces, pedir por él en el restaurante, cambiar los planes, esperar fuera del colegio. No los hacen los padres que pasan: los hacen los que <strong>más se implican</strong>. Y aun así son lo que mantiene el miedo, porque cada uno le confirma al niño que sin ti no puede.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz una lista de todo lo que en tu casa se hace distinto por la ansiedad de tu hijo. Con el <a href="/registro-abc.html">registro A-B-C</a> sale solo, y verlo entero suele ser la parte que más abre los ojos.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Quita una sola cosa, avisando, y sostenla</h3>
   <p>Aquí es donde la gente se estrella: se quita todo de golpe y sin avisar, el niño se hunde, los padres se asustan y se vuelve al punto de partida peor que antes. La retirada tiene que ser de una cosa cada vez, anunciada antes con cariño y mantenida cuando venga la protesta, que va a venir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige la acomodación más pequeña de tu lista. Díselo antes, en un momento tranquilo: qué vas a dejar de hacer, desde cuándo y por qué —«porque creo que ya puedes»—. Y no lo negocies en caliente.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/familia-pasos.jpg" alt="Los tres tiempos de este tema: salta la discusión, subes el tono, nombras el hecho"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Cuidado con la trampa de tranquilizar</h3>
   <p>«¿Seguro que no me va a pasar nada?» es la pregunta que más se repite en una casa con un niño ansioso, y contestarla bien tiene truco. Responder una vez está perfecto. Responderla la quinta vez ya no informa de nada: solo alivia un minuto y le enseña que sin preguntar no se puede estar tranquilo. Es exactamente el mismo mecanismo que en un adulto que se pasa el día buscando síntomas en internet.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> contesta la primera vez con claridad. A partir de ahí, cambia la respuesta: «esa ya te la he contestado, y creo que tú sabes la respuesta». Dicho con cariño, no como castigo.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No dejes que el miedo le quite cosas</h3>
   <p>Un niño ansioso va reduciendo su vida sin que nadie lo decida: primero no duerme fuera, luego no va a cumpleaños, luego no se queda a comer. Cada renuncia parece pequeña y todas juntas le van cerrando el mundo. Y cuanto más pequeño es el mundo, más grande parece lo de fuera.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> mira qué ha dejado de hacer este año y elige una sola cosa para recuperar, por partes y con un primer paso ridículamente pequeño. Ir a la puerta del cumpleaños cuenta como paso.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6 · La que se salta todo el mundo</p>
   <h3>Mira también cómo estás tú</h3>
   <p>La ansiedad se aprende mirando, y un padre que se pone nervioso cada vez que el niño se pone nervioso le está enseñando —sin decir una palabra— que esto es para asustarse. Además, sostener la retirada de la acomodación cuesta bastante, y no se puede sostener desde el agotamiento.</p>
@@ -303,7 +340,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

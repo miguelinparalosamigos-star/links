@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -205,7 +220,9 @@
 
 <h2>Lo que casi no sirve (aunque lo parezca)</h2>
 <ul><li><strong>Releer y subrayar.</strong> Son las dos técnicas más usadas y de las menos eficaces medidas en estudios. No las prohíbo: solo que no cuenten como estudiar, sino como preparar el material.</li><li><strong>Los «estilos de aprendizaje».</strong> La idea de que unos somos visuales y otros auditivos, y de que hay que estudiar según tu estilo, no se sostiene cuando se pone a prueba. Lo que decide es la naturaleza del contenido, no tu supuesto estilo.</li><li><strong>Estudiar con música con letra.</strong> Compite por los mismos recursos que la lectura. Si te ayuda a aislarte del ruido, mejor instrumental.</li><li><strong>Las maratones de última hora.</strong> Sirven para aprobar mañana y olvidar pasado. Si tu objetivo es aprobar una asignatura que no volverás a ver, allá tú; si es una carrera que se acumula, te estás endeudando.</li></ul>
-<h2>Cómo montarte una semana con esto</h2>
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Cómo montarte una semana con esto</h2>
 <p>Sin cambiar tus horas de estudio, solo cambiando qué haces dentro de ellas: dedica el primer tercio de la sesión a leer material nuevo, el segundo a cerrar el libro y reconstruirlo de memoria por escrito, y el último a repasar mezclado algo de días anteriores. Y ponte los repasos en el calendario como si fueran clases, porque si no, no ocurren.</p>
 <div class="nota"><strong>Y no te saltes lo aburrido.</strong> Dormir bien no es un lujo para época de exámenes: la consolidación de lo aprendido ocurre mientras duermes, así que quitarle horas al sueño para estudiar más suele salir a cuenta negativa. Tienes los siete hábitos que más mueven la aguja en <a href="/dormir-mejor-en-7-pasos.html">Dormir mejor en 7 pasos</a>, y si lo que te bloquea son los nervios, cuatro técnicas rápidas en <a href="/calma-en-5-minutos.html">Calma en 5 minutos</a>.</div>
 <h2>Para leer más</h2>
@@ -215,7 +232,7 @@
     <h3>Libros sobre práctica de recuperación y repaso espaciado</h3>
     <p>La divulgación seria sobre por qué releer engaña y qué hacer en su lugar, con los experimentos detrás.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=apréndetelo+ciencia+del+aprendizaje+libro" target="_blank" rel="noopener sponsored">Ver opciones en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=apréndetelo+ciencia+del+aprendizaje+libro&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver opciones en Amazon →</a>
     </div>
   </div>
 
@@ -224,11 +241,11 @@
     <h3>Libros de Héctor Ruiz Martín sobre aprendizaje</h3>
     <p>Cómo aprendemos y cómo estudiar mejor, explicado desde la investigación y adaptado al contexto español.</p>
     <div class="btns">
-      <a class="btn" href="https://www.amazon.es/s?k=hector+ruiz+martin+como+aprendemos+libro" target="_blank" rel="noopener sponsored">Ver opciones en Amazon →</a>
+      <a class="btn" href="https://www.amazon.es/s?k=hector+ruiz+martin+como+aprendemos+libro&tag=concienciacon-21" target="_blank" rel="noopener sponsored">Ver opciones en Amazon →</a>
     </div>
   </div>
 
-<p class="disclosure">Los enlaces llevan a Amazon y <strong>no son de afiliado</strong>: no gano nada si compras. Están porque son los productos de los que habla el texto.</p>
+<p class="disclosure">Los enlaces llevan a Amazon y <strong>son de afiliado</strong>: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin que a ti te cueste más. Están porque son los productos de los que habla el texto.</p>
   <div class="consulta-cta">
     <h3>¿Y si quieres trabajarlo con alguien?</h3>
     <p>Soy <strong>Miguel Martínez</strong>, psicólogo colegiado nº&nbsp;CV17649. Paso consulta <strong>online para toda España</strong> y <strong>presencial en Valencia</strong>. Si esto te está pasando de verdad y quieres que alguien mire tu caso, escríbeme y te digo cómo trabajo, sin compromiso.</p>
@@ -239,7 +256,7 @@
 
 <footer class="site-footer">
   <p>Guía gratuita de psicoeducación. Puedes compartirla, pero no venderla ni modificarla.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

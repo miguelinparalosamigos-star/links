@@ -140,6 +140,21 @@
                  opacity:0.85; margin:0 0 0.55rem; }
   .cita-suave{ background:var(--paper,#EEEDE6); border-style:dashed; }
   @media print{ .consulta-cta::before, .cita-suave::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+      main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -208,7 +223,9 @@
     <p>Vas a fallar días: eso no es la excepción, es parte del proceso. Lo que rompe un hábito no es el día que fallas, es el segundo seguido. Deja de perseguir la racha perfecta y persigue solo esto: nunca dos.</p>
   </div>
 
-<h2>Cómo saber si va bien</h2>
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <h2>Cómo saber si va bien</h2>
 <p>Mide la constancia, no la intensidad. Un calendario donde marcas los días que lo has hecho te dice más que cualquier aplicación con gráficas. Y revisa a las cuatro semanas: si te lo has saltado más de la mitad de los días, el problema no eres tú, es que el hábito sigue siendo demasiado grande o la señal no es fiable. Redúcelo otra vez.</p>
 <div class="nota"><strong>Un aviso.</strong> Si lo que no consigues sostener es levantarte, ducharte o salir de casa, y llevas semanas así, eso no es un problema de hábitos ni de disciplina. Puede ser un estado de ánimo bajo que merece atención profesional, y tratarlo como falta de voluntad solo añade culpa a lo que ya pesa.</div>
   <div class="consulta-cta">
@@ -221,7 +238,7 @@
 
 <footer class="site-footer">
   <p>Guía gratuita de psicoeducación. Puedes compartirla, pero no venderla ni modificarla.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

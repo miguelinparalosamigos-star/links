@@ -185,6 +185,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Insomnio: qué hacer cuando no consigues dormir","image":"https://psicolinks.com/ilustraciones/sueno.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/insomnio.html","inLanguage":"es-ES"}
@@ -246,37 +281,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Deja de intentar dormir</h3>
   <p>El sueño es lo único que empeora cuanto más te esfuerzas. Al meterte en la cama decidido a dormirte, activas el sistema de alerta y consigues justo lo contrario. Por eso la gente con insomnio duerme mejor en el sofá o cuando no le toca dormir: porque ahí no lo está intentando.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cámbiate el objetivo: no vas a la cama a dormir, vas a descansar. Si el sueño llega, bien; si no, estás descansando igual. Suena a truco tonto y es el cambio de fondo de todo lo demás.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más cambia las cosas</p>
   <h3>Recorta el tiempo que pasas en la cama</h3>
   <p>Es lo más eficaz y lo más contraintuitivo. Cuando duermes mal, la tentación es acostarse antes y levantarse más tarde para "recuperar". El resultado es pasar nueve horas en la cama durmiendo cinco, y el cerebro aprende que la cama es el sitio donde uno está despierto.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> calcula cuántas horas duermes de verdad y quédate en la cama solo ese tiempo más media hora, con una hora fija de levantarte. Se duerme peor los primeros días y luego el sueño se concentra y se vuelve profundo. Esto se llama restricción de sueño y conviene hacerlo con un profesional si tomas medicación o tienes otros problemas de salud.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Si llevas 20 minutos despierto, sal de la cama</h3>
   <p>Dar vueltas despierto refuerza la asociación entre la cama y el estar en vela. Salir la rompe. No hay que mirar el reloj para calcularlo: si notas que llevas un buen rato y te empiezas a poner nervioso, ya es el momento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> levántate, ve a otra habitación con luz tenue y haz algo tranquilo y aburrido —leer en papel, doblar ropa—. Vuelve solo cuando tengas sueño de verdad, no cuando te aburras de estar levantado.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No mires la hora de madrugada</h3>
   <p>Saber que son las cuatro y diez no te ayuda a dormir: solo te da material para calcular cuánto te queda y cuánto vas a sufrir mañana. Esa cuenta es lo que te espabila del todo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> gira el despertador, tapa el reloj del horno y deja el móvil fuera de la habitación. Si lo necesitas para la alarma, cómprate un despertador barato: es de las mejores compras que vas a hacer.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuidado con lo que haces para compensar</h3>
   <p>Las siestas largas, acostarte a las nueve porque "esta noche a ver si recupero", el café doble de las cinco o la copa de vino para caer antes: todo eso alivia hoy y estropea la noche siguiente. El alcohol en particular ayuda a dormirse y luego fragmenta el sueño de madrugada.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> mantén la hora de levantarte pase lo que pase, siesta de 20 minutos como mucho y antes de las cuatro, cafeína hasta ocho horas antes de acostarte y el alcohol fuera de la ecuación mientras estés arreglando esto.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Pon las preocupaciones en papel, no en la almohada</h3>
   <p>Muchas noches el problema no es el sueño, es la cabeza. Aplazar la revisión mental del día a un momento concreto y por escrito reduce el rato que pasas dándole vueltas cuando apagas la luz.</p>
@@ -295,7 +332,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

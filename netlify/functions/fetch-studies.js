@@ -12,7 +12,14 @@ import { getStore } from '@netlify/blobs';
 
 const NCBI_BASE = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
 const ANTHROPIC_MODEL = 'claude-haiku-4-5-20251001'; // rápido y barato, de sobra para resumir
-const MAX_PUBLICACIONES_POR_EJECUCION = 5;
+/* Uno al día, no cinco.
+   Cinco artículos diarios sin revisión humana son ~1.800 al año generados a
+   escala: es exactamente lo que las políticas de spam de Google llaman
+   "scaled content abuse", y la sanción va contra el dominio entero, o sea que
+   se llevaría por delante también las guías y las herramientas, que son la
+   parte buena de la web. Con uno al día el volumen deja de ser el problema y
+   además da margen para revisarlo antes de que salga. */
+const MAX_PUBLICACIONES_POR_EJECUCION = 1;
 
 // Remitente del boletín. La dirección tiene que ser de un dominio verificado
 // en Resend (ver README: "Boletín de novedades por email") — si el dominio
@@ -50,7 +57,7 @@ async function buscarPMIDsRecientes() {
     sort: 'date',
     datetype: 'pdat',
     reldate: '14', // últimos 14 días: da margen de sobra sobre la semana (el control de duplicados evita repetir)
-    retmax: '40', // con cinco publicaciones al día hacen falta más de veinte: si no, en pocos días todos los recientes ya están publicados y hay que tirar de OpenAlex
+    retmax: '40', // se deja alto aunque publiquemos uno: cuantos más recientes haya donde elegir, mejor sale el elegido
   });
   if (process.env.NCBI_API_KEY) params.set('api_key', process.env.NCBI_API_KEY);
 
@@ -419,10 +426,10 @@ export default async () => {
     const idsRecientes = await buscarPMIDsRecientes();
     // Cogemos más candidatos de los que vamos a publicar para poder quedarnos
     // con los MÁS interesantes (no los primeros que salgan).
-    // Doce candidatos para publicar cinco: se sigue descartando más de la
+    // Seis candidatos para publicar uno: se descarta la mayoría, que es de
     // mitad. Si se bajara este número, el filtro se quedaría en nada y saldría
     // publicado casi todo lo que devuelva PubMed, incluido lo muy técnico.
-    const CANDIDATOS_A_EVALUAR = 12;
+    const CANDIDATOS_A_EVALUAR = 6;   // seis candidatos para publicar uno: sigue eligiendo el mejor
     const idsNuevos = idsRecientes.filter((id) => !pmidsExistentes.has(id)).slice(0, CANDIDATOS_A_EVALUAR);
     const candidatos = await obtenerArticulos(idsNuevos);
 

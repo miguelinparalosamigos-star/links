@@ -19,6 +19,12 @@ function slugify(s) {
 // en el sitemap en el siguiente despliegue. No metas aquí páginas con noindex
 // (legales y panel de administración) ni cortar-pdf.html, que es de otro dominio.
 const PAGINAS_FIJAS = [
+  '/la-falacia-de-la-planificacion.html',
+  '/el-efecto-dunning-kruger.html',
+  '/el-efecto-senuelo.html',
+  '/el-efecto-zeigarnik.html',
+  '/la-reactancia.html',
+  '/el-sesgo-de-grupo.html',
   '/efecto-forer.html',
   '/la-maldicion-del-conocimiento.html',
   '/sesgo-de-impacto.html',

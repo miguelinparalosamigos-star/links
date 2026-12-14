@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando te da un ataque de pánico","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/cuando-te-da-un-ataque-de-panico.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -262,37 +297,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Entiende qué está pasando</h3>
   <p>Lo que sientes es una falsa alarma: tu cuerpo activa el sistema de "lucha o huida" (adrenalina, corazón rápido, respiración agitada) como si hubiera un peligro, pero no lo hay. Esas sensaciones son molestísimas, no peligrosas. Entender esto le quita al pánico su mayor gasolina: el "me va a pasar algo".</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando empiece, ponle nombre: "esto es un ataque de pánico, es muy desagradable pero no me va a pasar nada, ya lo he pasado otras veces y siempre baja". Nombrarlo lo desactiva.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>No luches contra él: déjalo pasar</h3>
   <p>Pelear por "que se me quite ya" añade más miedo y alarga el ataque. El pánico es como una ola: sube, llega a un pico y baja solo en unos minutos, siempre. Cuanto menos te resistes, antes pasa.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> en vez de luchar, di "vale, ahí está, voy a dejar que pase" y espera a que la ola baje. Resistirlo lo alarga; permitirlo lo acorta.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Respira lento, alarga el soltar el aire</h3>
   <p>En pleno ataque solemos hiperventilar sin darnos cuenta, y eso dispara el mareo y el hormigueo. Respirar despacio, alargando la espiración, le dice a tu cuerpo que puede bajar la alarma.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> respira por la nariz sin prisa y haz la espiración más larga que la inspiración (coge aire contando hasta 4, suéltalo contando hasta 6). Soltar el aire despacio es la señal de "no hay peligro".</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más cambia las cosas</p>
   <h3>Deja de evitar</h3>
   <p>Lo que mantiene el pánico a largo plazo es la evitación: dejar de ir a sitios o hacer cosas "por si me da". Cada vez que evitas, el miedo se agranda y tu vida se encoge. Cada vez que vas y compruebas que no pasa nada, el miedo se encoge.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no dejes de hacer planes ni de ir a sitios por miedo a que te dé. Ve, aunque sea con miedo, y deja que tu cerebro aprenda por experiencia que puedes con ello. Poco a poco, mejor.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Baja el miedo al miedo</h3>
   <p>Con el tiempo, el problema deja de ser el ataque y pasa a ser el miedo a que vuelva: vives pendiente de tus latidos, de cualquier sensación rara, con el "¿y si me da?" de fondo. Y esa vigilancia constante es justo lo que enciende la alarma.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando te pilles vigilando tu cuerpo o anticipando el próximo ataque, suelta el foco y vuelve a lo que estabas haciendo. El pánico se alimenta de que estés pendiente de él.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuida el terreno</h3>
   <p>El cansancio, el exceso de cafeína, el alcohol y el estrés acumulado bajan tu umbral y hacen que la alarma salte más fácil. Cuidar la base hace que los ataques sean menos probables.</p>
@@ -313,7 +350,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

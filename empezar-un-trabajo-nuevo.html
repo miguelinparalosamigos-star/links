@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Empezar un trabajo nuevo sin agobiarte","image":"https://psicolinks.com/ilustraciones/trabajo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/empezar-un-trabajo-nuevo.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Los primeros meses se pasan mal, y es normal</h3>
   <p>Empezar en un sitio nuevo junta de golpe todo lo que activa la ansiedad: no dominas nada, no conoces a nadie, te están evaluando y no sabes las reglas no escritas. Sentirte torpe las primeras semanas no dice nada de si vales.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> date un plazo explícito —tres meses— antes de sacar conclusiones sobre el sitio o sobre ti. Casi todo el mundo lo ve distinto pasado ese tiempo.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que evita problemas después</p>
   <h3>Pregunta pronto, que luego pesa más</h3>
   <p>Mucha gente calla por no parecer torpe, y el resultado es peor: errores evitables y la sensación de ir a ciegas. Al mes preguntar es normal; al sexto, incómodo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> usa las primeras semanas como la ventana buena para preguntarlo todo. Y agrupa las dudas: una lista corta y una conversación de diez minutos molesta menos que doce interrupciones.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Aprende cómo funciona el sitio, no solo el puesto</h3>
   <p>La parte que más cuesta no es la tarea: son las reglas no escritas. Quién decide de verdad, qué se pregunta por escrito y qué en persona, qué se hace cuando algo se retrasa, qué se considera urgente.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> las dos primeras semanas dedica más tiempo a mirar y escuchar que a demostrar. Y pregúntaselo directamente a alguien con veteranía: «¿qué debería saber que nadie me va a contar?».</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No intentes deslumbrar el primer mes</h3>
   <p>El impulso de demostrar lleva a decir que sí a todo, quedarse hasta tarde y prometer plazos imposibles. Eso fija unas expectativas que luego hay que sostener, y es el camino corto al agotamiento.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> plazos realistas desde el principio y horarios normales. Se te va a juzgar por el año, no por la primera semana.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuida el lado social desde el día uno</h3>
   <p>Sentirse a gusto en un trabajo depende bastante de tener con quién hablar. Y ese hueco se abre en las primeras semanas: después los grupos ya están hechos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ve a los cafés, come acompañado y aprende los nombres. Aunque no te apetezca. Es la inversión de tiempo con mejor retorno de todo esto.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Distingue el susto de la señal</h3>
   <p>Ir con nervios no es lo mismo que estar en un sitio que no te conviene. Se distinguen por la dirección: los nervios normales bajan con las semanas; una mala señal se mantiene o empeora.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

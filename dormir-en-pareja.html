@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Dormir en pareja sin acabar agotado","image":"https://psicolinks.com/ilustraciones/sueno.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/dormir-en-pareja.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Dormir mal de a dos no es un problema menor</h3>
   <p>El sueño interrumpido cada noche pasa factura al humor, a la paciencia y a la relación. Y suele hablarse de ello en broma hasta que uno de los dos está agotado de verdad.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> trátalo como lo que es: un problema de salud de los dos, no una manía de quien se queja. Empezar por ahí cambia el tono de la conversación.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más alivia</p>
   <h3>Camas o habitaciones separadas no es una derrota</h3>
   <p>Cada vez más parejas duermen separadas por horarios, ronquidos o movimientos, y en general reportan dormir mejor sin que la relación se resienta. La idea de que dormir juntos es obligatorio es cultural, no biológica.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si lleváis meses durmiendo mal, probadlo un mes sin dramatizarlo. Y compensad la intimidad a propósito: el rato antes de dormir, la mañana, o quedar en una cama y luego separarse.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Los ronquidos fuertes son cosa del médico</h3>
   <p>Roncar mucho, con pausas en la respiración o con somnolencia durante el día, puede ser apnea del sueño. Eso no se arregla con un codazo: tiene tratamiento y no tratarlo tiene consecuencias serias.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si roncas fuerte y te levantas cansado pese a dormir horas, pide cita y cuéntalo. Y si el que ronca es el otro, díselo con datos, no con reproches: grábalo una noche.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/sueno-pasos.jpg" alt="Los tres tiempos de este tema: no te duermes, miras el móvil, te levantas y vuelves"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Horarios distintos: negociad el ruido, no la hora</h3>
   <p>Que uno sea de acostarse pronto y otro tarde no se arregla obligando a nadie. Lo que se negocia es lo que despierta: la luz, el ruido, el móvil, entrar y salir.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> acordad la hora a partir de la cual la habitación está en silencio y a oscuras, con independencia de quién esté en la cama. Antifaz, tapones y lectura en otra habitación resuelven la mayoría de los casos.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No convirtáis la cama en el sitio de discutir</h3>
   <p>Sacar los temas serios al meterse en la cama es habitual —es el primer rato tranquilo del día— y es el peor momento posible: activa a los dos y arruina el sueño de ambos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> poned una norma: en la cama no se discute. Los temas se aparcan y se hablan al día siguiente. Se cumple mejor de lo que parece si está acordado antes.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Revisad lo básico antes de rendiros</h3>
   <p>Muchas peleas nocturnas se acaban con cambios tontos que nadie ha probado porque parecían insuficientes.</p>
@@ -313,7 +350,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -185,6 +185,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cómo elegir psicólogo","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/elegir-psicologo.html","inLanguage":"es-ES"}
@@ -246,37 +281,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Comprueba que está colegiado y habilitado</h3>
   <p>En España, para tratar problemas de salud mental no basta con la carrera: hace falta estar colegiado y ser Psicólogo General Sanitario, o especialista en Psicología Clínica por la vía PIR. El número de colegiado es público y se puede comprobar en la web del colegio.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> busca su número de colegiado en su web. Si no aparece, pregúntalo sin reparos. Un profesional serio te lo da al momento; si esquiva la pregunta, ya tienes tu respuesta.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Pregunta desde qué enfoque trabaja</h3>
   <p>Para los problemas más frecuentes —ansiedad, depresión, insomnio, obsesiones— las terapias cognitivo-conductuales y contextuales son las que más evidencia acumulan. No es lo único válido, pero sí un buen punto de partida cuando no sabes por dónde empezar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pregúntale qué enfoque usa y por qué encaja con lo que te pasa. Que sepa explicártelo en cristiano es buena señal; que responda con jerga o con vaguedades, no.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Que te explique el plan en las primeras sesiones</h3>
   <p>De las primeras sesiones deberías salir sabiendo qué te está pasando en términos comprensibles, qué vais a hacer, más o menos cuánto puede durar y cómo sabréis si está funcionando. Una terapia sin rumbo explicable es una terapia sin rumbo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si a la cuarta o quinta sesión no sabrías explicarle a alguien qué estáis haciendo y para qué, dilo en voz alta en la sesión siguiente. Es una pregunta legítima.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4 · La que más te protege</p>
   <h3>Aprende a reconocer las señales de alarma</h3>
   <p>Hay cosas que no deberían pasar nunca: prometer curación rápida o garantizada, vender como tratamiento técnicas sin ningún respaldo (constelaciones, reiki, flores de Bach, terapias de vidas pasadas), desaconsejarte la medicación que te ha pautado tu médico, hablarte de otros pacientes o difuminar el marco con favores y mensajes fuera de horario.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ante cualquiera de esas señales, cambia de profesional. Y si aparece cualquier insinuación de tipo sexual o económico fuera de la tarifa acordada, eso no es una señal de alarma: es motivo de denuncia al colegio profesional.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Online o presencial: elige por logística, no por prejuicio</h3>
   <p>La terapia por videollamada muestra resultados comparables a la presencial en muchos problemas frecuentes. Lo que sí necesitas es conexión decente y un sitio donde puedas hablar sin que te oigan; si no, acabas censurándote, y eso sí resta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si dudas, prueba online y valora a las pocas sesiones. La comodidad de no desplazarte hace que se falte menos, y la constancia importa más de lo que parece.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cambiar de profesional no es fracasar</h3>
   <p>La relación terapéutica es uno de los factores que mejor predice el resultado. Si después de varias sesiones no te sientes escuchado o no ves ninguna dirección, decirlo es útil: a veces se reconduce, y si no encaja, un buen profesional te ayudará a buscar a otro.</p>
@@ -297,7 +334,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

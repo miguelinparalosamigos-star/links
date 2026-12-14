@@ -181,6 +181,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Desconectar del trabajo al llegar a casa","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/desconectar-del-trabajo-al-llegar-a-casa.html","inLanguage":"es-ES"}
@@ -243,37 +278,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que cambia el foco</p>
   <h3>Lo que agota no son las horas: es no soltarlo</h3>
   <p>Es de los hallazgos más consistentes que hay sobre trabajo y agotamiento. Dos personas con la misma jornada acaban muy distintas según si desconectan al salir o siguen con el trabajo en la cabeza toda la tarde. A eso se le llama desapego psicológico, y predice el agotamiento mejor que las horas trabajadas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> deja de mirar cuántas horas echas y empieza a mirar cuántas horas piensas en ello. Es el número que hay que bajar.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Necesitas un ritual de cierre, no fuerza de voluntad</h3>
   <p>El cerebro no distingue «he salido de la oficina» si nada marca el cambio, y en teletrabajo directamente no hay nada que lo marque. Hace falta una señal física, siempre la misma, que diga que se acabó.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige una cosa de dos minutos y hazla todos los días: apuntar lo pendiente para mañana y cerrar el portátil, cambiarte de ropa, dar la vuelta a la manzana. Que sea siempre la misma, que ahí está el truco.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Deja escrito lo pendiente antes de irte</h3>
   <p>La cabeza vuelve a lo que cree que puede olvidarse. Un asunto sin cerrar y sin apuntar se te va a aparecer a las once de la noche, no porque seas un obsesivo, sino porque tu cabeza está haciendo su trabajo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> los últimos cinco minutos del día, lista de lo que queda y primer paso concreto de mañana. En papel o donde sea, pero fuera de tu cabeza.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>El móvil del trabajo es el agujero por donde se cuela todo</h3>
   <p>De nada sirve el ritual de cierre si a las nueve de la noche te llega un mensaje del grupo y respondes. Cada respuesta fuera de hora le enseña a los demás que estás disponible, y en dos semanas tienes lo mismo pero peor.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quita las notificaciones del correo y de los grupos de trabajo a partir de una hora. No hace falta anunciarlo ni pedir permiso: basta con dejar de contestar.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Lo que llena el hueco importa más de lo que parece</h3>
   <p>Descansar tirado en el sofá con el móvil descansa bastante menos de lo que promete: la cabeza sigue disponible y el trabajo se te cuela igual. Lo que de verdad desconecta es algo que ocupe la atención, aunque sea poco rato.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una cosa al día que te obligue a estar en otro sitio con la cabeza: cocinar, moverte, un instrumento, alguien con quien hablar. Veinte minutos bastan.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Si no puedes desconectar, mira si el problema es otro</h3>
   <p>Hay trabajos en los que no desconectar no es un mal hábito: es que la carga no cabe en la jornada, o que hay algo que va mal y la cabeza tiene razón en avisar. Ahí las técnicas no llegan.</p>
@@ -292,7 +329,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

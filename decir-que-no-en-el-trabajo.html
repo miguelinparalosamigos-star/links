@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Decir que no en el trabajo","image":"https://psicolinks.com/ilustraciones/trabajo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/decir-que-no-en-el-trabajo.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Gana tiempo antes de contestar</h3>
   <p>La mayoría de los «sí» que luego pesan se dan en los tres segundos siguientes a la petición, por sorpresa y por no quedar mal. Con veinte minutos de margen, la respuesta cambia.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ten una frase preparada: «déjame mirar cómo lo tengo y te digo en un rato». No es una negativa y compra el tiempo que hace falta para pensar.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que hace que funcione</p>
   <h3>Di que no a la tarea, no a la persona</h3>
   <p>Un no seco se vive como un rechazo personal y trae consecuencias. Un no que explica la razón operativa se discute con datos y no con emociones.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la fórmula: reconoce, di el no, ofrece la alternativa. «Entiendo que corre. Esta semana no puedo con eso sin dejar lo otro. Puedo el jueves, o lo cojo si movemos la entrega».</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Enseña la lista, no tu cansancio</h3>
   <p>«Es que voy agobiado» se lee como un problema tuyo de organización. «Tengo esto, esto y esto para el viernes: ¿cuál quitamos?» convierte tu carga en un problema de prioridades que le toca resolver a quien manda.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ten siempre a mano lo que tienes en curso, con fechas. Cuando llegue algo nuevo, no discutas: enseña la lista y pregunta qué sale.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No te disculpes ni des cinco razones</h3>
   <p>Dar muchas explicaciones convierte tu no en una propuesta a negociar: cada razón es una puerta que el otro puede intentar abrir. Y disculparse de más le dice a todo el mundo que decir que no era una falta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una razón, corta, y punto. Si insisten, repite lo mismo con las mismas palabras en vez de buscar argumentos nuevos. Funciona mejor de lo que parece.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Cuenta con la incomodidad de después</h3>
   <p>Las primeras veces vas a quedarte con mal cuerpo un rato, y ese malestar es lo que hace que la mayoría se eche atrás y acabe diciendo que sí. No es una señal de que hayas hecho mal.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponle nombre: «esto es la incomodidad de haber dicho que no, y se pasa en veinte minutos». No la arregles mandando un mensaje después ofreciéndote.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Mira si el problema es tuyo o del sitio</h3>
   <p>Hay trabajos donde decir que no es posible y solo hace falta aprender a hacerlo. Y hay otros donde está penalizado de verdad. Confundirlos lleva a años de intentar arreglar con habilidades algo que no es tuyo.</p>
@@ -309,7 +346,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

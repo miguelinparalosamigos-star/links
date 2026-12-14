@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"El bajón de invierno y la falta de luz","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/el-bajon-de-la-falta-de-luz.html","inLanguage":"es-ES"}
@@ -259,37 +294,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que evita tratar una cosa por otra</p>
   <h3>Comprueba que es la luz y no otra cosa</h3>
   <p>El bajón estacional tiene una firma bastante reconocible: empieza cuando cambia la hora, se te van las ganas de ver a gente, duermes MÁS de lo normal en vez de menos, tienes hambre de hidratos y peor humor, y en marzo se te pasa solo. Si tu bajón no sigue ese calendario, o si lleva contigo todo el año, entonces la luz no es la explicación y buscarla ahí te va a hacer perder el otoño.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> mira hacia atrás dos o tres años: ¿en qué mes te hundiste y en qué mes levantaste? Si no te acuerdas, empieza a apuntarlo este año con el <a href="/termometro-del-dia.html">termómetro del día</a>, que son diez segundos.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>La luz de la mañana es la que ordena el reloj</h3>
   <p>Tu reloj interno se pone en hora con la luz que te entra por los ojos en las primeras horas del día. En invierno, con salir de casa de noche y volver de noche, ese ajuste no ocurre: el cuerpo se queda en un horario que no es el tuyo, y de ahí salen el sueño raro, el atontamiento de la mañana y parte del bajón.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> los primeros treinta minutos de luz natural, aunque esté nublado. Un día gris de invierno da muchísima más luz que el salón mejor iluminado de tu casa, y esto no cuesta dinero. Desayunar junto a la ventana ya es algo.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Si vas a usar lámpara, úsala como se ha estudiado</h3>
   <p>La fototerapia es el tratamiento con más respaldo para el bajón estacional, pero funciona con unos números concretos, no con cualquier lámpara encendida cualquier rato: <strong>10.000 lux, al menos treinta minutos, por la mañana</strong>. Es el protocolo que recoge la Asociación Americana de Psiquiatría. Sentarse a la luz de una lámpara normal por la tarde no es esto.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> colócala a un lado y algo por encima de los ojos, a la distancia que diga el fabricante, mientras desayunas o trabajas. No hay que mirarla. Y por la mañana: usarla de noche te desordena el sueño justo al revés.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Hay gente que no debería usarla sin preguntar antes</h3>
   <p>Es un tratamiento con pocos efectos secundarios, pero no es inocuo para todo el mundo. La propia APA avisa de dos casos: quien tiene una enfermedad ocular que le haga los ojos sensibles a la luz y quien toma medicación que aumente la sensibilidad a la luz —hay antibióticos, antiinflamatorios y algún psicofármaco—. Y hay un tercero que viene de las guías de trastorno bipolar: en personas con bipolaridad la luz intensa puede disparar una fase maníaca.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si estás en alguno de los tres casos, esto se consulta antes con tu médico. No es una formalidad: es el único punto de esta guía donde hacerlo por tu cuenta puede salir mal.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>No dejes de hacer cosas porque no te apetezcan</h3>
   <p>El bajón de invierno funciona como cualquier otro bajón: quita las ganas primero y el ánimo después. Si esperas a tener ganas para quedar con alguien o para salir a andar, en enero no vas a salir de casa, y cada plan que se cae hace el siguiente más cuesta arriba.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige dos cosas de las que se te caen en invierno y ponles día y hora en el calendario, como si fueran una cita médica. El <a href="/registro-de-actividades.html">registro de actividades y ánimo</a> sirve para ver, negro sobre blanco, que el ánimo sube DESPUÉS de hacer las cosas y no antes.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuidado con lo que te apetece comer y beber</h3>
   <p>El antojo de hidratos y dulces en invierno no es falta de carácter: forma parte del cuadro. El problema no es comerse un bollo, es que a media tarde se convierte en el único plan del día. Y con el alcohol pasa algo parecido con un añadido: es depresor, y encima estropea el sueño profundo, que es justo lo que ya llevas tocado.</p>
@@ -310,7 +347,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

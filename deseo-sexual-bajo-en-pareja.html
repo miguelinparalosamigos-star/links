@@ -185,6 +185,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cuando baja el deseo en la pareja","image":"https://psicolinks.com/ilustraciones/pareja.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/deseo-sexual-bajo-en-pareja.html","inLanguage":"es-ES"}
@@ -247,37 +282,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que más malentendidos deshace</p>
   <h3>El deseo no siempre viene antes: muchas veces viene después</h3>
   <p>La idea de que primero aparecen las ganas y luego uno se acerca describe bien a parte de la gente y fatal a la otra parte. En muchas personas —y más según pasan los años de relación— el deseo es <em>responsivo</em>: aparece cuando ya ha empezado el contacto, no antes. Esperar a tener ganas espontáneas para acercarte puede ser esperar algo que ya no funciona así.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> prueba a separar «tener ganas» de «estar dispuesto». Acercarte sin ganas previas, sin obligación de que acabe en nada, y ver qué pasa.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Mira qué lo está frenando antes de mirar qué falta</h3>
   <p>El deseo se parece más a un coche con freno de mano que a un depósito vacío. Cansancio, enfado sin resolver, miedo a que se convierta en una discusión, vergüenza con el propio cuerpo, medicación: todo eso frena. Y mientras el freno esté puesto, acelerar no sirve.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz dos listas: qué lo enciende y qué lo apaga. La segunda suele ser más larga y más útil, y casi siempre hay algo en ella que sí se puede quitar.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Quitad de en medio la obligación de que acabe en algo</h3>
   <p>Cuando cada acercamiento se lee como una petición, la persona con menos deseo empieza a evitar hasta los abrazos, y la otra se siente rechazada a todas horas. Es el círculo más común y el que más rápido se rompe si se corta esa lectura.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> acordad una temporada en la que haya contacto —caricias, abrazos, estar cerca— con la regla explícita de que no va a ir a más. Suena a poco y desatasca muchísimo.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/pareja-pasos.jpg" alt="Los tres tiempos de este tema: salta el roce, te callas, lo dices pronto"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Hablarlo fuera de la cama y fuera del momento</h3>
   <p>Es la peor conversación posible a las doce de la noche después de un rechazo. Ahí los dos están dolidos y lo que sale es reproche. La misma conversación un domingo por la mañana, andando, es otra cosa completamente distinta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige un momento neutro y empieza por lo tuyo, no por lo del otro: «echo de menos» funciona; «tú nunca» cierra la puerta.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Descarta lo que no es psicológico antes de darle vueltas</h3>
   <p>Antidepresivos, anticonceptivos hormonales, tiroides, dolor durante las relaciones, menopausia, depresión, alcohol. Hay una lista larga de causas físicas y farmacológicas del deseo bajo, y no se arreglan hablando.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si el cambio fue más o menos brusco, o coincidió con empezar una medicación, eso lo mira tu médico antes que nadie. No es hacer trampa: es empezar por donde toca.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Que el objetivo no sea una cifra</h3>
   <p>Contar cuántas veces al mes es la forma más rápida de convertir esto en un examen, y los exámenes quitan las ganas de casi todo. No hay una frecuencia normal: hay parejas que están bien con muy poco y parejas que no.</p>
@@ -296,7 +333,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

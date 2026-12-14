@@ -117,7 +117,11 @@
   .site-footer .pie-consulta a{ color:#8C3B4A; text-decoration:none; border-bottom:1px solid rgba(140,59,74,0.35); }
   .site-footer .pie-consulta a:hover{ border-bottom-color:#8C3B4A; }
 
-
+  .menu-cabecera{ margin:0.85rem 0 0; display:flex; flex-wrap:wrap; gap:0.35rem 1.1rem; justify-content:center; }
+  .menu-cabecera a{ font-family:var(--font-display); font-weight:600; color:var(--accent); text-decoration:none; font-size:0.95rem; }
+  .menu-cabecera a:hover{ text-decoration:underline; }
+  .menu-cabecera a[aria-current="page"]{ color:var(--ink-soft); }
+  @media print{ .menu-cabecera{ display:none !important; } }
   /* El buscador de la cabecera (sustituye al menú). */
   .pl-buscador{ position:relative; max-width:470px; margin:1rem auto 0; text-align:left; }
   .plb-caja{ display:flex; align-items:center; gap:0.5rem; background:var(--surface,#fff);
@@ -159,14 +163,10 @@
   .plb-sinjs{ font-size:0.9rem; margin:0.6rem 0 0; }
   @media print{ .pl-buscador{ display:none !important; } }
 
-  /* La caja de la consulta, en versión discreta y marcada como anuncio. */
-  .consulta-cta{ padding:1.1rem 1.3rem; border-left-width:3px;
-                 background:var(--paper,#EEEDE6) !important; border:1px dashed var(--border,#DDD7CB) !important;
+  /* La caja de la consulta va marcada como lo que es: un anuncio de una
+     consulta particular, que no forma parte de los recursos gratuitos. */
+  .consulta-cta{ background:var(--paper,#EEEDE6) !important; border:1px dashed var(--border,#DDD7CB) !important;
                  border-left:3px solid #8C3B4A !important; }
-  .consulta-cta h2, .consulta-cta h3, .consulta-cta .consulta-tit{ font-size:1rem; }
-  .consulta-cta p{ font-size:0.9rem; margin-bottom:0.55rem; }
-  .consulta-cta .consulta-btn{ padding:0; border-radius:0; background:none; color:#8C3B4A; font-size:0.92rem; }
-  .consulta-cta .consulta-btn:hover{ background:none; text-decoration:underline; }
   .consulta-cta::before, .cita-suave::before{ content:"Publicidad · consulta externa a Psicolinks";
                  display:block; font-family:var(--font-mono,monospace); font-size:0.6rem;
                  letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft,#625C70);
@@ -248,7 +248,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

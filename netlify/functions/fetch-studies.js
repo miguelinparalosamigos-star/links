@@ -19,7 +19,7 @@ const ANTHROPIC_MODEL = 'claude-haiku-4-5-20251001'; // rápido y barato, de sob
    se llevaría por delante también las guías y las herramientas, que son la
    parte buena de la web. Con uno al día el volumen deja de ser el problema y
    además da margen para revisarlo antes de que salga. */
-const MAX_PUBLICACIONES_POR_EJECUCION = 1;
+const MAX_PUBLICACIONES_POR_EJECUCION = 3; // 3 estudios cada día laborable (y nunca más de 3 en 20 horas)
 
 // Remitente del boletín. La dirección tiene que ser de un dominio verificado
 // en Resend (ver README: "Boletín de novedades por email") — si el dominio
@@ -414,14 +414,26 @@ export default async () => {
     // No repetir un estudio ya publicado (ni uno que quedara de alguna prueba antigua)
     const pmidsExistentes = new Set();
     const doisPublicados = new Set();   // para lo que venga de OpenAlex, que no tiene PMID
+    let publicadosUltimas20h = 0;
+    const hace20h = Date.now() - 20 * 60 * 60 * 1000;
     for (const store of [posts, drafts]) {
       const { blobs } = await store.list();
       for (const b of blobs) {
         const item = await store.get(b.key, { type: 'json' });
         if (item?.pmid) pmidsExistentes.add(item.pmid);
         if (item?.doi) doisPublicados.add(item.doi);
+        if (store === posts && Date.parse(item?.fechaPublicacion || item?.fecha || '') > hace20h) publicadosUltimas20h++;
       }
     }
+
+    // Tope diario: si la función se lanza varias veces el mismo día (reintentos,
+    // llamadas a mano...), no publica más de MAX en 20 horas.
+    const cupo = MAX_PUBLICACIONES_POR_EJECUCION - publicadosUltimas20h;
+    if (cupo <= 0) {
+      console.log(`fetch-studies: ya hay ${publicadosUltimas20h} publicados en las últimas 20 h; no se publica nada más.`);
+      return new Response('Cupo diario ya cubierto', { status: 200 });
+    }
+    const candados = getStore('candados-estudios');
 
     const idsRecientes = await buscarPMIDsRecientes();
     // Cogemos más candidatos de los que vamos a publicar para poder quedarnos
@@ -429,7 +441,7 @@ export default async () => {
     // Seis candidatos para publicar uno: se descarta la mayoría, que es de
     // mitad. Si se bajara este número, el filtro se quedaría en nada y saldría
     // publicado casi todo lo que devuelva PubMed, incluido lo muy técnico.
-    const CANDIDATOS_A_EVALUAR = 6;   // seis candidatos para publicar uno: sigue eligiendo el mejor
+    const CANDIDATOS_A_EVALUAR = 9;   // nueve candidatos para publicar tres: sigue eligiendo los mejores
     const idsNuevos = idsRecientes.filter((id) => !pmidsExistentes.has(id)).slice(0, CANDIDATOS_A_EVALUAR);
     const candidatos = await obtenerArticulos(idsNuevos);
 
@@ -447,7 +459,19 @@ export default async () => {
       }
     }
 
-    const articulos = await elegirMasInteresantes(candidatos, MAX_PUBLICACIONES_POR_EJECUCION);
+    const elegidos = await elegirMasInteresantes(candidatos, cupo);
+    // Sin repetidos dentro de la misma tanda, y "candado" por estudio: si otra
+    // ejecución simultánea ya lo ha cogido, este se salta.
+    const articulos = [];
+    const vistos = new Set();
+    for (const a of elegidos) {
+      const clave = String(a.pmid || a.doi || '').replace(/[^a-z0-9]+/gi, '-');
+      if (!clave || vistos.has(clave)) continue;
+      vistos.add(clave);
+      if (await candados.get(clave)) continue;
+      await candados.set(clave, new Date().toISOString());
+      articulos.push(a);
+    }
 
     // Se redactan en paralelo (no en cadena) para no acercarse al límite de 30s
     // que Netlify impone a las funciones programadas.

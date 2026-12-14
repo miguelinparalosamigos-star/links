@@ -811,6 +811,7 @@
       <div class="articulo-card">
         <h1 class="post-title">${data.titulo}</h1>
         <div class="meta-fila">
+          ${(function(){var f=data.fechaPublicacion||data.fecha;var d=new Date(f);return (f&&!isNaN(d))?'<span class="tiempo-lectura">📅 Publicado el '+d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})+'</span>':'';})()}
           <span class="stamp">📎 ${data.fuente}</span>
           <span class="tiempo-lectura">🕒 ${minutosLectura} min de lectura</span>
         </div>
@@ -865,6 +866,7 @@
         const p = data.post;
         render({
           fuente: p.fuente,
+          fechaPublicacion: p.fechaPublicacion || p.fecha,
           titulo: p.titulo,
           teaser: p.teaser,
           tema: p.tema,

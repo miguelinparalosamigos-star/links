@@ -203,6 +203,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -251,37 +286,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Separa el estilo de la injusticia</h3>
   <p>No es lo mismo un jefe seco, desorganizado o exigente que uno que te grita, te humilla delante de otros o te cambia las condiciones. Lo primero se gestiona; lo segundo tiene nombre legal y otro camino.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe en dos columnas lo que pasa: «así es él» y «esto no debería pasar». Si la segunda columna tiene cosas repetidas y con testigos, ya no estás en una guía de convivencia: estás en <a href="/acoso-laboral.html">acoso laboral</a>.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Pon por escrito lo que se acuerda</h3>
   <p>La mayor parte del desgaste con un jefe caótico viene de instrucciones que cambian y de encargos que nadie recuerda haber dado. Discutir sobre memoria siempre lo gana el que manda.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> después de cada conversación importante, un correo de tres líneas: «te confirmo lo que hemos hablado…». No es desconfianza, es tener el mismo texto delante los dos. Y te ahorra la mitad de las discusiones siguientes.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Contesta en su horario, no en el tuyo</h3>
   <p>Responder a las once de la noche enseña que estás disponible a las once de la noche, y esa expectativa después no se retira. La disponibilidad no se pacta: se aprende de lo que haces.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige una hora de corte y sostenla. Si hace falta escribir por la noche, deja el correo programado para la mañana. Nadie protesta por un límite que se cumple siempre; protestan por los que se saltan a veces.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No lleves la conversación al terreno de quién tiene razón</h3>
   <p>Con un jefe difícil, ganar una discusión es perderla: te quedas con la razón y con el problema. Y encima le da munición para la próxima.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> baja la conversación a hechos y opciones: «esto está así, veo dos salidas, ¿cuál prefieres?». Es más aburrido y funciona mucho mejor que defenderte.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Protege una cosa fuera del trabajo</h3>
   <p>Lo que más deteriora no son las horas, es que la cabeza siga allí a las nueve de la noche. Y cuando todo lo demás se cancela por cansancio, no queda nada que compense.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una actividad fija a la semana que no se cancela por trabajo. Una. Suena poco y es la diferencia entre pasarlo mal y venirse abajo. Te ayuda <a href="/desconectar-del-trabajo-al-llegar-a-casa.html">desconectar del trabajo al llegar a casa</a>.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Prepara la salida aunque no vayas a irte</h3>
   <p>Quedarse por no tener nada más es lo que hace que cada semana pese el doble: la sensación de no tener alternativa es lo que más desgasta, más que el jefe.</p>
@@ -302,7 +339,7 @@
 
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

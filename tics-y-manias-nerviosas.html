@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Tics y manías nerviosas","image":"https://psicolinks.com/ilustraciones/concentracion.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/tics-y-manias-nerviosas.html","inLanguage":"es-ES"}
@@ -250,37 +285,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · Por dónde se empieza de verdad</p>
   <h3>Cuenta antes de intentar parar</h3>
   <p>La primera pregunta que hace cualquiera es «¿cómo lo dejo?», y esa no es la primera. Antes hay que saber cuánto hay y cuándo aparece, porque nadie lo sabe: la respuesta siempre es «muchas veces», que no sirve de nada. Y hay un premio de propina bien conocido: <strong>contar ya baja la cuenta</strong>, sin hacer nada más, porque para apuntarlo tienes que darte cuenta, y darse cuenta es justo lo que le falta a una conducta automática.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> una semana apuntando un número al día y en qué momento, con <a href="/cuantas-veces-al-dia.html">cuántas veces al día</a>. Sin juzgarte: solo el número.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Busca la señal que va justo antes</h3>
   <p>Casi siempre hay algo un segundo antes: un picor, una tensión en el cuello, una sensación en la yema del dedo, una incomodidad difícil de nombrar. Se le llama la señal de aviso y es la pieza que lo cambia todo, porque en cuanto la reconoces tienes un margen que antes no existía. Al principio la pillarás cuando ya lo has hecho; eso también vale.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> apunta durante unos días qué notas justo antes. Cuando lo tengas, el objetivo deja de ser «no hacerlo» y pasa a ser «notarlo antes», que sí se puede.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Cambia la conducta, no la fuerza de voluntad</h3>
   <p>Esto es el corazón del método y se llama inversión del hábito: cuando llega la señal, en vez de aguantarse —que no funciona— se hace <em>otra cosa incompatible</em> durante un minuto o dos. Algo que ocupe las mismas manos o los mismos músculos y que se pueda hacer en cualquier sitio sin que nadie lo note.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> elige tu respuesta ahora, en frío, no en el momento. Si te muerdes las uñas: puños cerrados o manos bajo los muslos. Si te tocas el pelo: manos apoyadas en las rodillas. Si es un tic del cuello: tensar suavemente los músculos contrarios. Un minuto, y sigues con lo tuyo.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/concentracion-pasos.jpg" alt="Los tres tiempos de este tema: llega el aviso, te dispersas, vuelves a la tarea"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Pon el foco en las situaciones, no en el día entero</h3>
   <p>Nadie se muerde las uñas todo el rato: se las muerde viendo la tele, al teléfono, en el coche o estudiando. Intentar controlarlo dieciséis horas seguidas agota y se abandona en tres días; trabajarlo en dos situaciones concretas es sostenible.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> mira tu semana de registro, coge las dos situaciones donde más sale y aplica ahí la respuesta incompatible. Cuando esas dos bajen, añades la tercera.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5 · La que da resultados en la primera semana</p>
   <h3>Quita de en medio lo que lo pone fácil</h3>
   <p>No cambia el fondo, pero baja mucho la cuenta mientras trabajas el resto: uñas cortas y limadas, crema en las manos, una tirita en el dedo de siempre, guantes finos para ver la tele, el espejo de aumento del baño guardado un tiempo. Son apaños, y los apaños ayudan.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> None</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuidado con lo que haces cuando fallas</h3>
   <p>Vas a fallar, y lo que pasa después decide bastante. Si cada resbalón se convierte en «no tengo remedio», el enfado y la vergüenza suben la tensión, y la tensión es justo el combustible de estas conductas. Se entra en bucle. Además, si esto te pasa sobre todo en épocas de más estrés, el tic no es el problema: es el termómetro.</p>
@@ -299,7 +336,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Ansiedad en el embarazo: qué ayuda","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ansiedad-en-el-embarazo.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Preocuparse es normal; vivir en alerta, no tanto</h3>
   <p>Es esperable estar más sensible y darle vueltas a cosas que antes no te preocupaban. Lo que merece atención es cuando la ansiedad te ocupa la mayor parte del día, te impide dormir aunque puedas, o te lleva a comprobar y buscar información sin parar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te reconoces en lo segundo, cuéntaselo a tu matrona en la próxima revisión. Se pregunta poco por esto y se resuelve bien.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más cambia las cosas</p>
   <h3>Deja de buscar síntomas en internet</h3>
   <p>Es la conducta que más alimenta la ansiedad en el embarazo. Cada búsqueda calma diez minutos y planta tres dudas nuevas, y el algoritmo te va enseñando cada vez casos peores.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponte una norma: las dudas se apuntan y se preguntan en la consulta, no se buscan. Y sal de los grupos donde se comparten sustos si notas que te dejan peor.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Cuida el sueño desde el principio</h3>
   <p>El sueño se rompe por motivos físicos y por la cabeza, y dormir mal dispara la ansiedad del día siguiente. Es el punto donde una mejora se nota en todo lo demás.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> hora fija de levantarte, siestas cortas y temprano, y si te desvelas dándole vueltas, sal de la cama en vez de quedarte peleando. Lo tienes en las guías «Insomnio» y «Dormir mejor en 7 pasos».</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Habla de los miedos que no se dicen</h3>
   <p>El miedo al parto, a que algo vaya mal, a no querer al bebé como se supone, a que tu vida se acabe. Se piensan muchísimo y se dicen poco, porque parecen impropios de una embarazada feliz.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> dilos en voz alta con alguien de confianza o con tu matrona. Casi todos son universales, y nombrarlos les quita bastante fuerza.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Prepara el parto con información, no con guion</h3>
   <p>Informarse baja la ansiedad; hacerse un plan rígido de cómo debe ir todo la aumenta, porque cualquier desvío se vive como fracaso.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ve a las clases de preparación, pregunta todo lo que quieras y deja el plan con márgenes: qué prefieres y qué harías si no puede ser. La flexibilidad es lo que protege.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Piensa ya en el posparto</h3>
   <p>El momento de más riesgo para el ánimo no es el embarazo, es después. Y llegar con la red montada cambia mucho las cosas.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

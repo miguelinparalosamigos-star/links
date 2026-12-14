@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Ataques de ansiedad por la noche","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ataque-de-ansiedad-por-la-noche.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Despertarte con el corazón disparado no es un infarto</h3>
   <p>Las crisis nocturnas asustan más que las de día porque te pillan dormido y sin contexto: te despiertas ya con el cuerpo activado y la cabeza busca una explicación, que casi siempre es la peor.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> aprende a reconocerlas: aparecen de golpe, llegan al máximo en pocos minutos y bajan solas. Si tienes dudas médicas, consúltalas una vez con tu médico y quédate con esa respuesta.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que evita que se repita</p>
   <h3>No enciendas la cabeza; enciende la luz y sal de la cama</h3>
   <p>Quedarte tumbado a oscuras dándole vueltas es lo peor que puedes hacer: la cama se asocia con el miedo y la próxima noche te acuestas ya en alerta.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> sal a otra habitación, con poca luz, y haz algo aburrido y con las manos hasta que baje. Vuelve a la cama solo cuando tengas sueño otra vez.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Alarga la exhalación, no respires más</h3>
   <p>En plena crisis la gente respira más y más rápido, y eso mantiene el cuadro. Lo que baja la activación es soltar el aire despacio, más rato del que se coge.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> inspira contando hasta cuatro y suelta contando hasta seis u ocho, por la boca y sin forzar. Dos o tres minutos. Sin mirar el reloj ni el pulso.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Deja de vigilar el sueño</h3>
   <p>Después de unas cuantas noches malas empieza lo que de verdad cronifica: irse a la cama pendiente de si va a pasar otra vez. Y así no se duerme.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> quita el reloj de la mesilla y deja de calcular cuánto has dormido. La cuenta no mejora nada y sube la ansiedad de la noche siguiente.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Mira el día, no la noche</h3>
   <p>Las crisis nocturnas suelen aparecer en épocas de mucha carga diurna. El cuerpo no descarga durante el día y lo hace cuando bajas la guardia.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> apunta una semana cómo fue el día antes de cada noche mala. Si el patrón aparece, el trabajo está en el día. Puedes usar el <a href="/registro-abc.html">registro de siete días</a>.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Cuidado con lo que empiezas a evitar</h3>
   <p>Dormir con la luz encendida, no dormir solo, la copa antes de acostarse, la pastilla «por si acaso». Alivian esa noche y le enseñan a tu cabeza que sin eso habría pasado algo.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

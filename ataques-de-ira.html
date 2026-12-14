@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Ataques de ira: cómo pararlos a tiempo","image":"https://psicolinks.com/ilustraciones/trabajo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ataques-de-ira.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>El estallido no empieza en el estallido</h3>
   <p>Parece que salta de cero a cien, pero casi nunca es así: antes hay una acumulación —cansancio, hambre, cosas tragadas durante días— y una fase de calentamiento que sí se puede notar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> aprende a reconocer tu aviso: mandíbula apretada, calor en la cara, hablar más rápido, ganas de interrumpir. Ese es el momento de salir, no el siguiente.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que evita el daño</p>
   <h3>Sal antes, no mejor</h3>
   <p>Cuando ya has llegado arriba no hay técnica que valga: el enfado alto secuestra la parte que razona. Lo único que funciona a esa altura es irse.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pacta con quien convivas una palabra o un gesto que signifique «me voy veinte minutos y vuelvo». Y vuelve de verdad, que es lo que hace que el otro lo acepte.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Veinte minutos, y sin rumiar</h3>
   <p>La pausa solo sirve si de verdad baja la activación. Si te vas a la otra habitación a repasar lo injusto que ha sido, vuelves peor.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> muévete: andar, escaleras, agua fría en las muñecas, cualquier cosa física. Y no repases la discusión mientras tanto.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/trabajo-pasos.jpg" alt="Los tres tiempos de este tema: se acumula, lo aplazas, empiezas por uno"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Mira lo que hay debajo del enfado</h3>
   <p>La ira suele ser la capa de arriba. Debajo casi siempre hay otra cosa: sentirse ninguneado, tener miedo, estar agotado o llevar tiempo tragando algo que no se ha dicho.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> después de un estallido, apunta qué había realmente. Con tres o cuatro anotaciones aparece el patrón, y el patrón se puede trabajar. Usa el <a href="/registro-abc.html">registro de siete días</a>.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Repara, y pronto</h3>
   <p>Lo que más daño hace a largo plazo no es el estallido: es que no se repare. Un enfado reparado enseña que las cosas se arreglan; uno sin reparar se acumula.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> vuelve, di lo que hiciste sin justificarlo con lo que hizo el otro, y di qué vas a hacer distinto. Sobre todo si hay niños delante: ver reparar enseña más que no ver enfados.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Quita combustible durante el día</h3>
   <p>La ira sube muchísimo con poco sueño, alcohol, dolor y cargas sostenidas. Muchas rachas de estallidos coinciden con rachas de dormir mal.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

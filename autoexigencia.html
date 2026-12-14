@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Autoexigencia","image":"https://psicolinks.com/ilustraciones/autoestima.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/autoexigencia.html","inLanguage":"es-ES"}
@@ -241,37 +276,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que dice de qué estamos hablando</p>
   <h3>Mira si es perfeccionismo o es no poder parar</h3>
   <p>Se confunden y no son lo mismo. El perfeccionismo va de que las cosas salgan impecables; la autoexigencia va de <strong>no poder bajar el ritmo</strong>, aunque lo que estés haciendo dé igual. Uno revisa el correo catorce veces; el otro contesta a las once de la noche porque «no me lo puedo permitir».</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la pregunta que los separa: ¿el problema es cómo queda, o que has parado? Si es lo segundo, la guía es esta; si es lo primero, <a href="/menos-perfeccionismo.html">menos perfeccionismo</a>.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Caza los «tengo que» y los «debería»</h3>
   <p>Es la marca de fábrica y está en el lenguaje. «Tengo que», «debería», «no me puedo permitir», «no me queda otra». Y aquí hay algo importante: <strong>esas frases no se discuten con pruebas</strong>, porque no afirman nada sobre el mundo. Puedes demostrarte que nadie te lo pide y seguir sintiendo que sí.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> lo que sí las mueve es cambiarlas por preferencias: de «tengo que llegar a todo» a «me gustaría llegar a todo, y no siempre voy a poder». Suena a poco y es lo que baja el malestar. La hoja para hacerlo entero está en <a href="/darle-la-vuelta-a-un-pensamiento.html">darle la vuelta a un pensamiento</a>.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Sube el listón de lo que cuenta como «suficiente», por escrito</h3>
   <p>La autoexigencia mueve la portería: llegas a donde querías y en dos días ya no cuenta. Por eso nunca hay descanso, aunque objetivamente las cosas salgan bien.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> antes de empezar algo, escribe qué sería <strong>suficiente</strong> — no excelente — y en qué momento paras. Decidirlo antes es lo que impide que la portería se mueva después. <a href="/mis-objetivos-de-terapia.html">Mis objetivos</a> sirve para dejarlo escrito.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/autoestima-pasos.jpg" alt="Los tres tiempos de este tema: la voz de dentro, te lo crees, pides la prueba"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Descansar no es un premio que se gana</h3>
   <p>Ese es el nudo. Si el descanso hay que merecerlo, nunca toca, porque siempre queda algo. Y encima el rato de descanso se pasa con culpa, así que ni descansa. Trabajar catorce horas y estar de mal humor el domingo no es esfuerzo: es no haber parado.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> ponlo en la agenda como una cita, no como un hueco: si está apuntado, deja de tener que ganarse. Empieza por dos ratos a la semana y trátalos como si fueran de otra persona.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Mira de dónde viene, aunque sea un momento</h3>
   <p>La autoexigencia rara vez es un rasgo suelto: casi siempre se aprendió en un sitio donde el cariño o la tranquilidad dependían del rendimiento. Y entonces bajar el ritmo no se siente como descansar, se siente como arriesgarse.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la pregunta que abre esto: si dejaras de rendir tanto, <strong>¿qué crees que pasaría?</strong> La respuesta suele ser mucho más antigua que tu trabajo. La <a href="/flecha-descendente.html">flecha descendente</a> es la hoja que baja hasta el fondo.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Empieza por bajar el listón en algo que no importe</h3>
   <p>Nadie empieza a soltar por lo que más miedo da. Se empieza donde el coste real es cero: mandar un correo sin releerlo tres veces, dejar una cama sin hacer, entregar algo que está bien y no perfecto.</p>
@@ -290,7 +327,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

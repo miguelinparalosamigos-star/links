@@ -182,6 +182,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Ansiedad de separación en niños","image":"https://psicolinks.com/ilustraciones/familia.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ansiedad-de-separacion.html","inLanguage":"es-ES"}
@@ -245,37 +280,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>La despedida corta es lo que funciona, y es lo que más cuesta</h3>
   <p>Alargarla parece más cariñoso y hace justo lo contrario: cada minuto de más le confirma al niño que hay algo de lo que preocuparse, porque si no, no estarías ahí dándole vueltas. Los estudios de guardería van todos en la misma dirección: los niños con despedidas cortas se calman antes.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> un abrazo, una frase fija y te vas. Treinta segundos. La frase siempre la misma: «te quiero, vengo a buscarte después de comer». Y no vuelvas a asomarte.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que quita la incertidumbre</p>
   <h3>Dile cuándo vuelves con algo que él pueda entender</h3>
   <p>«Luego» y «dentro de tres horas» no significan nada a los cuatro años. Un niño maneja mucho mejor las referencias de la rutina que las del reloj, y saber el punto exacto del día en que apareces le quita la incertidumbre, que es lo que de verdad duele.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> usa un momento del día, no una hora: «después de comer», «cuando acabéis el patio». Y cúmplelo con precisión: la primera vez que llegas tarde, el sistema se cae.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Practica separaciones pequeñas cuando no pasa nada</h3>
   <p>Si la única separación de la semana es la peor de todas —la puerta del cole un lunes—, no hay forma de que aprenda. Como cualquier miedo, este baja con exposición graduada: ratos cortos, en sitios seguros, sin drama.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> empieza por diez minutos en casa de los abuelos, luego media hora, luego una tarde. Siempre avisando de que te vas y volviendo cuando dijiste.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/familia-pasos.jpg" alt="Los tres tiempos de este tema: salta la discusión, subes el tono, nombras el hecho"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No le prometas que no va a pasar nada malo</h3>
   <p>Es la tentación de todo padre y le hace un flaco favor: le enseña que la tranquilidad viene de que alguien le garantice el futuro. Y como nadie puede, la próxima vez pedirá la garantía otra vez, y más fuerte. Es el mecanismo por el que la ansiedad crece.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cambia la garantía por confianza en él: en vez de «no va a pasar nada», «sé que lo vas a llevar bien, y si te cuesta se lo dices a tu profe».</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>El dolor de tripa es real: trátalo como real y no cedas</h3>
   <p>La ansiedad duele de verdad, en la tripa y en la cabeza. Que el dolor sea real no significa que quedarse en casa sea la respuesta: quedarse alivia hoy y hace que mañana duela más, porque confirma que el cole era peligroso.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> valida y sostén a la vez: «te duele de verdad, ya lo sé; es lo que hace el nervio. Vamos igual, y si sigue doliendo a media mañana que me llamen».</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Mírate a ti también, porque se contagia</h3>
   <p>Los niños leen la cara del adulto antes que la situación. Si tú vas a la puerta del cole con angustia, él aprende que la puerta del cole es un sitio para estar angustiado, aunque le digas lo contrario.</p>
@@ -294,7 +331,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

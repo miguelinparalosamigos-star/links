@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cómo ayudar a alguien con ansiedad","image":"https://psicolinks.com/ilustraciones/animo.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/ayudar-a-alguien-con-ansiedad.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>No discutas con el miedo</h3>
   <p>«No va a pasar nada», «es una tontería», «tranquilízate». Se dicen con buena intención y no funcionan nunca: quien tiene ansiedad ya sabe que es desproporcionado, y oírlo solo añade la sensación de ser un pesado.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cambia el convencer por el acompañar: «entiendo que lo estés pasando mal, estoy aquí». Suena a poco y hace mucho más.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que más cambia el pronóstico</p>
   <h3>Cuidado con ayudar de más: eso se llama acomodación</h3>
   <p>Es lo más importante de esta guía y casi nadie lo sabe. Hacerle las llamadas, acompañarle siempre, comprobar por él, responderle a la duda por décima vez: cada una de esas ayudas alivia hoy y mantiene el problema mañana. Tiene nombre —acomodación familiar— y es uno de los factores que peor pronóstico da.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz la lista de lo que estás haciendo por él que él podría hacer. No lo quites de golpe ni a escondidas: háblalo, y retirad una cosa cada vez, juntos.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Deja de dar tranquilidad a demanda</h3>
   <p>Contestar una y otra vez «que sí, que está bien» calma cinco minutos y enseña que la calma viene de fuera. Y al día siguiente hacen falta más preguntas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pactadlo antes, en frío: «cuando me lo preguntes otra vez, te voy a recordar que ya lo hemos hablado, y no es por no ayudarte». Acordado no se vive como abandono.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/animo-pasos.jpg" alt="Los tres tiempos de este tema: viene el bajón, te retiras, haces algo pequeño"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Pregunta qué le sirve, y hazle caso</h3>
   <p>Lo que ayuda cambia mucho de una persona a otra: a unos les va el contacto físico y a otros les agobia; unos quieren hablar y otros que les distraigan.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pregúntalo cuando esté tranquilo, no en pleno pico: «cuando estás así, ¿qué te ayuda y qué te agobia?». Y apúntalo, que en el momento no se acuerda ninguno de los dos.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Reconoce los pasos, no solo los resultados</h3>
   <p>Si solo se celebra que haya conseguido hacer algo entero, se pierde de vista todo el trabajo intermedio, que es donde está el mérito.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> nombra los intentos: «has entrado, aunque hayas salido a los cinco minutos». Eso es exactamente lo que hay que reforzar.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>No te olvides de ti</h3>
   <p>Convivir con la ansiedad de alguien desgasta: se acaba organizando la vida alrededor de lo que él puede o no puede, y con culpa por estar harto.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

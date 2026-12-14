@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Cómo saber si tengo ansiedad","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/como-saber-si-tengo-ansiedad.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>La ansiedad no es solo mental: la mitad es cuerpo</h3>
   <p>Mucha gente tarda años en ponerle nombre porque esperaba angustia y lo que tenía era taquicardia, mareo, presión en el pecho, estómago revuelto, tensión de mandíbula o falta de aire. Todo eso es ansiedad y todo eso es real.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> si te han hecho pruebas y salen normales, y los síntomas suben en las situaciones exigentes, esa combinación apunta bastante claro. Pero lo médico se descarta con un médico, no aquí.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que de verdad distingue</p>
   <h3>Preocuparse no es lo mismo que tener un problema de ansiedad</h3>
   <p>Todo el mundo se preocupa. La diferencia está en tres cosas: si puedes parar cuando quieres, cuánto tiempo del día ocupa y qué has dejado de hacer por ella.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> contesta a esas tres. Si no puedes parar, si ocupa buena parte del día y si has empezado a evitar cosas, ahí ya no hablamos de preocupación normal.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>La señal más fiable es la evitación</h3>
   <p>De todos los indicios, el que mejor marca la línea es este: qué has dejado de hacer. No conducir por autopista, no coger el metro, no hablar en reuniones, no ir a sitios con gente, no quedarte solo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> escribe la lista de lo que evitas. Si ha crecido en los últimos meses, tienes tu respuesta, y además tienes el orden del tratamiento.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Ponle un número, no una impresión</h3>
   <p>Las impresiones cambian con el día. Un cuestionario validado te da un punto de partida y, sobre todo, algo con lo que comparar dentro de unas semanas.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> hazte el <a href="/test-de-ansiedad.html">test de ansiedad (GAD-7)</a>, que son dos minutos. No diagnostica —eso lo hace un profesional— pero sitúa.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Mira si hay algo que la esté alimentando</h3>
   <p>Café, poco sueño, alcohol, mucho móvil y un cuerpo parado suben la activación de base. No causan un trastorno de ansiedad, pero pueden estar poniendo el listón mucho más bajo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> revisa esas cinco cosas antes de nada. En bastante gente, ordenar sueño y cafeína baja el nivel general lo suficiente como para notarlo.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Saber si la tienes solo sirve para decidir qué haces</h3>
   <p>Ponerle nombre alivia, y ahí se queda mucha gente. El nombre no cambia nada por sí solo: lo que cambia las cosas es empezar a hacer algo distinto.</p>
@@ -313,7 +350,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

@@ -104,6 +104,13 @@ function elegirLibrosRelevantes(datos, cantidad) {
 }
 
 // ---------------------------------------------------------------------
+// "14 de diciembre de 2026" a partir de una fecha ISO (hora de Madrid)
+function fechaLarga(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d)) return '';
+  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+}
+
 // Plantilla HTML del artículo (mismo diseño que post.html)
 // ---------------------------------------------------------------------
 const ESTILO = `
@@ -167,6 +174,7 @@ const ESTILO = `
   .back-link:hover { text-decoration:underline; }
   .articulo-card { background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:12px; padding:1.8rem 1.8rem 1.6rem; margin-bottom:1.5rem; }
   .post-title { font-family:var(--font-display); font-size:1.75rem; font-weight:700; line-height:1.28; margin:0 0 1.2rem; overflow-wrap:break-word; }
+  .fecha-pub { font-size:0.8rem; color:var(--ink-soft); }
   .meta-fila { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-bottom:1rem; }
   .stamp { display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.72rem; color:var(--stamp); border:1.3px dashed var(--stamp); border-radius:999px; padding:0.25rem 0.7rem; transform:rotate(-1.2deg); overflow-wrap:break-word; }
   .tiempo-lectura { font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-soft); }
@@ -533,6 +541,7 @@ function paginaHtml({ base, urlCanonica, post }) {
   <div class="articulo-card">
     <h1 class="post-title">${escapeHtml(post.titulo)}</h1>
     <div class="meta-fila">
+      ${fechaLarga(post.fechaPublicacion || post.fecha) ? `<time class="fecha-pub" datetime="${escapeHtml(String(post.fechaPublicacion || post.fecha))}">📅 Publicado el ${fechaLarga(post.fechaPublicacion || post.fecha)}</time>` : ''}
       <span class="stamp">📎 ${escapeHtml(post.fuente)}</span>
       <span class="tiempo-lectura">🕒 ${minutos} min de lectura</span>
     </div>
@@ -576,16 +585,6 @@ function paginaHtml({ base, urlCanonica, post }) {
   </p>
 </main>
 <footer class="site-footer">
-  <p class="otras-webs-titulo">Consulta de psicología</p>
-  <div class="otras-webs-lista">
-    <a class="sitio-amigo" href="https://concienciaconductual.com" target="_blank" rel="noopener" onclick="registrarClic('concienciaconductual')">
-      <svg class="sitio-amigo-icono" viewBox="0 0 42 22" fill="none" stroke="#8C3B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1,12 L5,4 L8,19 L12,3 L15,13 C17.5,8 20.5,8 23,12 C24.5,14.5 27,14.5 28.5,12 C30,9.5 32,9.5 34,12 L41,12"/></svg>
-      <span class="sitio-amigo-texto">
-        <span class="sitio-amigo-nombre">Conciencia Conductual</span>
-        <span class="sitio-amigo-desc">Consulta de psicología con Miguel Martínez</span>
-      </span>
-    </a>
-  </div>
   <p>© 2026 Psicolinks · <a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a> · <a href="https://concienciaconductual.com" target="_blank" rel="noopener">Consulta de psicología</a></p>
   <p><a href="/tests.html">🧪 Tests</a> · <a href="/registro-abc.html">🗒️ Tu registro</a> · <a href="/terapia-online.html">Pedir cita</a></p>
 </footer>

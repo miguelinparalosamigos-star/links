@@ -198,6 +198,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Obsesiones y TOC: qué funciona","image":"https://psicolinks.com/ilustraciones/ansiedad.jpg","author":{"@type": "Person", "name": "Miguel Martínez", "jobTitle": "Psicólogo", "url": "https://psicolinks.com/sobre-mi.html", "identifier": "Colegiado nº CV17649", "knowsAbout": ["Psicología clínica", "Terapia cognitivo-conductual", "Análisis de la conducta", "Ansiedad", "Insomnio", "Estado de ánimo"], "sameAs": ["https://concienciaconductual.com"]},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/obsesiones-y-toc.html","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"es-ES"}
@@ -260,37 +295,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1</p>
   <h3>Distingue la obsesión de la compulsión</h3>
   <p>La obsesión es el pensamiento, la imagen o la duda que aparece sola y angustia. La compulsión es lo que haces para quitarte esa angustia: comprobar, lavarte, repetir, rezar, preguntar, repasar mentalmente. Lo que mantiene el problema no es la obsesión: es la compulsión.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> haz dos columnas durante unos días. Izquierda, qué pensamiento aparece. Derecha, qué haces después. Esa segunda columna es el objetivo del tratamiento.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2 · La que explica todo lo demás</p>
   <h3>Entiende la trampa: el alivio te la juega</h3>
   <p>Cada comprobación funciona: la angustia baja al momento. Y precisamente por eso el cerebro aprende que sin comprobar habría pasado algo terrible. El alivio de hoy es la garantía de que mañana tendrás que comprobar más veces.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> la próxima vez que hagas la compulsión, fíjate en cuánto dura el alivio. Casi nadie lo mira, y sorprende: son minutos.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>El tratamiento se llama exposición con prevención de respuesta</h3>
   <p>Es el que tiene más respaldo para el TOC y consiste en exponerse a lo que dispara la obsesión sin hacer la compulsión, aguantando la incomodidad hasta comprobar que baja sola. No es fuerza de voluntad: es un procedimiento con su escalera y sus tiempos.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> se puede empezar por lo pequeño —retrasar la comprobación cinco minutos, reducir de tres veces a dos— pero hacerlo bien requiere plan. Si el TOC te ocupa más de una hora al día, hazlo con un profesional.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/ansiedad-pasos.jpg" alt="Los tres tiempos de este tema: salta la alarma, lo evitas, te quedas y baja"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>No discutas con el pensamiento</h3>
   <p>Intentar demostrarte que no va a pasar nada, buscar información o repasar mentalmente para quedarte tranquilo es también una compulsión, aunque sea invisible y no se vea desde fuera. Es de lo que más cuesta detectar.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> cuando aparezca la duda, no la resuelvas: reconócela como lo que es —«esto es el TOC»— y sigue con lo que estabas haciendo, con la duda puesta.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Deja de pedir que te tranquilicen</h3>
   <p>Preguntar a la pareja o a la familia «¿tú crees que cerré el gas?», «¿verdad que no pasa nada?» es una compulsión hecha a través de otra persona. Y por eso la familia, con toda su buena intención, acaba formando parte del problema.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pídeles que dejen de responder a esas preguntas y acordad juntos una frase: «no te voy a contestar a eso porque quedamos en que te ayuda más no hacerlo».</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Los pensamientos horribles no dicen nada de ti</h3>
   <p>Muchas obsesiones tienen contenido que da vergüenza contar: hacer daño a alguien querido, contenido sexual, religioso o violento. Que aparezcan no significa que quieras hacerlo. De hecho, lo que hace que se peguen es justo lo mucho que te horrorizan.</p>
@@ -311,7 +348,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

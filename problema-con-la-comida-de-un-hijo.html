@@ -185,6 +185,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Sospechas que tu hijo tiene un problema con la comida","image":"https://psicolinks.com/ilustraciones/familia.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/problema-con-la-comida-de-un-hijo.html","inLanguage":"es-ES"}
@@ -247,37 +282,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que evita mirar donde no es</p>
   <h3>Lo que se mira son conductas, no el cuerpo</h3>
   <p>Un problema con la comida no se ve en la báscula: hay chavales con peso normal y un problema serio. Lo que se nota son cambios de conducta: dejar de comer con la familia, ir al baño justo después, rituales nuevos con la comida, ejercicio que ya no se puede saltar ni un día, ropa más ancha, retirarse de planes donde se come.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> apunta cambios de conducta durante dos semanas, sin comentarlos todavía. Lo que buscas es un patrón, no un día raro.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Habla de lo que ves, no de lo que come</h3>
   <p>Entrar por la comida —«come algo», «te estás quedando en los huesos»— convierte la mesa en un campo de batalla y le enseña a esconderlo mejor. Entrar por lo otro abre puertas: por cómo está, por si lo está pasando mal, por lo que ha dejado de hacer.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> usa frases sobre lo que observas y sobre él: «te noto más apagado últimamente y me preocupa». Y luego calla y escucha, aunque cueste.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Que lo niegue no significa que no pase</h3>
   <p>Es lo más habitual, y no es mentir por fastidiar: muchas veces ni él lo ve así, o le da vergüenza, o le da pánico que se lo quiten. Si tú lo tienes claro, la negativa no cambia lo que hay que hacer.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no discutas para que lo admita. Puedes decir: «vale, quizá me equivoco; aun así quiero que lo mire alguien, y eso no lo voy a negociar».</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/familia-pasos.jpg" alt="Los tres tiempos de este tema: salta la discusión, subes el tono, nombras el hecho"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>Esto no espera a ver si se pasa</h3>
   <p>Es de los pocos problemas de salud mental donde la rapidez cambia el pronóstico de verdad. Cuanto antes se trata, mejor va, y esperar meses a «ver si es una etapa» es lo que más caro sale.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> pide cita con el pediatra o el médico de familia esta semana, aunque no estés seguro. Ellos valoran lo físico y derivan a salud mental, que es el camino.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>Quítale peso a la comida en casa, no se lo pongas</h3>
   <p>Vigilar cada plato, pesarle, comentar cuerpos —el suyo, el tuyo o el de la tele— alimenta justo lo que hay debajo. Lo que ayuda es que la comida vuelva a ser algo aburrido y compartido.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> comed juntos sin comentar lo que hay en los platos, y quita de casa las conversaciones sobre dietas y sobre estar gordo o delgado. Empezando por las que te aplicas a ti.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Y cuídate tú, que esto es largo</h3>
   <p>Acompañar esto agota, asusta y genera muchísima culpa, y los padres suelen quedarse sin dormir y sin apoyo. Un padre agotado sostiene peor, y esto necesita sostenerse meses.</p>
@@ -296,7 +333,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>

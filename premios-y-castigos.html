@@ -182,6 +182,41 @@
   @media (max-width:520px){ .guia-ilus{ border-radius:10px; margin-bottom:1.4rem; } }
   /* Al imprimir la guía, el dibujo se queda de sello: pequeño y arriba. */
   @media print{ .guia-ilus{ max-width:330px; margin:0.2rem 0 1rem; border:none; } }
+  /* Cada herramienta, con forma de ficha: al bajar por la guía se ve dónde
+     empieza una y acaba la otra sin tener que leerlas. */
+  .tool{ position:relative; background:var(--surface); border:1px solid var(--border);
+         border-radius:14px; padding:1.35rem 1.5rem 1.4rem 3.6rem; margin:0 0 1.15rem;
+         scroll-margin-top:1rem; }
+  .tool::before{ content:attr(data-n); position:absolute; left:1.1rem; top:1.35rem;
+         display:grid; place-items:center; width:1.75rem; height:1.75rem; border-radius:999px;
+         background:var(--accent); color:#fff; font-family:var(--font-mono);
+         font-size:0.86rem; font-weight:700; }
+  .tool h3{ margin-top:0; }
+  .tool > p:last-child, .tool > div:last-child{ margin-bottom:0; }
+  .tool .tool-kicker .num{ display:none; }
+  .tool .tool-kicker{ margin-top:0.15rem; }
+  .tool .hazlo{ margin-bottom:0; }
+  @media (max-width:560px){
+    .tool{ padding:1.15rem 1.15rem 1.2rem; }
+    .tool::before{ position:static; margin:0 0 0.55rem; }
+  }
+  @media print{ .tool{ border:none; padding-left:0; background:none; } .tool::before{ display:none; } }
+  /* la tira de tres pasos, a mitad de guía */
+  .guia-pasos{ display:block; width:100%; height:auto; margin:2.2rem 0 1.9rem;
+               border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  /* el respiro: lo que cansa de un texto largo es la línea larga y el
+     interlineado corto, no el tamaño de la letra */
+  main p, .tool p, .idea p{ line-height:1.78; }
+  main > p, main > ul, main > ol, .tool > p{ max-width:39em; }
+  main p.lead{ font-size:1.16rem; line-height:1.66; max-width:38em; }
+  .tool{ margin-bottom:1.5rem; }
+  .tool h3{ margin-top:0; line-height:1.35; }
+  @media (max-width:520px){
+    .guia-pasos{ border-radius:10px; margin:1.6rem 0 1.4rem; }
+  
+    main p, .tool p{ line-height:1.72; }
+  }
+  @media print{ .guia-pasos{ break-inside:avoid; } }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"Article","headline":"Premios y castigos: qué funciona y qué no","image":"https://psicolinks.com/ilustraciones/familia.jpg","author":{"@type":"Person","name":"Miguel Martínez"},"publisher":{"@type":"Organization","name":"Psicolinks"},"mainEntityOfPage":"https://psicolinks.com/premios-y-castigos.html","inLanguage":"es-ES"}
@@ -245,37 +280,39 @@
     </ol>
   </nav>
 
-<div class="tool" id="h1">
+<div class="tool" data-n="1" id="h1">
   <p class="tool-kicker"><span class="num" aria-hidden="true">1</span>Herramienta 1 · La que explica por qué se agota</p>
   <h3>El premio funciona para empezar, no para mantener</h3>
   <p>Un premio es muy bueno para que una conducta nueva aparezca por primera vez, y bastante malo para que se sostenga. En cuanto el premio se retira, la conducta se cae, y muchas veces por debajo de donde estaba. Por eso el sistema de puntos que iba de maravilla en marzo ya no funciona en mayo.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> usa el premio para arrancar y retíralo en cuanto la conducta ya salga: primero espacia, luego cambia el premio por reconocer lo que ha hecho.</div>
 </div>
-<div class="tool" id="h2">
+<div class="tool" data-n="2" id="h2">
   <p class="tool-kicker"><span class="num" aria-hidden="true">2</span>Herramienta 2</p>
   <h3>Que el premio no se convierta en el motivo</h3>
   <p>Cuando pagas por algo que al niño ya le gustaba —leer, dibujar, ayudar—, se le estropea. Deja de hacerlo porque le apetece y empieza a hacerlo por el cromo, y sin cromo ya no le apetece. Es de los efectos mejor documentados en psicología.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> no premies lo que ya hace por gusto. Guarda los premios para lo que le cuesta de verdad.</div>
 </div>
-<div class="tool" id="h3">
+<div class="tool" data-n="3" id="h3">
   <p class="tool-kicker"><span class="num" aria-hidden="true">3</span>Herramienta 3</p>
   <h3>Reconocer no es premiar, y es lo que sostiene</h3>
   <p>Decirle exactamente lo que ha hecho bien —no «qué bueno eres», sino «has recogido sin que te lo diga»— no tiene el efecto de desgaste que tiene el premio material, y se puede dar mil veces sin que se gaste.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> describe la conducta, no la persona, y hazlo en el momento. Cuesta cero euros y es lo único de esta lista que no caduca.</div>
 </div>
-<div class="tool" id="h4">
+  <img class="guia-pasos" src="/ilustraciones/familia-pasos.jpg" alt="Los tres tiempos de este tema: salta la discusión, subes el tono, nombras el hecho"
+       width="1360" height="264" loading="lazy" decoding="async">
+  <div class="tool" data-n="4" id="h4">
   <p class="tool-kicker"><span class="num" aria-hidden="true">4</span>Herramienta 4</p>
   <h3>El castigo enseña a no dejarse pillar</h3>
   <p>Castigar frena la conducta delante de quien castiga, y bastante poco en el resto de sitios. Lo que aprende el niño es a evitar la consecuencia, no a hacerlo distinto, y de paso aprende de ti que cuando algo molesta se responde con dureza.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> antes de castigar, hazte una pregunta: ¿qué quiero que aprenda a hacer en su lugar? Si no tienes respuesta, el castigo no va a enseñar nada.</div>
 </div>
-<div class="tool" id="h5">
+<div class="tool" data-n="5" id="h5">
   <p class="tool-kicker"><span class="num" aria-hidden="true">5</span>Herramienta 5</p>
   <h3>La consecuencia útil es pequeña, inmediata y relacionada</h3>
   <p>Una semana sin salir es mucho tiempo para un niño y deja de tener que ver con lo que pasó a los dos días. Lo que educa es la consecuencia que se entiende: has tirado la leche, la recoges. No has hecho los deberes, no hay pantalla hasta que estén.</p>
   <div class="hazlo"><strong>Hazlo así:</strong> que sea inmediata, corta y con relación lógica con lo que ha pasado. Y anunciada antes, no inventada en caliente.</div>
 </div>
-<div class="tool" id="h6">
+<div class="tool" data-n="6" id="h6">
   <p class="tool-kicker"><span class="num" aria-hidden="true">6</span>Herramienta 6</p>
   <h3>Lo que más pesa no es ninguna de las dos cosas</h3>
   <p>Los cambios grandes en la conducta de un niño casi nunca vienen de un sistema de premios: vienen de que la casa sea previsible —mismas normas, mismos horarios, mismas respuestas— y de que las normas no dependan de cómo esté el adulto ese día.</p>
@@ -294,7 +331,7 @@
 </main>
 <footer class="site-footer">
   <p>Psicolinks es divulgación y psicoeducación; no sustituye una consulta profesional.</p>
-  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a></p>
+  <p class="pie-nav"><a href="/">Portada</a> · <a href="/temas.html">Guías</a> · <a href="/herramientas.html">Herramientas</a> · <a href="/laboratorio.html">Laboratorio</a> · <a href="/sesgos.html">Sesgos</a> · <a href="/donde-pedir-ayuda.html">Dónde pedir ayuda</a></p>
   <p class="pie-consulta"><a href="https://concienciaconductual.com">Consulta de psicología · Miguel Martínez, psicólogo col. CV17649</a></p>
   <p class="pie-legal">© 2026 Psicolinks · <a href="/contacto.html">Contacto</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" onclick="PL_configurarCookies(); return false;">Cookies</a></p>
 </footer>
